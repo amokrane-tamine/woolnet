@@ -1,0 +1,43 @@
+{
+  "homepage": {
+    "heroTitle": "Un réseau tricoté serré, des prix qui ne grattent pas",
+    "heroText": "Forfaits 5G sans engagement, téléphones remisés jusqu'à 300 € et une eSIM activée en dix minutes.",
+    "heroPlan": "forfait-max",
+    "reassurance": [
+      { "title": "eSIM en 10 minutes", "text": "Activée dès la commande validée, sans attendre la carte SIM." },
+      { "title": "Gardez votre numéro", "text": "Donnez votre code RIO, on s'occupe du transfert." },
+      { "title": "14 jours pour changer d'avis", "text": "Retour gratuit en point relais." },
+      { "title": "Livraison offerte", "text": "En 48 h, ou 24 h en express." }
+    ]
+  },
+  "banners": [
+    {
+      "title": "Jusqu'à 300 € de remise sur votre téléphone",
+      "text": "Avec un forfait Essentiel, Max ou Illimité et un engagement de 24 mois.",
+      "placement": "home",
+      "ctaLabel": "Voir les téléphones",
+      "ctaHref": "/telephones",
+      "tone": "citron"
+    },
+    {
+      "title": "Le Nova S5 à 799 € avec Woolnet Illimité",
+      "text": "Soit 300 € de remise, et la recharge magnétique en prime avec nos accessoires Aimanté.",
+      "placement": "telephones",
+      "ctaLabel": "Découvrir le Nova S5",
+      "ctaHref": "/telephones/nova-s5",
+      "tone": "myrtille"
+    },
+    {
+      "title": "Livraison express à 4,90 €",
+      "text": "Commandez avant 15 h, recevez demain.",
+      "placement": "panier",
+      "tone": "pelote"
+    }
+  ],
+  "faq": [
+    { "question": "Puis-je garder mon numéro ?", "answer": "Oui. Composez le 3179 depuis votre ligne actuelle pour obtenir votre code RIO, puis saisissez-le pendant la commande. Le transfert prend trois jours ouvrés et résilie automatiquement votre ancien forfait.", "topic": "commande" },
+    { "question": "Comment fonctionne la remise sur le téléphone ?", "answer": "Avec un forfait Essentiel, Max ou Illimité, le prix du téléphone baisse de 100 à 300 € en échange d'un engagement de 24 mois sur le forfait.", "topic": "telephones" },
+    { "question": "Qu'est-ce qu'une eSIM ?", "answer": "Une carte SIM intégrée au téléphone. Vous l'activez en scannant un QR code, sans attendre de courrier.", "topic": "forfaits" },
+    { "question": "Que couvre Woolnet Protect ?", "answer": "La formule Casse couvre la casse accidentelle, l'oxydation et les pannes hors garantie. La formule Casse + Vol y ajoute le vol et la perte, avec un téléphone de remplacement livré en 24 h.", "topic": "assurance" }
+  ]
+}
