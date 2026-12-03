@@ -25,9 +25,9 @@ export function isCompatible(accessory: Product, device: Product) {
 
 /** Les trois usages montrés au client, dans cet ordre */
 export const ACCESSORY_GROUPS = [
-  { id: 'proteger', label: 'Protéger', types: ['Protection'] },
-  { id: 'charger', label: 'Charger', types: ['Charge', 'Auto'] },
-  { id: 'ecouter', label: 'Écouter', types: ['Audio'] },
+  { id: 'proteger', label: 'Protéger', labelEn: 'Protect', types: ['Protection'] },
+  { id: 'charger', label: 'Charger', labelEn: 'Charge', types: ['Charge', 'Auto'] },
+  { id: 'ecouter', label: 'Écouter', labelEn: 'Listen', types: ['Audio'] },
 ] as const
 
 export type AccessoryGroupId = (typeof ACCESSORY_GROUPS)[number]['id']

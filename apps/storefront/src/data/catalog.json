@@ -431,9 +431,9 @@
         },
         {
           "sku": "OFLIP-256-ENCRE",
-          "title": "256 Go, Encre",
+          "title": "256 Go, Graphite",
           "storage": "256 Go",
-          "color": "Encre",
+          "color": "Graphite",
           "colorHex": "#2A2D34",
           "price": 99900,
           "stock": 12
@@ -564,9 +564,9 @@
         },
         {
           "sku": "KLITE-128-ENCRE",
-          "title": "128 Go, Encre",
+          "title": "128 Go, Graphite",
           "storage": "128 Go",
-          "color": "Encre",
+          "color": "Graphite",
           "colorHex": "#2A2D34",
           "price": 29900,
           "stock": 35
@@ -618,9 +618,9 @@
       "variants": [
         {
           "sku": "ORBIS1-R-128-ENCRE",
-          "title": "128 Go, Encre",
+          "title": "128 Go, Graphite",
           "storage": "128 Go",
-          "color": "Encre",
+          "color": "Graphite",
           "colorHex": "#2A2D34",
           "price": 21900,
           "stock": 5
@@ -774,8 +774,8 @@
         },
         {
           "sku": "KBAND2-ENCRE",
-          "title": "Encre",
-          "color": "Encre",
+          "title": "Graphite",
+          "color": "Graphite",
           "colorHex": "#2A2D34",
           "price": 7900,
           "stock": 48
@@ -826,8 +826,8 @@
         },
         {
           "sku": "COQ-NS5-ROSE",
-          "title": "Pelote",
-          "color": "Pelote",
+          "title": "Rose",
+          "color": "Rose",
           "colorHex": "#FF4F9A",
           "price": 2990,
           "stock": 45
@@ -900,8 +900,8 @@
         },
         {
           "sku": "COQ-KP12-ENCRE",
-          "title": "Encre",
-          "color": "Encre",
+          "title": "Graphite",
+          "color": "Graphite",
           "colorHex": "#2A2D34",
           "price": 2990,
           "stock": 40
@@ -1126,8 +1126,8 @@
         },
         {
           "sku": "WBUDS-ROSE",
-          "title": "Pelote",
-          "color": "Pelote",
+          "title": "Rose",
+          "color": "Rose",
           "colorHex": "#FF4F9A",
           "price": 7990,
           "stock": 25
@@ -1162,7 +1162,7 @@
       "variants": [
         {
           "sku": "BAT-10K",
-          "title": "Encre",
+          "title": "Graphite",
           "price": 2990,
           "stock": 85
         }
@@ -1192,8 +1192,8 @@
       "variants": [
         {
           "sku": "BRAC-NW3-ROSE",
-          "title": "Pelote",
-          "color": "Pelote",
+          "title": "Rose",
+          "color": "Rose",
           "colorHex": "#FF4F9A",
           "price": 2490,
           "stock": 40

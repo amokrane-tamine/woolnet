@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useCart } from '@/lib/cart'
 import { groupedAccessories, packContents, packFor, packListPrice } from '@/lib/crosssell'
-import { formatPrice } from '@/lib/format'
-import { insuranceName, planName } from '@/lib/names'
+import { useT } from '@/lib/locale-client'
+import { insuranceName } from '@/lib/names'
 import {
   canPayInInstallments,
   commitmentMonths,
@@ -13,10 +14,12 @@ import {
   INSTALLMENT_MONTHS,
   insurancePrice,
   isEligiblePlan,
-  SCREEN_REPAIR_COST,
+  type PaymentChoice,
+  paymentAvailable,
 } from '@/lib/pricing'
 import { track } from '@/lib/track'
 import type { Product } from '@/lib/types'
+import { DetailsDialog } from './DetailsDialog'
 import { Price } from './Price'
 import { ProductVisual } from './ProductVisual'
 import { Stars } from './Stars'
@@ -28,11 +31,12 @@ import { TradeInEstimator } from './TradeInEstimator'
  * Bonnes pratiques de vente additionnelle appliquées à l'étape du choix :
  * - prix avec et sans forfait visibles en même temps, remise affichée ;
  * - reprise de l'ancien téléphone estimée ici et déduite du prix montré ;
- * - assurance au choix du téléphone, argumentée par ce qu'elle évite
- *   (une réparation d'écran à 400 €), avec un choix actif : rien n'est
- *   pré-coché et le client doit répondre ;
+ * - assurance au choix du téléphone, expliquée par ce qu'elle change
+ *   (sans et avec), avec un choix actif : rien n'est pré-coché et le
+ *   client doit répondre, une alerte le lui rappelle près du bouton ;
  * - accessoires qui vont avec, en trois groupes courts et un pack ;
- * - tout ce qui se paie aujourd'hui peut l'être en 24 fois sans frais.
+ * - paiement en 4, 12 ou 24 fois sans frais, avec Klarna, PayPal ou Orange.
+ * Chaque forfait, assurance et accessoire a son « Voir plus ».
  */
 export function DeviceConfigurator({
   product,
@@ -47,8 +51,12 @@ export function DeviceConfigurator({
   products: Product[]
   initialPlan?: string
 }) {
-  const { addBundle, tradeIn } = useCart()
+  const { addBundle, tradeIn, setPayment, dismissLastAdded } = useCart()
+  const { t, fp, perMonth } = useT()
+  const router = useRouter()
   const isPhone = product.kind === 'phone'
+  const isWatch = product.handle.includes('watch')
+  const deviceWord = isPhone ? t('Téléphone', 'Phone') : isWatch ? t('Montre', 'Watch') : t('Appareil', 'Device')
   const eligiblePlans = plans.filter((plan) => isEligiblePlan(product, plan))
   const defaultPlan =
     eligiblePlans.find((plan) => plan.handle === initialPlan) ?? eligiblePlans.find((plan) => plan.popular) ?? eligiblePlans[0]
@@ -64,6 +72,7 @@ export function DeviceConfigurator({
   const [insuranceHandle, setInsuranceHandle] = useState<string | null>(null)
   const [insuranceError, setInsuranceError] = useState(false)
   const [extras, setExtras] = useState<string[]>([])
+  const insuranceRef = useRef<HTMLFieldSetElement>(null)
 
   const variant = useMemo(
     () =>
@@ -86,6 +95,7 @@ export function DeviceConfigurator({
   const lowStock = (variant.stock ?? 99) < 8
   const tradeInValue = isPhone && tradeIn ? tradeIn.value : 0
   const cheapestInsurance = insurances.length ? Math.min(...insurances.map((i) => insurancePrice(i, variant))) : 0
+  const needsInsuranceChoice = isPhone && insurances.length > 0 && insuranceHandle === null
 
   useEffect(() => {
     if (pack) track({ event: 'cross_sell_view', placement: 'fiche', offer: 'pack', product: pack.handle })
@@ -101,14 +111,16 @@ export function DeviceConfigurator({
     track({ event: 'insurance_choice', placement: 'fiche', choice: handle || 'sans', product: product.handle })
   }
 
-  const submit = () => {
-    if (isPhone && insurances.length && insuranceHandle === null) {
+  /** Ajoute au panier ; renvoie false si le choix d'assurance manque */
+  const submit = (payment?: PaymentChoice) => {
+    if (needsInsuranceChoice) {
       setInsuranceError(true)
-      document.getElementById('assurance')?.focus()
-      return
+      insuranceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      return false
     }
     for (const extra of extraProducts) track({ event: 'cross_sell_add', placement: 'fiche', offer: extra.bundle ? 'pack' : 'accessoire', product: extra.handle, value: extra.price })
     track({ event: 'add_to_cart', product: product.handle, value: today })
+    if (payment) setPayment(payment)
     addBundle({
       handle: product.handle,
       sku: variant.sku,
@@ -118,7 +130,22 @@ export function DeviceConfigurator({
       accessories: extraProducts.map((p) => ({ handle: p.handle, sku: p.variants[0].sku })),
     })
     setExtras([])
+    return true
   }
+
+  const payWith = (choice: PaymentChoice) => {
+    track({ event: 'payment_choice', placement: 'fiche', choice: `${choice.plan}-${choice.provider}`, product: product.handle })
+    if (!submit(choice)) return
+    // On va droit au paiement : le tiroir d'ajout n'a pas lieu de s'ouvrir
+    dismissLastAdded()
+    router.push('/commande')
+  }
+
+  const payOptions: { choice: PaymentChoice; label: string }[] = [
+    { choice: { plan: '4x', provider: 'klarna' }, label: 'Klarna' },
+    { choice: { plan: '4x', provider: 'paypal' }, label: 'PayPal' },
+    { choice: { plan: '12x', provider: 'klarna' }, label: 'Klarna' },
+  ]
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_30rem]">
@@ -137,7 +164,7 @@ export function DeviceConfigurator({
 
         {storages.length > 1 && (
           <fieldset className="mt-8">
-            <legend className="filter-title">Stockage</legend>
+            <legend className="filter-title">{t('Stockage', 'Storage')}</legend>
             <div className="flex flex-wrap gap-2">
               {storages.map((s) => (
                 <label key={s} className="choice min-w-28 justify-center">
@@ -152,7 +179,7 @@ export function DeviceConfigurator({
         {colors.length > 0 && (
           <fieldset className="mt-6">
             <legend className="filter-title">
-              Coloris : <span className="font-normal">{color}</span>
+              {t('Coloris : ', 'Colour: ')}<span className="font-normal">{color}</span>
             </legend>
             <div className="flex flex-wrap gap-4">
               {colors.map(([name, hex]) => {
@@ -161,7 +188,7 @@ export function DeviceConfigurator({
                   <label key={name} className={`cursor-pointer ${available ? '' : 'opacity-30'}`} title={name}>
                     <input type="radio" name="color" className="visually-hidden" checked={color === name} disabled={!available} onChange={() => setColor(name)} />
                     <span className="swatch" style={{ background: hex }} />
-                    <span className="visually-hidden">{name}{available ? '' : ', indisponible'}</span>
+                    <span className="visually-hidden">{name}{available ? '' : t(', indisponible', ', unavailable')}</span>
                   </label>
                 )
               })}
@@ -171,20 +198,23 @@ export function DeviceConfigurator({
 
         {eligiblePlans.length > 0 && (
           <fieldset className="mt-8">
-            <legend className="filter-title">Comment souhaitez-vous l’acheter ?</legend>
+            <legend className="filter-title">{t('Comment souhaitez-vous l’acheter ?', 'How would you like to buy it?')}</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               <label className="choice">
                 <input type="radio" name="mode" checked={withPlan} onChange={() => setWithPlan(true)} />
                 <span>
-                  <span className="block font-bold">Avec un forfait</span>
-                  <span className="text-[0.875rem] text-muted">Dès {formatPrice(Math.min(...eligiblePlans.map((p) => devicePrice(product, variant, p))))}</span>
+                  <span className="block font-bold">{isPhone ? t('Avec un forfait', 'With a plan') : t('Avec son option', 'With its option')}</span>
+                  <span className="text-[0.875rem] text-muted">
+                    {deviceWord} {t('dès', 'from')} {fp(Math.min(...eligiblePlans.map((p) => devicePrice(product, variant, p))))}
+                    {!isPhone && <>, {t('option dès', 'option from')} {fp(Math.min(...eligiblePlans.map((p) => p.price)))}{perMonth}</>}
+                  </span>
                 </span>
               </label>
               <label className="choice">
                 <input type="radio" name="mode" checked={!withPlan} onChange={() => setWithPlan(false)} />
                 <span>
-                  <span className="block font-bold">Seul, sans forfait</span>
-                  <span className="text-[0.875rem] text-muted">{formatPrice(variant.price)}</span>
+                  <span className="block font-bold">{isPhone ? t('Seul, sans forfait', 'On its own, no plan') : t('Seul, sans option', 'On its own, no option')}</span>
+                  <span className="text-[0.875rem] text-muted">{deviceWord}{t(' : ', ': ')}{fp(variant.price)}</span>
                 </span>
               </label>
             </div>
@@ -193,25 +223,30 @@ export function DeviceConfigurator({
 
         {withPlan && eligiblePlans.length > 0 && (
           <fieldset className="mt-6">
-            <legend className="filter-title">Votre forfait</legend>
+            <legend className="filter-title">{isPhone ? t('Votre forfait', 'Your plan') : t('Votre option', 'Your option')}</legend>
             <div className="grid gap-2">
               {eligiblePlans.map((p) => (
-                <label key={p.handle} className="choice items-center">
-                  <input type="radio" name="plan" checked={planHandle === p.handle} onChange={() => setPlanHandle(p.handle)} />
-                  <span className="flex-1">
-                    <span className="flex flex-wrap items-center gap-2 font-bold">
-                      {p.title}
-                      {p.popular && <span className="tag tag-small tag-accent">Le plus choisi</span>}
+                <div key={p.handle} className="choice items-center">
+                  <input id={`plan-${p.handle}`} type="radio" name="plan" checked={planHandle === p.handle} onChange={() => setPlanHandle(p.handle)} />
+                  <label htmlFor={`plan-${p.handle}`} className="flex flex-1 cursor-pointer flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                    <span>
+                      <span className="flex flex-wrap items-center gap-2 font-bold">
+                        {p.title}
+                        {p.popular && <span className="tag tag-small tag-accent">{t('Le plus choisi', 'Most popular')}</span>}
+                      </span>
+                      <span className="block text-[0.875rem]">
+                        <strong>{fp(p.price)}{perMonth}</strong>
+                        <span className="text-muted"> · {p.data}{p.planFor === 'phone' && p.network ? ` ${p.network}` : ''}</span>
+                      </span>
                     </span>
-                    <span className="text-[0.875rem] text-muted">
-                      {p.data} {p.network !== 'Partagée' ? p.network : ''}, {formatPrice(p.price)}/mois
+                    <span className="text-right text-[0.875rem]">
+                      <span className="block text-muted">{deviceWord}</span>
+                      <span className="block text-[1.125rem] font-bold">{fp(devicePrice(product, variant, p))}</span>
+                      {(p.subsidy ?? 0) > 0 && <span className="block font-bold text-positive">−{fp(p.subsidy ?? 0)}</span>}
                     </span>
-                  </span>
-                  <span className="text-right">
-                    <span className="block text-[1.25rem] font-bold">{formatPrice(devicePrice(product, variant, p))}</span>
-                    <span className="text-[0.875rem] font-bold text-positive">−{formatPrice(p.subsidy ?? 0)}</span>
-                  </span>
-                </label>
+                  </label>
+                  <DetailsDialog product={p} priceLine={`${fp(p.price)}${perMonth}`} />
+                </div>
               ))}
             </div>
           </fieldset>
@@ -220,79 +255,99 @@ export function DeviceConfigurator({
         {isPhone && <TradeInEstimator phonePrice={devicePriceToday} />}
 
         {isPhone && insurances.length > 0 && (
-          <fieldset className="mt-8" aria-describedby="assurance-arg">
-            <legend id="assurance" tabIndex={-1} className="filter-title">Voulez-vous assurer votre {product.title} ?</legend>
-            <div id="assurance-arg" className="mb-3 grid grid-cols-[auto_1fr] items-center gap-4 bg-warm p-4">
-              <p className="mb-0 text-[2rem] font-bold leading-none">{formatPrice(SCREEN_REPAIR_COST)}</p>
-              <p className="mb-0 text-[0.875rem]">
-                C’est le coût moyen d’une réparation d’écran. L’assurance la couvre dès {formatPrice(cheapestInsurance)}/mois, prix fixé pour ce téléphone.
-              </p>
+          <fieldset ref={insuranceRef} className="mt-8 scroll-mt-40" aria-describedby="assurance-arg">
+            <legend className="filter-title">{t(`Voulez-vous assurer votre ${product.title} ?`, `Would you like to insure your ${product.title}?`)}</legend>
+            <div id="assurance-arg" className="mb-3 grid border-1 border-line-muted text-[0.875rem] sm:grid-cols-2">
+              <div className="p-4">
+                <p className="mb-2 font-bold">{t('Sans assurance', 'Without insurance')}</p>
+                <ul className="m-0 grid gap-2 ps-4">
+                  <li>{t('Écran cassé : la réparation est à vos frais, souvent plusieurs centaines d’euros', 'Broken screen: you pay for the repair, often several hundred euros')}</li>
+                  <li>{t('Vol ou perte : un nouveau téléphone à racheter', 'Theft or loss: a new phone to buy')}</li>
+                </ul>
+              </div>
+              <div className="bg-positive-bg p-4">
+                <p className="mb-2 font-bold">{t('Avec l’assurance', 'With insurance')}</p>
+                <ul className="m-0 grid gap-2 ps-4">
+                  <li>{t('Réparation ou remplacement, vous ne payez que la franchise', 'Repair or replacement, you only pay the excess')}</li>
+                  <li>{t('Avec Casse + Vol : un nouveau téléphone livré en 24 h', 'With Damage + Theft: a new phone delivered within 24 h')}</li>
+                </ul>
+                <p className="mb-0 mt-2 font-bold">{t('Dès', 'From')} {fp(cheapestInsurance)}{perMonth}, {t('prix fixé pour ce téléphone', 'priced for this phone')}</p>
+              </div>
             </div>
             <div className="grid gap-2">
               {insurances.map((i) => (
-                <label key={i.handle} className="choice items-center">
-                  <input type="radio" name="insurance" checked={insuranceHandle === i.handle} onChange={() => chooseInsurance(i.handle)} />
-                  <span className="flex-1">
-                    <span className="flex flex-wrap items-center gap-2 font-bold">
-                      {insuranceName(i)}
-                      {i.recommended && <span className="tag tag-small tag-accent">Recommandée</span>}
+                <div key={i.handle} className="choice items-center">
+                  <input id={`ins-${i.handle}`} type="radio" name="insurance" checked={insuranceHandle === i.handle} onChange={() => chooseInsurance(i.handle)} />
+                  <label htmlFor={`ins-${i.handle}`} className="flex flex-1 cursor-pointer flex-wrap items-center justify-between gap-x-4">
+                    <span>
+                      <span className="flex flex-wrap items-center gap-2 font-bold">
+                        {insuranceName(i)}
+                        {i.recommended && <span className="tag tag-small tag-accent">{t('Recommandée', 'Recommended')}</span>}
+                      </span>
+                      <span className="text-[0.875rem] text-muted">{i.highlights?.join(', ')}</span>
                     </span>
-                    <span className="text-[0.875rem] text-muted">{i.highlights?.join(', ')}</span>
-                  </span>
-                  <span className="font-bold">{formatPrice(insurancePrice(i, variant))}/mois</span>
-                </label>
+                    <span className="font-bold">{fp(insurancePrice(i, variant))}{perMonth}</span>
+                  </label>
+                  <DetailsDialog product={i} priceLine={`${fp(insurancePrice(i, variant))}${perMonth}`} />
+                </div>
               ))}
               <label className="choice items-center">
                 <input type="radio" name="insurance" checked={insuranceHandle === ''} onChange={() => chooseInsurance('')} />
-                <span className="flex-1 font-bold">Non, je ne l’assure pas</span>
+                <span className="flex-1 font-bold">{t('Non, je ne l’assure pas', 'No, I won’t insure it')}</span>
               </label>
             </div>
-            {insuranceHandle === '' && (
-              <div className="alert alert-warning mt-3">
-                <div className="alert-icon"><p className="visually-hidden">Attention, </p></div>
-                <p className="alert-label">Sans assurance, une casse d’écran reste à votre charge, soit {formatPrice(SCREEN_REPAIR_COST)} en moyenne. Vous pourrez l’ajouter dans les 30 jours.</p>
+            {insuranceError && (
+              <div className="alert alert-negative mt-3" role="alert">
+                <div className="alert-icon"><p className="visually-hidden">{t('Erreur', 'Error')}</p></div>
+                <p className="alert-label">{t('Choisissez une assurance, ou « Non », pour ajouter le téléphone au panier.', 'Choose an insurance option, or “No”, to add the phone to your basket.')}</p>
               </div>
             )}
-            {insuranceError && (
-              <p className="error-text mt-2" role="alert">Indiquez si vous souhaitez assurer ce téléphone.</p>
+            {insuranceHandle === '' && (
+              <p className="mb-0 mt-2 text-[0.875rem] text-muted">{t('Vous pourrez encore l’assurer dans les 30 jours après la livraison.', 'You can still insure it within 30 days of delivery.')}</p>
             )}
-            <p className="mb-0 mt-2 text-[0.875rem] text-muted">Facultative, résiliable chaque mois après 12 mois.</p>
+            <p className="mb-0 mt-2 text-[0.875rem] text-muted">{t('Facultative, résiliable chaque mois après 12 mois.', 'Optional, cancel any month after 12 months.')}</p>
           </fieldset>
         )}
 
         {(pack || groups.length > 0) && (
           <fieldset className="mt-8">
-            <legend className="filter-title">À ajouter avec votre {product.kind === 'phone' ? 'téléphone' : 'appareil'}</legend>
-            <p className="mb-3 text-[0.875rem] text-muted">Uniquement des accessoires compatibles. Ils peuvent être payés en 24 fois avec le téléphone.</p>
+            <legend className="filter-title">{isPhone ? t('À ajouter avec votre téléphone', 'Add with your phone') : t('À ajouter avec votre appareil', 'Add with your device')}</legend>
+            <p className="mb-3 text-[0.875rem] text-muted">{t('Uniquement des accessoires compatibles, payables en plusieurs fois avec l’appareil.', 'Only compatible accessories, payable in instalments with your device.')}</p>
             {pack && (
-              <label className="choice mb-3 items-center">
-                <input type="checkbox" checked={extras.includes(pack.handle)} onChange={() => toggleExtra(pack.handle)} />
-                <ProductVisual product={pack} className="h-12 w-12 flex-none" />
-                <span className="flex-1">
-                  <span className="flex flex-wrap items-center gap-2 font-bold">
-                    {pack.title}
-                    <span className="tag tag-small tag-accent">Prix de pack</span>
+              <div className="choice mb-3 items-center">
+                <input id={`acc-${pack.handle}`} type="checkbox" checked={extras.includes(pack.handle)} onChange={() => toggleExtra(pack.handle)} />
+                <label htmlFor={`acc-${pack.handle}`} className="flex flex-1 cursor-pointer items-center gap-3">
+                  <ProductVisual product={pack} className="h-12 w-12 flex-none" />
+                  <span className="flex-1">
+                    <span className="flex flex-wrap items-center gap-2 font-bold">
+                      {pack.title}
+                      <span className="tag tag-small tag-accent">{t('Prix de pack', 'Pack price')}</span>
+                    </span>
+                    <span className="text-[0.875rem] text-muted">{pack.tagline}</span>
                   </span>
-                  <span className="text-[0.875rem] text-muted">{pack.tagline}</span>
-                </span>
-                <span className="text-right">
-                  <span className="block font-bold">{formatPrice(pack.price)}</span>
-                  <span className="text-[0.875rem] text-muted line-through">{formatPrice(packListPrice(products, pack))}</span>
-                </span>
-              </label>
+                  <span className="text-right">
+                    <span className="block font-bold">{fp(pack.price)}</span>
+                    <span className="text-[0.875rem] text-muted line-through">{fp(packListPrice(products, pack))}</span>
+                  </span>
+                </label>
+                <DetailsDialog product={pack} priceLine={fp(pack.price)} />
+              </div>
             )}
             <div className="grid gap-4">
               {groups.map((group) => (
                 <div key={group.id}>
-                  <p className="mb-1 text-[0.875rem] font-bold">{group.label}</p>
+                  <p className="mb-1 text-[0.875rem] font-bold">{t(group.label, group.labelEn)}</p>
                   <div className="grid gap-2">
                     {group.items.map((item) => (
-                      <label key={item.handle} className="choice items-center">
-                        <input type="checkbox" checked={extras.includes(item.handle)} onChange={() => toggleExtra(item.handle)} />
-                        <ProductVisual product={item} className="h-10 w-10 flex-none" />
-                        <span className="flex-1 text-[0.875rem] font-bold">{item.title}</span>
-                        <span className="font-bold">{formatPrice(item.price)}</span>
-                      </label>
+                      <div key={item.handle} className="choice items-center">
+                        <input id={`acc-${item.handle}`} type="checkbox" checked={extras.includes(item.handle)} onChange={() => toggleExtra(item.handle)} />
+                        <label htmlFor={`acc-${item.handle}`} className="flex flex-1 cursor-pointer items-center gap-3">
+                          <ProductVisual product={item} className="h-10 w-10 flex-none" />
+                          <span className="flex-1 text-[0.875rem] font-bold">{item.title}</span>
+                          <span className="font-bold">{fp(item.price)}</span>
+                        </label>
+                        <DetailsDialog product={item} priceLine={fp(item.price)} />
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -304,38 +359,87 @@ export function DeviceConfigurator({
         <div className="mt-8 bg-page-2 p-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mb-1 text-[0.875rem] text-muted">À payer aujourd’hui</p>
+              <p className="mb-1 text-[0.875rem] text-muted">{t('À payer aujourd’hui', 'To pay today')}</p>
               <Price cents={today} size="lg" strike={plan ? variant.price + extrasTotal : undefined} />
             </div>
             {monthly > 0 && (
               <div className="text-right">
-                <p className="mb-1 text-[0.875rem] text-muted">Puis chaque mois</p>
+                <p className="mb-1 text-[0.875rem] text-muted">{t('Puis chaque mois', 'Then every month')}</p>
                 <Price cents={monthly} size="sm" monthly />
               </div>
             )}
           </div>
-          {canPayInInstallments(today) && (
-            <p className="mb-0 mt-3 font-bold">
-              ou {formatPrice(installment(today))}/mois pendant {INSTALLMENT_MONTHS} mois, sans frais
-              {extrasTotal > 0 ? ', accessoires compris' : ''}
-            </p>
-          )}
           {plan && (
             <p className="mb-0 mt-2 text-[0.875rem] text-muted">
-              Remise de {formatPrice(variant.price - devicePriceToday)} avec {planName(plan)}, engagement {commitmentMonths(product)} mois sur le forfait.
+              {(p => t(
+                `Remise de ${fp(variant.price - devicePriceToday)} avec ${p.title}, engagement ${commitmentMonths(product)} mois.`,
+                `${fp(variant.price - devicePriceToday)} off with the ${p.title}, ${commitmentMonths(product)}-month commitment.`,
+              ))(plan)}
             </p>
           )}
           {tradeInValue > 0 && (
             <p className="mb-0 mt-2 text-[0.875rem]">
-              Avec la reprise estimée de votre {tradeIn?.label} ({formatPrice(tradeInValue)}, versée après contrôle), votre téléphone vous revient à{' '}
-              <strong>{formatPrice(Math.max(devicePriceToday - tradeInValue, 0))}</strong>.
+              {t(
+                `Avec la reprise estimée de votre ${tradeIn?.label} (${fp(tradeInValue)}, versée après contrôle), votre téléphone vous revient à `,
+                `With the estimated trade-in of your ${tradeIn?.label} (${fp(tradeInValue)}, paid after inspection), your phone works out at `,
+              )}
+              <strong>{fp(Math.max(devicePriceToday - tradeInValue, 0))}</strong>.
             </p>
           )}
-          <button type="button" className="btn btn-brand mt-5 w-full" disabled={outOfStock} onClick={submit}>
-            {outOfStock ? 'Indisponible' : extras.length ? `Ajouter au panier avec ${extras.length} accessoire${extras.length > 1 ? 's' : ''}` : 'Ajouter au panier'}
+
+          {insuranceError && (
+            <div className="alert alert-negative mt-4" role="alert">
+              <div className="alert-icon"><p className="visually-hidden">{t('Erreur', 'Error')}</p></div>
+              <p className="alert-label">{t('Choisissez d’abord votre assurance, ou « Non », plus haut.', 'First choose your insurance, or “No”, above.')}</p>
+            </div>
+          )}
+          {needsInsuranceChoice && !insuranceError && (
+            <p className="mb-0 mt-4 text-[0.875rem] font-bold">{t('Indiquez votre choix d’assurance avant d’ajouter au panier.', 'Tell us your insurance choice before adding to your basket.')}</p>
+          )}
+
+          <button type="button" className="btn btn-brand mt-4 w-full" disabled={outOfStock} onClick={() => submit()}>
+            {outOfStock
+              ? t('Indisponible', 'Unavailable')
+              : extras.length
+                ? t(`Ajouter au panier avec ${extras.length} accessoire${extras.length > 1 ? 's' : ''}`, `Add to basket with ${extras.length} accessor${extras.length > 1 ? 'ies' : 'y'}`)
+                : t('Ajouter au panier', 'Add to basket')}
           </button>
+
+          {paymentAvailable('4x', today) && !outOfStock && (
+            <section className="mt-5 border-t-1 border-line pt-4" aria-labelledby="pay-later">
+              <h2 id="pay-later" className="mb-3 text-[1rem] font-bold">{t('Ou payez en plusieurs fois sans frais', 'Or pay in interest-free instalments')}</h2>
+              <ul className="m-0 grid list-none gap-2 p-0">
+                {payOptions
+                  .filter(({ choice }) => paymentAvailable(choice.plan, today))
+                  .map(({ choice, label }) => {
+                    const months = choice.plan === '4x' ? 4 : 12
+                    return (
+                      <li key={`${choice.plan}-${choice.provider}`} className="flex items-center justify-between gap-3">
+                        <span className="text-[0.875rem]">
+                          {months} × <strong>{fp(installment(today, months))}</strong> {t('sans frais', 'interest-free')}
+                        </span>
+                        <button type="button" className="btn btn-default btn-small w-44 flex-none whitespace-nowrap" onClick={() => payWith(choice)}>
+                          {t(`${months} fois avec`, `${months}x with`)} {label}
+                        </button>
+                      </li>
+                    )
+                  })}
+                {canPayInInstallments(today) && (
+                  <li className="text-[0.875rem]">
+                    {INSTALLMENT_MONTHS} × <strong>{fp(installment(today))}</strong> {t('avec Orange Abrodia, à choisir au panier', 'with Orange Abrodia, choose it in the basket')}
+                  </li>
+                )}
+              </ul>
+              <p className="mb-0 mt-2 text-[0.75rem] text-muted">{t('Paiements simulés sur ce site de démonstration. Sous réserve d’acceptation.', 'Payments are simulated on this demo site. Subject to approval.')}</p>
+            </section>
+          )}
+
           <p className={`mb-0 mt-3 text-[0.875rem] font-bold ${lowStock ? 'text-negative' : 'text-muted'}`}>
-            {outOfStock ? 'Ce coloris revient bientôt.' : lowStock ? `Plus que ${variant.stock} en stock, expédié sous 24 h` : 'En stock, expédié sous 24 h'}
+            {outOfStock
+              ? t('Ce coloris revient bientôt.', 'This colour is coming back soon.')
+              : lowStock
+                ? t(`Plus que ${variant.stock} en stock, expédié sous 24 h`, `Only ${variant.stock} left, ships within 24 h`)
+                : t('En stock, expédié sous 24 h', 'In stock, ships within 24 h')}
           </p>
         </div>
       </div>

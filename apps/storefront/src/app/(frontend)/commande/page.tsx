@@ -1,11 +1,16 @@
 import { CheckoutForm } from '@/components/CheckoutForm'
+import { getT } from '@/lib/locale'
 
-export const metadata = { title: 'Commande' }
+export async function generateMetadata() {
+  const { t } = await getT()
+  return { title: t('Commande', 'Checkout') }
+}
 
-export default function CheckoutPage() {
+export default async function CheckoutPage() {
+  const { t } = await getT()
   return (
     <div className="wrap">
-      <h1 className="display-small py-10 mb-0">Finaliser la commande</h1>
+      <h1 className="display-small py-10 mb-0">{t('Finaliser la commande', 'Complete your order')}</h1>
       <CheckoutForm />
     </div>
   )

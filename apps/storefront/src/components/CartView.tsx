@@ -4,23 +4,26 @@ import Link from 'next/link'
 import { useEffect } from 'react'
 import { type PricedLine, useCart } from '@/lib/cart'
 import { groupedAccessories, nextPlan, packContents, packFor, packListPrice } from '@/lib/crosssell'
-import { formatPrice, productUrl } from '@/lib/format'
+import { productUrl } from '@/lib/format'
+import { useT } from '@/lib/locale-client'
 import { insuranceName, planName } from '@/lib/names'
-import { devicePrice, insurancePrice, isEligiblePlan, SCREEN_REPAIR_COST } from '@/lib/pricing'
+import { devicePrice, insurancePrice, isEligiblePlan } from '@/lib/pricing'
 import { track } from '@/lib/track'
 import type { Product } from '@/lib/types'
 import { CartSummary } from './CartSummary'
+import { DetailsDialog } from './DetailsDialog'
 import { ProductVisual } from './ProductVisual'
 
 function LinePrice({ line }: { line: PricedLine }) {
+  const { fp, perMonth } = useT()
   return (
     <div className="text-right">
       <p className="mb-0 text-[1.25rem] font-bold">
-        {formatPrice(line.unitPrice * line.quantity)}
-        {line.monthly && <span className="text-[0.875rem]">/mois</span>}
+        {fp(line.unitPrice * line.quantity)}
+        {line.monthly && <span className="text-[0.875rem]">{perMonth}</span>}
       </p>
       {line.unitPrice < line.listPrice && !line.monthly && (
-        <p className="mb-0 text-[0.875rem] text-muted line-through">{formatPrice(line.listPrice * line.quantity)}</p>
+        <p className="mb-0 text-[0.875rem] text-muted line-through">{fp(line.listPrice * line.quantity)}</p>
       )}
     </div>
   )
@@ -28,6 +31,7 @@ function LinePrice({ line }: { line: PricedLine }) {
 
 function LineRow({ line }: { line: PricedLine }) {
   const { removeLine, setQuantity } = useCart()
+  const { t, fp } = useT()
   return (
     <li className="flex items-center gap-4 py-4">
       <div className="grid h-16 w-16 flex-none place-items-center bg-page-2">
@@ -37,19 +41,19 @@ function LineRow({ line }: { line: PricedLine }) {
         <Link href={productUrl(line.product)} className="font-bold text-ink">{line.product.title}</Link>
         <p className="mb-0 text-[0.875rem] text-muted">
           {line.variant.title !== 'Standard' && line.variant.title}
-          {line.product.kind === 'plan' && `${line.product.data} en ${line.product.network}`}
-          {line.planHandle && line.unitPrice < line.listPrice && `, remise forfait de ${formatPrice(line.listPrice - line.unitPrice)}`}
+          {line.product.kind === 'plan' && [line.product.data, line.product.planFor === 'phone' ? line.product.network : ''].filter(Boolean).join(' ')}
+          {line.planHandle && line.unitPrice < line.listPrice && t(`, remise forfait de ${fp(line.listPrice - line.unitPrice)}`, `, ${fp(line.listPrice - line.unitPrice)} plan discount`)}
         </p>
         <div className="mt-1 flex items-center gap-3 text-[0.875rem]">
           {line.product.kind === 'accessory' && (
             <span className="inline-flex items-center border-1 border-line">
-              <button type="button" className="h-10 w-10 border-0 bg-transparent font-bold text-ink hover:bg-surface-2" onClick={() => setQuantity(line.id, line.quantity - 1)} aria-label={`Retirer un ${line.product.title}`}>−</button>
+              <button type="button" className="h-10 w-10 border-0 bg-transparent font-bold text-ink hover:bg-surface-2" onClick={() => setQuantity(line.id, line.quantity - 1)} aria-label={t(`Retirer un ${line.product.title}`, `Remove one ${line.product.title}`)}>−</button>
               <span className="w-8 text-center font-bold" aria-live="polite">{line.quantity}</span>
-              <button type="button" className="h-10 w-10 border-0 bg-transparent font-bold text-ink hover:bg-surface-2" onClick={() => setQuantity(line.id, line.quantity + 1)} aria-label={`Ajouter un ${line.product.title}`}>+</button>
+              <button type="button" className="h-10 w-10 border-0 bg-transparent font-bold text-ink hover:bg-surface-2" onClick={() => setQuantity(line.id, line.quantity + 1)} aria-label={t(`Ajouter un ${line.product.title}`, `Add one ${line.product.title}`)}>+</button>
             </span>
           )}
           <button type="button" className="link link-small" onClick={() => removeLine(line.id)}>
-            Retirer
+            {t('Retirer', 'Remove')}
           </button>
         </div>
       </div>
@@ -60,8 +64,18 @@ function LineRow({ line }: { line: PricedLine }) {
 
 /** Offres contextuelles affichées sous un appareil du panier : assurance argumentée, forfait, montée en gamme */
 function DeviceUpsells({ device, group }: { device: PricedLine; group: PricedLine[] }) {
-  const { products, addInsurance, attachPlan, changePlan } = useCart()
+  const { products, lines, addInsurance, attachPlan, attachExistingPlan, changePlan } = useCart()
+  const { t, fp, perMonth } = useT()
   const planLine = group.find((l) => l.product.kind === 'plan')
+  // Forfait déjà au panier mais seul dans son bloc : on propose de l'associer, pas d'en ajouter un second
+  const loosePlan = planLine
+    ? undefined
+    : lines.find(
+        (l) =>
+          l.product.kind === 'plan' &&
+          isEligiblePlan(device.product, l.product) &&
+          !lines.some((o) => o.groupId && o.groupId === l.groupId && (o.product.kind === 'phone' || o.product.kind === 'iot')),
+      )
   const insured = group.some((l) => l.insuresLineId === device.id)
   const offers: React.ReactNode[] = []
 
@@ -69,8 +83,8 @@ function DeviceUpsells({ device, group }: { device: PricedLine; group: PricedLin
     const insurances = products.filter((p) => p.kind === 'insurance')
     offers.push(
       <div key="insurance" className="bg-warm p-4">
-        <p className="mb-1 font-bold">Ce téléphone n’est pas assuré</p>
-        <p className="mb-3 text-[0.875rem]">Un écran cassé coûte {formatPrice(SCREEN_REPAIR_COST)} à réparer en moyenne.</p>
+        <p className="mb-1 font-bold">{t('Ce téléphone n’est pas assuré', 'This phone is not insured')}</p>
+        <p className="mb-3 text-[0.875rem]">{t('En cas d’écran cassé ou de vol, vous ne payez que la franchise au lieu de la réparation ou d’un nouveau téléphone.', 'If the screen breaks or the phone is stolen, you only pay the excess instead of the repair or a new phone.')}</p>
         <div className="flex flex-wrap gap-2">
           {insurances.map((insurance) => (
             <button
@@ -82,7 +96,7 @@ function DeviceUpsells({ device, group }: { device: PricedLine; group: PricedLin
                 addInsurance(device.id, insurance.handle)
               }}
             >
-              {insuranceName(insurance)}, {formatPrice(insurancePrice(insurance, device.variant))}/mois
+              {insuranceName(insurance)}, {fp(insurancePrice(insurance, device.variant))}{perMonth}
             </button>
           ))}
         </div>
@@ -90,7 +104,35 @@ function DeviceUpsells({ device, group }: { device: PricedLine; group: PricedLin
     )
   }
 
-  if (!planLine) {
+  if (!planLine && loosePlan) {
+    const price = devicePrice(device.product, device.variant, loosePlan.product)
+    offers.push(
+      <div key="attach" className="bg-page-2 p-4">
+        <p className="mb-1 font-bold">
+          {t(
+            `Votre ${loosePlan.product.title} est déjà dans le panier : associez-le à ce ${device.product.kind === 'phone' ? 'téléphone' : 'produit'}`,
+            `Your ${loosePlan.product.title} is already in your basket: link it to this ${device.product.kind === 'phone' ? 'phone' : 'device'}`,
+          )}
+        </p>
+        <p className="mb-3 text-[0.875rem] text-muted">
+          {t(
+            `Le prix passe à ${fp(price)} au lieu de ${fp(device.listPrice)}. Pas de second forfait, le vôtre reste à ${fp(loosePlan.product.price)}/mois.`,
+            `The price drops to ${fp(price)} instead of ${fp(device.listPrice)}. No second plan: yours stays at ${fp(loosePlan.product.price)}/month.`,
+          )}
+        </p>
+        <button
+          type="button"
+          className="btn btn-strong btn-small"
+          onClick={() => {
+            track({ event: 'cross_sell_add', placement: 'panier', offer: 'associer-forfait', product: loosePlan.handle })
+            attachExistingPlan(device.id, loosePlan.id)
+          }}
+        >
+          {t(`Associer mon ${loosePlan.product.title}`, `Link my ${loosePlan.product.title}`)}
+        </button>
+      </div>,
+    )
+  } else if (!planLine) {
     const plans = products.filter((p) => p.kind === 'plan' && isEligiblePlan(device.product, p))
     const best = plans.find((p) => p.popular) ?? plans[plans.length - 1]
     if (best) {
@@ -98,18 +140,37 @@ function DeviceUpsells({ device, group }: { device: PricedLine; group: PricedLin
       offers.push(
         <div key="plan" className="bg-page-2 p-4">
           <p className="mb-1 font-bold">
-            Avec le {best.title}, ce {device.product.kind === 'phone' ? 'téléphone' : 'produit'} passe à {formatPrice(price)}
+            {t(
+              `Avec le ${best.title}, ce ${device.product.kind === 'phone' ? 'téléphone' : 'produit'} passe à ${fp(price)}`,
+              `With the ${best.title}, this ${device.product.kind === 'phone' ? 'phone' : 'device'} drops to ${fp(price)}`,
+            )}
           </p>
           <p className="mb-3 text-[0.875rem] text-muted">
-            Soit {formatPrice(device.listPrice - price)} d’économie, pour {formatPrice(best.price)}/mois.
+            {t(`Soit ${fp(device.listPrice - price)} d’économie, pour ${fp(best.price)}/mois.`, `That is ${fp(device.listPrice - price)} off, for ${fp(best.price)}/month.`)}
           </p>
-          <button type="button" className="btn btn-strong btn-small" onClick={() => attachPlan(device.id, best.handle)}>
-            Ajouter le {best.title}
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+            <button type="button" className="btn btn-strong btn-small" onClick={() => attachPlan(device.id, best.handle)}>
+              {t(`Ajouter le ${best.title}`, `Add the ${best.title}`)}
+            </button>
+            <DetailsDialog product={best} priceLine={`${fp(best.price)}${perMonth}`} />
+          </div>
         </div>,
       )
     }
   } else {
+    if (device.unitPrice < device.listPrice) {
+      offers.push(
+        <div key="linked" className="alert alert-positive">
+          <div className="alert-icon"><p className="visually-hidden">{t('Info', 'Info')}</p></div>
+          <p className="alert-label">
+            {t(
+              `${planLine.product.title} associé : remise de ${fp(device.listPrice - device.unitPrice)} appliquée.`,
+              `${planLine.product.title} linked: ${fp(device.listPrice - device.unitPrice)} discount applied.`,
+            )}
+          </p>
+        </div>,
+      )
+    }
     const upgrade = nextPlan(products, planLine.product)
     if (upgrade && isEligiblePlan(device.product, upgrade)) {
       const extraMonthly = upgrade.price - planLine.product.price
@@ -117,13 +178,16 @@ function DeviceUpsells({ device, group }: { device: PricedLine; group: PricedLin
       if (extraSubsidy > 0) {
         offers.push(
           <div key="upgrade" className="bg-page-2 p-4">
-            <p className="mb-1 font-bold">Passez au {upgrade.title} : {formatPrice(extraSubsidy)} de moins sur le téléphone</p>
+            <p className="mb-1 font-bold">{t(`Passez au ${upgrade.title} : ${fp(extraSubsidy)} de moins sur le téléphone`, `Move up to the ${upgrade.title}: ${fp(extraSubsidy)} less on the phone`)}</p>
             <p className="mb-3 text-[0.875rem] text-muted">
-              {upgrade.data} au lieu de {planLine.product.data}, pour {formatPrice(extraMonthly)} de plus par mois.
+              {t(`${upgrade.data} au lieu de ${planLine.product.data}, pour ${fp(extraMonthly)} de plus par mois.`, `${upgrade.data} instead of ${planLine.product.data}, for ${fp(extraMonthly)} more per month.`)}
             </p>
-            <button type="button" className="btn btn-default btn-small" onClick={() => changePlan(planLine.id, upgrade.handle)}>
-              Passer à {planName(upgrade)}
-            </button>
+            <div className="flex flex-wrap items-center gap-4">
+              <button type="button" className="btn btn-default btn-small" onClick={() => changePlan(planLine.id, upgrade.handle)}>
+                {t(`Passer à ${planName(upgrade)}`, `Switch to ${planName(upgrade)}`)}
+              </button>
+              <DetailsDialog product={upgrade} priceLine={`${fp(upgrade.price)}${perMonth}`} />
+            </div>
           </div>,
         )
       }
@@ -137,6 +201,7 @@ function DeviceUpsells({ device, group }: { device: PricedLine; group: PricedLin
 /** Accessoires qui vont avec un téléphone du panier, par usage, avec son pack */
 function CompatibleForDevice({ device, inCart }: { device: Product; inCart: string[] }) {
   const { products, addItem } = useCart()
+  const { t, fp } = useT()
   const pack = packFor(products, device)
   const packInCart = pack && inCart.includes(pack.handle)
   const groups = groupedAccessories(products, [device], [...inCart, ...packContents(pack)], 2)
@@ -150,30 +215,30 @@ function CompatibleForDevice({ device, inCart }: { device: Product; inCart: stri
   }
   return (
     <section aria-labelledby={`compat-${device.handle}`}>
-      <h2 id={`compat-${device.handle}`} className="h3">Compatibles avec votre {device.title}</h2>
+      <h2 id={`compat-${device.handle}`} className="h3">{t(`Compatibles avec votre ${device.title}`, `Compatible with your ${device.title}`)}</h2>
       {pack && !packInCart && (
         <div className="mb-4 flex flex-wrap items-center gap-4 bg-warm p-4">
           <ProductVisual product={pack} className="h-14 w-14 flex-none" />
           <p className="mb-0 flex-1">
             <strong>{pack.title}</strong>
-            <span className="block text-[0.875rem]">{formatPrice(pack.price)} au lieu de {formatPrice(packListPrice(products, pack))}</span>
+            <span className="block text-[0.875rem]">{fp(pack.price)} {t('au lieu de', 'instead of')} {fp(packListPrice(products, pack))}</span>
           </p>
-          <button type="button" className="btn btn-strong btn-small" onClick={() => add(pack, 'pack')}>Ajouter le pack</button>
+          <button type="button" className="btn btn-strong btn-small" onClick={() => add(pack, 'pack')}>{t('Ajouter le pack', 'Add the pack')}</button>
         </div>
       )}
       <div className="grid gap-4 sm:grid-cols-3">
         {groups.map((group) => (
           <div key={group.id}>
-            <p className="mb-2 font-bold">{group.label}</p>
+            <p className="mb-2 font-bold">{t(group.label, group.labelEn)}</p>
             <ul className="m-0 grid list-none gap-2 p-0">
               {group.items.map((accessory) => (
                 <li key={accessory.handle} className="card-o flex items-center gap-3 p-3">
                   <ProductVisual product={accessory} className="h-10 w-10 flex-none" />
                   <span className="flex-1 text-[0.875rem]">
                     <Link href={productUrl(accessory)} className="font-bold text-ink">{accessory.title}</Link>
-                    <span className="block">{formatPrice(accessory.price)}</span>
+                    <span className="block">{fp(accessory.price)}</span>
                   </span>
-                  <button type="button" className="btn btn-default btn-small btn-icon" onClick={() => add(accessory, 'accessoire')} aria-label={`Ajouter ${accessory.title}`}>
+                  <button type="button" className="btn btn-default btn-small btn-icon" onClick={() => add(accessory, 'accessoire')} aria-label={t(`Ajouter ${accessory.title}`, `Add ${accessory.title}`)}>
                     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" stroke="currentColor" strokeWidth="2"><path d="M8 2v12M2 8h12" /></svg>
                   </button>
                 </li>
@@ -188,17 +253,18 @@ function CompatibleForDevice({ device, inCart }: { device: Product; inCart: stri
 
 export function CartView({ banner }: { banner?: React.ReactNode }) {
   const { ready, lines } = useCart()
+  const { t } = useT()
 
-  if (!ready) return <p className="text-muted">Chargement du panier…</p>
+  if (!ready) return <p className="text-muted">{t('Chargement du panier…', 'Loading your basket…')}</p>
 
   if (!lines.length) {
     return (
       <div className="card-o p-10 text-center">
-        <p className="h3">Votre panier est vide</p>
-        <p className="text-muted">Commencez par un forfait, ou choisissez votre prochain téléphone.</p>
+        <p className="h3">{t('Votre panier est vide', 'Your basket is empty')}</p>
+        <p className="text-muted">{t('Commencez par un forfait, ou choisissez votre prochain téléphone.', 'Start with a plan, or choose your next phone.')}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/forfaits" className="btn btn-strong">Voir les forfaits</Link>
-          <Link href="/telephones" className="btn btn-default">Voir les téléphones</Link>
+          <Link href="/forfaits" className="btn btn-strong">{t('Voir les forfaits', 'See plans')}</Link>
+          <Link href="/telephones" className="btn btn-default">{t('Voir les téléphones', 'See phones')}</Link>
         </div>
       </div>
     )
@@ -225,7 +291,7 @@ export function CartView({ banner }: { banner?: React.ReactNode }) {
             <section key={groupId} className="card-o px-6 pt-5" aria-label={title}>
               <h2 className="h4 mb-0">{title}</h2>
               {plan && device && device.unitPrice < device.listPrice && (
-                <p className="mb-0 text-[0.875rem] text-muted">Engagement 24 mois sur le forfait en échange de la remise.</p>
+                <p className="mb-0 text-[0.875rem] text-muted">{t('Engagement 24 mois sur le forfait en échange de la remise.', '24-month commitment on the plan in return for the discount.')}</p>
               )}
               <ul className="m-0 list-none divide-y divide-[var(--bs-color-border-muted)] p-0">
                 {group.map((line) => (
@@ -238,8 +304,8 @@ export function CartView({ banner }: { banner?: React.ReactNode }) {
         })}
 
         {singles.length > 0 && (
-          <section className="card-o px-6 pt-5" aria-label="Autres articles">
-            <h2 className="h4 mb-0">{groups.size ? 'Autres articles' : 'Articles'}</h2>
+          <section className="card-o px-6 pt-5" aria-label={t('Autres articles', 'Other items')}>
+            <h2 className="h4 mb-0">{groups.size ? t('Autres articles', 'Other items') : t('Articles', 'Items')}</h2>
             <ul className="m-0 list-none divide-y divide-[var(--bs-color-border-muted)] p-0">
               {singles.map((line) => (
                 <div key={line.id}>
@@ -258,7 +324,7 @@ export function CartView({ banner }: { banner?: React.ReactNode }) {
         {banner}
       </div>
 
-      <CartSummary cta={{ href: '/commande', label: 'Passer commande' }} />
+      <CartSummary cta={{ href: '/commande', label: t('Passer commande', 'Checkout') }} />
     </div>
   )
 }

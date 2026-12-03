@@ -1,0 +1,86 @@
+{
+  "homepage": {
+    "heroTitle": "Abrodia’s 5G network, with the phone that goes with it",
+    "heroText": "No-commitment plans, phones up to €300 off with a plan, and 24 interest-free instalments on your whole basket.",
+    "heroPlan": "forfait-max",
+    "reassurance": [
+      {
+        "title": "24 interest-free instalments",
+        "text": "On your phone, its accessories and connected devices, in a single payment plan."
+      },
+      {
+        "title": "Trade in your old phone",
+        "text": "Valued in four questions, paid by bank transfer after inspection."
+      },
+      {
+        "title": "eSIM in 10 minutes",
+        "text": "Activated as soon as your order is confirmed, no waiting for a SIM card."
+      },
+      {
+        "title": "14 days to change your mind",
+        "text": "Free returns at a pick-up point, free delivery in 48 hours."
+      }
+    ]
+  },
+  "banners": [
+    {
+      "title": "Up to €300 off your phone",
+      "text": "With an Essential, Max or Unlimited Plan and a 24-month commitment. Pay the rest in 24 interest-free instalments.",
+      "placement": "home",
+      "ctaLabel": "See phones",
+      "ctaHref": "/telephones",
+      "tone": "pelote"
+    },
+    {
+      "title": "Online exclusive: Kestrel Pro 12, €50 less than in store",
+      "text": "€899 instead of €949, or even less with a plan. Only for orders placed on the website.",
+      "placement": "telephones",
+      "ctaLabel": "Discover the Kestrel Pro 12",
+      "ctaHref": "/telephones/kestrel-pro-12",
+      "tone": "myrtille"
+    },
+    {
+      "title": "Express delivery for €4.90",
+      "text": "Order before 3 pm, get it tomorrow.",
+      "placement": "panier",
+      "tone": "citron"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I keep my number?",
+      "answer": "Yes. Ask your current operator for your number transfer code and enter it during checkout. The transfer takes three working days and cancels your old plan automatically.",
+      "topic": "commande"
+    },
+    {
+      "question": "How does the phone discount work?",
+      "answer": "With an Essential, Max or Unlimited Plan, the phone price drops by €100 to €300 in exchange for a 24-month commitment on the plan.",
+      "topic": "telephones"
+    },
+    {
+      "question": "What is an eSIM?",
+      "answer": "A SIM card built into the phone. You activate it by scanning a QR code, with no card to wait for.",
+      "topic": "forfaits"
+    },
+    {
+      "question": "What does Mobile Insurance cover?",
+      "answer": "Damage cover includes accidental damage, liquid damage and out-of-warranty faults. Damage + Theft adds theft and loss, with a replacement phone delivered within 24 hours.",
+      "topic": "assurance"
+    },
+    {
+      "question": "Can I pay in instalments?",
+      "answer": "Yes, in 24 interest-free monthly payments from €100, or in 4 or 12 instalments with Klarna or PayPal. Financing covers your whole basket: phone, accessories and connected devices. On this demo site, no credit is actually granted.",
+      "topic": "commande"
+    },
+    {
+      "question": "How does trading in my old phone work?",
+      "answer": "Answer four questions on the phone page to get an estimate. Then send your old phone with the label provided: the amount is paid by bank transfer after inspection.",
+      "topic": "telephones"
+    },
+    {
+      "question": "Can I insure my phone after buying it?",
+      "answer": "Yes, within 30 days of delivery, from your account or by phone.",
+      "topic": "assurance"
+    }
+  ]
+}

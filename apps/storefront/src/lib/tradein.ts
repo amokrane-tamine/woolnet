@@ -15,13 +15,13 @@ export const TRADE_IN_MODELS: TradeInModel[] = [
   { id: 'kestrel-pro-10', label: 'Kestrel Pro 10', brand: 'Kestrel', value: 16000 },
   { id: 'kestrel-lite-2', label: 'Kestrel Lite 2', brand: 'Kestrel', value: 6000 },
   { id: 'orbis-one', label: 'Orbis One', brand: 'Orbis', value: 11000 },
-  { id: 'autre', label: 'Autre modèle', brand: 'Autre', value: 2000 },
+  { id: 'autre', label: 'Autre modèle / Other model', brand: 'Autre', value: 2000 },
 ]
 
 export const TRADE_IN_QUESTIONS = [
-  { id: 'power', label: 'Il s’allume et se recharge normalement', penalty: 1 },
-  { id: 'screen', label: 'L’écran est intact, sans fissure', penalty: 0.5 },
-  { id: 'body', label: 'La coque est sans rayure profonde ni choc', penalty: 0.2 },
+  { id: 'power', fr: 'Il s’allume et se recharge normalement', en: 'It turns on and charges normally', penalty: 1 },
+  { id: 'screen', fr: 'L’écran est intact, sans fissure', en: 'The screen is intact, with no cracks', penalty: 0.5 },
+  { id: 'body', fr: 'La coque est sans rayure profonde ni choc', en: 'The body has no deep scratches or dents', penalty: 0.2 },
 ] as const
 
 export type TradeInAnswers = Partial<Record<(typeof TRADE_IN_QUESTIONS)[number]['id'], boolean>>

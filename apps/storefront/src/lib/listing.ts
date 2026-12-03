@@ -19,7 +19,7 @@ export function buildHref(base: string, params: Params, patch: Params) {
   return qs ? `${base}?${qs}` : base
 }
 
-export type PriceRange = { id: string; label: string; min?: number; max?: number }
+export type PriceRange = { id: string; label: string; labelEn: string; min?: number; max?: number }
 
 export const inRange = (cents: number, range?: PriceRange) =>
   !range || ((range.min === undefined || cents >= range.min) && (range.max === undefined || cents < range.max))

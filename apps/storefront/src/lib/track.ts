@@ -14,6 +14,7 @@ export type TrackEvent =
   | { event: 'cross_sell_view'; placement: CrossSellPlacement; offer: string; product?: string }
   | { event: 'cross_sell_add'; placement: CrossSellPlacement; offer: string; product?: string; value?: number }
   | { event: 'insurance_choice'; placement: CrossSellPlacement; choice: string; product?: string }
+  | { event: 'payment_choice'; placement: CrossSellPlacement; choice: string; product?: string }
   | { event: 'trade_in_estimate'; model: string; value: number }
   | { event: 'add_to_cart'; product: string; value: number }
   | { event: 'purchase'; order: string; value: number; installments: boolean }

@@ -49,3 +49,42 @@ export const canPayInInstallments = (cents: number) => cents >= INSTALLMENT_MIN_
 export function installment(cents: number, months = INSTALLMENT_MONTHS) {
   return Math.ceil(cents / months)
 }
+
+/**
+ * Modes de paiement de ce qui se paie aujourd'hui (simulés) :
+ * comptant, 4 ou 12 fois sans frais avec Klarna ou PayPal, 24 fois sans frais
+ * avec le financement Orange Abrodia (tout le panier, accessoires compris).
+ */
+export type PaymentPlan = 'comptant' | '4x' | '12x' | '24x'
+export type PaymentProvider = 'carte' | 'klarna' | 'paypal' | 'abrodia'
+export type PaymentChoice = { plan: PaymentPlan; provider: PaymentProvider }
+
+export const PAYMENT_MONTHS: Record<PaymentPlan, number> = { comptant: 1, '4x': 4, '12x': 12, '24x': 24 }
+
+/** Fournisseurs proposés pour chaque formule */
+export const PAYMENT_PROVIDERS: Record<PaymentPlan, PaymentProvider[]> = {
+  comptant: ['carte', 'paypal'],
+  '4x': ['klarna', 'paypal'],
+  '12x': ['klarna'],
+  '24x': ['abrodia'],
+}
+
+export const PROVIDER_NAME: Record<PaymentProvider, string> = {
+  carte: 'Carte bancaire',
+  klarna: 'Klarna',
+  paypal: 'PayPal',
+  abrodia: 'Orange Abrodia',
+}
+
+/** La formule est-elle possible pour ce montant ? (24 fois dès 100 €, 4 et 12 fois dès 50 €) */
+export function paymentAvailable(plan: PaymentPlan, cents: number) {
+  if (plan === 'comptant') return true
+  if (plan === '24x') return cents >= INSTALLMENT_MIN_TOTAL
+  return cents >= 5000
+}
+
+/** Formule par défaut : tout en mensuel quand un téléphone cher accompagne un forfait */
+export function defaultPayment(todayCents: number, hasMonthly: boolean, hasDevice: boolean): PaymentChoice {
+  if (hasMonthly && hasDevice && todayCents >= INSTALLMENT_MIN_TOTAL) return { plan: '24x', provider: 'abrodia' }
+  return { plan: 'comptant', provider: 'carte' }
+}

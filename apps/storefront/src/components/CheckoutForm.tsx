@@ -5,10 +5,11 @@ import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 import { placeOrder, type CheckoutInput } from '@/lib/actions'
 import { useCart } from '@/lib/cart'
-import { formatPrice } from '@/lib/format'
-import { canPayInInstallments, installment, INSTALLMENT_MONTHS } from '@/lib/pricing'
+import { useT } from '@/lib/locale-client'
+import { PROVIDER_NAME } from '@/lib/pricing'
 import { track } from '@/lib/track'
 import { CartSummary } from './CartSummary'
+import { paymentBreakdown, PaymentOptions, usePaymentChoice } from './PaymentOptions'
 
 const EXPRESS_PRICE = 490
 
@@ -35,30 +36,31 @@ function Field({
 }
 
 export function CheckoutForm() {
-  const { ready, lines, todayTotal, clear, tradeIn } = useCart()
+  const { ready, lines, todayTotal, monthlyTotal, clear, tradeIn } = useCart()
+  const { t, fp } = useT()
   const router = useRouter()
   const [pending, startTransition] = useTransition()
   const [errors, setErrors] = useState<Errors>({})
   const [serverError, setServerError] = useState('')
   const [delivery, setDelivery] = useState<'standard' | 'express'>('standard')
   const [keepNumber, setKeepNumber] = useState(false)
-  const [payment, setPayment] = useState<'comptant' | '24x'>('comptant')
 
   const hasPlan = lines.some((l) => l.product.kind === 'plan')
   const hasInsurance = lines.some((l) => l.product.kind === 'insurance')
   const deliveryPrice = delivery === 'express' ? EXPRESS_PRICE : 0
   const total = todayTotal + deliveryPrice
-  const financeable = canPayInInstallments(total)
-  const paymentMode = financeable ? payment : 'comptant'
+  const choice = usePaymentChoice(total)
+  const split = paymentBreakdown(choice, total, monthlyTotal)
+  const paymentMode = choice.plan
   const hasPhone = lines.some((l) => l.product.kind === 'phone')
   const uninsuredPhone = lines.some((l) => l.product.kind === 'phone' && !lines.some((i) => i.insuresLineId === l.id))
 
-  if (!ready) return <p className="text-muted">Chargement…</p>
+  if (!ready) return <p className="text-muted">{t('Chargement…', 'Loading…')}</p>
   if (!lines.length) {
     return (
       <div className="card-o p-10 text-center">
-        <p className="h3">Votre panier est vide</p>
-        <Link href="/forfaits" className="btn btn-strong mt-4">Voir les forfaits</Link>
+        <p className="h3">{t('Votre panier est vide', 'Your basket is empty')}</p>
+        <Link href="/forfaits" className="btn btn-strong mt-4">{t('Voir les forfaits', 'See plans')}</Link>
       </div>
     )
   }
@@ -69,19 +71,19 @@ export function CheckoutForm() {
     const get = (key: string) => String(data.get(key) ?? '').trim()
     const next: Errors = {}
 
-    if (!/^\S+@\S+\.\S+$/.test(get('email'))) next.email = 'Saisissez une adresse e-mail valide, par exemple nom@exemple.fr.'
-    if (!get('firstName')) next.firstName = 'Saisissez votre prénom.'
-    if (!get('lastName')) next.lastName = 'Saisissez votre nom.'
-    if (!/^0[1-9](\s?\d{2}){4}$/.test(get('phone'))) next.phone = 'Saisissez un numéro à 10 chiffres, par exemple 06 12 34 56 78.'
-    if (!get('address1')) next.address1 = 'Saisissez votre adresse.'
-    if (!/^\d{5}$/.test(get('postalCode'))) next.postalCode = 'Le code postal contient 5 chiffres.'
-    if (!get('city')) next.city = 'Saisissez votre ville.'
+    if (!/^\S+@\S+\.\S+$/.test(get('email'))) next.email = t('Saisissez une adresse e-mail valide, par exemple nom@exemple.fr.', 'Enter a valid email address, for example name@example.com.')
+    if (!get('firstName')) next.firstName = t('Saisissez votre prénom.', 'Enter your first name.')
+    if (!get('lastName')) next.lastName = t('Saisissez votre nom.', 'Enter your last name.')
+    if (!/^0[1-9](\s?\d{2}){4}$/.test(get('phone'))) next.phone = t('Saisissez un numéro à 10 chiffres, par exemple 06 12 34 56 78.', 'Enter a 10-digit number, for example 06 12 34 56 78.')
+    if (!get('address1')) next.address1 = t('Saisissez votre adresse.', 'Enter your address.')
+    if (!/^\d{5}$/.test(get('postalCode'))) next.postalCode = t('Le code postal contient 5 chiffres.', 'The postcode has 5 digits.')
+    if (!get('city')) next.city = t('Saisissez votre ville.', 'Enter your town or city.')
     if (hasPlan && keepNumber) {
-      if (!/^0[67](\s?\d{2}){4}$/.test(get('portNumber'))) next.portNumber = 'Saisissez le numéro mobile à conserver (06 ou 07).'
-      if (!/^[0-9A-Z]{12}$/i.test(get('rio').replace(/\s/g, ''))) next.rio = 'Le code RIO contient 12 caractères.'
+      if (!/^0[67](\s?\d{2}){4}$/.test(get('portNumber'))) next.portNumber = t('Saisissez le numéro mobile à conserver (06 ou 07).', 'Enter the mobile number to keep (06 or 07).')
+      if (!/^[0-9A-Z]{12}$/i.test(get('rio').replace(/\s/g, ''))) next.rio = t('Le code RIO contient 12 caractères.', 'The transfer code (RIO) has 12 characters.')
     }
-    if (!data.get('cgv')) next.cgv = 'Acceptez les conditions générales pour continuer.'
-    if (hasInsurance && !data.get('notice')) next.notice = 'Confirmez avoir lu la notice d’information de l’assurance.'
+    if (!data.get('cgv')) next.cgv = t('Acceptez les conditions générales pour continuer.', 'Accept the terms and conditions to continue.')
+    if (hasInsurance && !data.get('notice')) next.notice = t('Confirmez avoir lu la notice d’information de l’assurance.', 'Confirm you have read the insurance information notice.')
 
     setErrors(next)
     if (Object.keys(next).length) {
@@ -98,6 +100,7 @@ export function CheckoutForm() {
       sim: (get('sim') as 'esim' | 'physique') || 'esim',
       portability: { keepNumber: hasPlan && keepNumber, number: get('portNumber') || undefined, rio: get('rio') || undefined },
       payment: paymentMode,
+      paymentProvider: choice.provider,
       tradeIn: hasPhone && tradeIn ? { model: tradeIn.label, value: tradeIn.value } : undefined,
     }
 
@@ -108,7 +111,7 @@ export function CheckoutForm() {
         setServerError(result.error)
         return
       }
-      track({ event: 'purchase', order: result.orderNumber, value: total, installments: paymentMode === '24x' })
+      track({ event: 'purchase', order: result.orderNumber, value: total, installments: paymentMode !== 'comptant' })
       const params = new URLSearchParams({
         n: result.orderNumber,
         mode: result.mode,
@@ -117,6 +120,7 @@ export function CheckoutForm() {
         plan: hasPlan ? '1' : '0',
         assurer: uninsuredPhone ? '1' : '0',
         paiement: paymentMode,
+        fournisseur: choice.provider,
       })
       clear()
       router.push(`/commande/confirmation?${params}`)
@@ -127,117 +131,100 @@ export function CheckoutForm() {
     <form noValidate onSubmit={onSubmit} className="grid gap-10 lg:grid-cols-[1fr_24rem]">
       <div className="grid content-start gap-8">
         <section className="card-o p-6 md:p-8" aria-labelledby="step-contact">
-          <h2 id="step-contact" className="h3">Vos coordonnées</h2>
+          <h2 id="step-contact" className="h3">{t('Vos coordonnées', 'Your details')}</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <Field name="email" label="E-mail" type="email" autoComplete="email" error={errors.email} hint="Pour le suivi de commande et votre QR code eSIM." />
+              <Field name="email" label={t('E-mail', 'Email')} type="email" autoComplete="email" error={errors.email} hint={t('Pour le suivi de commande et votre QR code eSIM.', 'For order tracking and your eSIM QR code.')} />
             </div>
-            <Field name="firstName" label="Prénom" autoComplete="given-name" error={errors.firstName} />
-            <Field name="lastName" label="Nom" autoComplete="family-name" error={errors.lastName} />
-            <Field name="phone" label="Téléphone de contact" type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} />
+            <Field name="firstName" label={t('Prénom', 'First name')} autoComplete="given-name" error={errors.firstName} />
+            <Field name="lastName" label={t('Nom', 'Last name')} autoComplete="family-name" error={errors.lastName} />
+            <Field name="phone" label={t('Téléphone de contact', 'Contact phone')} type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} />
           </div>
         </section>
 
         {hasPlan && (
           <section className="card-o p-6 md:p-8" aria-labelledby="step-line">
-            <h2 id="step-line" className="h3">Votre ligne</h2>
+            <h2 id="step-line" className="h3">{t('Votre ligne', 'Your line')}</h2>
             <fieldset className="mt-5">
-              <legend className="filter-title">Type de carte SIM</legend>
+              <legend className="filter-title">{t('Type de carte SIM', 'SIM type')}</legend>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 <label className="choice">
                   <input type="radio" name="sim" value="esim" defaultChecked />
-                  <span><span className="block font-bold">eSIM</span><span className="text-[0.875rem] text-muted">QR code par e-mail, ligne active en 10 minutes</span></span>
+                  <span><span className="block font-bold">eSIM</span><span className="text-[0.875rem] text-muted">{t('QR code par e-mail, ligne active en 10 minutes', 'QR code by email, line active in 10 minutes')}</span></span>
                 </label>
                 <label className="choice">
                   <input type="radio" name="sim" value="physique" />
-                  <span><span className="block font-bold">Carte SIM</span><span className="text-[0.875rem] text-muted">Livrée avec votre commande</span></span>
+                  <span><span className="block font-bold">{t('Carte SIM', 'SIM card')}</span><span className="text-[0.875rem] text-muted">{t('Livrée avec votre commande', 'Delivered with your order')}</span></span>
                 </label>
               </div>
             </fieldset>
             <fieldset className="mt-6">
-              <legend className="filter-title">Votre numéro</legend>
+              <legend className="filter-title">{t('Votre numéro', 'Your number')}</legend>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 <label className="choice">
                   <input type="radio" name="keep" checked={!keepNumber} onChange={() => setKeepNumber(false)} />
-                  <span className="font-bold">Nouveau numéro</span>
+                  <span className="font-bold">{t('Nouveau numéro', 'New number')}</span>
                 </label>
                 <label className="choice">
                   <input type="radio" name="keep" checked={keepNumber} onChange={() => setKeepNumber(true)} />
-                  <span className="font-bold">Garder mon numéro</span>
+                  <span className="font-bold">{t('Garder mon numéro', 'Keep my number')}</span>
                 </label>
               </div>
             </fieldset>
             {keepNumber && (
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <Field name="portNumber" label="Numéro à conserver" type="tel" inputMode="tel" error={errors.portNumber} />
-                <Field name="rio" label="Code RIO" autoCapitalize="characters" maxLength={14} error={errors.rio} hint="Appelez le 3179 depuis votre ligne actuelle pour l’obtenir." />
+                <Field name="portNumber" label={t('Numéro à conserver', 'Number to keep')} type="tel" inputMode="tel" error={errors.portNumber} />
+                <Field name="rio" label={t('Code RIO', 'Transfer code (RIO)')} autoCapitalize="characters" maxLength={14} error={errors.rio} hint={t('Appelez le 3179 depuis votre ligne actuelle pour l’obtenir.', 'Call 3179 from your current line to get it.')} />
               </div>
             )}
-            <p className="mb-0 mt-5 text-[0.875rem] text-muted">Une pièce d’identité vous sera demandée à l’activation, comme pour toute ouverture de ligne mobile.</p>
+            <p className="mb-0 mt-5 text-[0.875rem] text-muted">{t('Une pièce d’identité vous sera demandée à l’activation, comme pour toute ouverture de ligne mobile.', 'You will be asked for ID at activation, as for any new mobile line.')}</p>
           </section>
         )}
 
         <section className="card-o p-6 md:p-8" aria-labelledby="step-delivery">
-          <h2 id="step-delivery" className="h3">Livraison</h2>
+          <h2 id="step-delivery" className="h3">{t('Livraison', 'Delivery')}</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_10rem_1fr]">
             <div className="sm:col-span-3">
-              <Field name="address1" label="Adresse" autoComplete="address-line1" error={errors.address1} />
+              <Field name="address1" label={t('Adresse', 'Address')} autoComplete="address-line1" error={errors.address1} />
             </div>
-            <Field name="postalCode" label="Code postal" autoComplete="postal-code" inputMode="numeric" maxLength={5} error={errors.postalCode} />
+            <Field name="postalCode" label={t('Code postal', 'Postcode')} autoComplete="postal-code" inputMode="numeric" maxLength={5} error={errors.postalCode} />
             <div className="sm:col-span-2">
-              <Field name="city" label="Ville" autoComplete="address-level2" error={errors.city} />
+              <Field name="city" label={t('Ville', 'Town or city')} autoComplete="address-level2" error={errors.city} />
             </div>
           </div>
           <fieldset className="mt-6">
-            <legend className="filter-title">Mode de livraison</legend>
+            <legend className="filter-title">{t('Mode de livraison', 'Delivery method')}</legend>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               <label className="choice">
                 <input type="radio" name="delivery" checked={delivery === 'standard'} onChange={() => setDelivery('standard')} />
-                <span className="flex-1"><span className="block font-bold">Standard, offerte</span><span className="text-[0.875rem] text-muted">En 48 h à domicile</span></span>
+                <span className="flex-1"><span className="block font-bold">{t('Standard, offerte', 'Standard, free')}</span><span className="text-[0.875rem] text-muted">{t('En 48 h à domicile', 'Home delivery in 48 h')}</span></span>
               </label>
               <label className="choice">
                 <input type="radio" name="delivery" checked={delivery === 'express'} onChange={() => setDelivery('express')} />
-                <span className="flex-1"><span className="block font-bold">Express, {formatPrice(EXPRESS_PRICE)}</span><span className="text-[0.875rem] text-muted">Demain si commandé avant 15 h</span></span>
+                <span className="flex-1"><span className="block font-bold">Express, {fp(EXPRESS_PRICE)}</span><span className="text-[0.875rem] text-muted">{t('Demain si commandé avant 15 h', 'Tomorrow if ordered before 3 pm')}</span></span>
               </label>
             </div>
           </fieldset>
         </section>
 
         <section className="card-o p-6 md:p-8" aria-labelledby="step-payment">
-          <h2 id="step-payment" className="h3">Paiement</h2>
+          <h2 id="step-payment" className="h3">{t('Paiement', 'Payment')}</h2>
           <div className="alert alert-info">
             <div className="alert-icon" />
-            <p className="alert-label">Site de démonstration : le paiement est simulé, aucune donnée bancaire n’est demandée et aucun crédit n’est accordé.</p>
+            <p className="alert-label">{t('Site de démonstration : le paiement est simulé, aucune donnée bancaire n’est demandée et aucun crédit n’est accordé.', 'Demo site: payment is simulated, no bank details are requested and no credit is granted.')}</p>
           </div>
-          <fieldset className="mt-5">
-            <legend className="filter-title">Comment souhaitez-vous payer {formatPrice(total)} ?</legend>
-            <div className="grid gap-2 sm:grid-cols-2">
-              <label className="choice">
-                <input type="radio" name="payment" checked={paymentMode === 'comptant'} onChange={() => setPayment('comptant')} />
-                <span><span className="block font-bold">En une fois</span><span className="text-[0.875rem] text-muted">{formatPrice(total)} aujourd’hui</span></span>
-              </label>
-              <label className={`choice ${financeable ? '' : 'opacity-50'}`}>
-                <input type="radio" name="payment" disabled={!financeable} checked={paymentMode === '24x'} onChange={() => setPayment('24x')} />
-                <span>
-                  <span className="block font-bold">En {INSTALLMENT_MONTHS} fois sans frais</span>
-                  <span className="text-[0.875rem] text-muted">
-                    {financeable ? `${formatPrice(installment(total))}/mois, téléphone, accessoires et objets compris` : 'À partir de 100 € d’achat'}
-                  </span>
-                </span>
-              </label>
-            </div>
-          </fieldset>
+          <PaymentOptions total={total} name="payment" />
           <div className="mt-5 grid gap-3">
             <label className="flex gap-3">
               <input type="checkbox" name="cgv" className="mt-1 h-5 w-5 accent-black" aria-describedby={errors.cgv ? 'cgv-error' : undefined} />
-              <span>J’accepte les conditions générales de vente et de service Orange Abrodia.</span>
+              <span>{t('J’accepte les conditions générales de vente et de service Orange Abrodia.', 'I accept the Orange Abrodia terms of sale and service.')}</span>
             </label>
             {errors.cgv && <p id="cgv-error" className="text-[0.875rem] font-bold text-negative">{errors.cgv}</p>}
             {hasInsurance && (
               <>
                 <label className="flex gap-3">
                   <input type="checkbox" name="notice" className="mt-1 h-5 w-5 accent-black" aria-describedby={errors.notice ? 'notice-error' : undefined} />
-                  <span>J’ai lu la notice d’information et le document d’information produit de l’Assurance Mobile.</span>
+                  <span>{t('J’ai lu la notice d’information et le document d’information produit de l’Assurance Mobile.', 'I have read the information notice and product information document for Mobile Insurance.')}</span>
                 </label>
                 {errors.notice && <p id="notice-error" className="text-[0.875rem] font-bold text-negative">{errors.notice}</p>}
               </>
@@ -246,14 +233,16 @@ export function CheckoutForm() {
         </section>
       </div>
 
-      <CartSummary deliveryPrice={deliveryPrice}>
+      <CartSummary deliveryPrice={deliveryPrice} showPayment={false}>
         {serverError && <p role="alert" className="error-text mt-4">{serverError}</p>}
         <button type="submit" disabled={pending} className="btn btn-brand mt-6 w-full">
           {pending
-            ? 'Commande en cours…'
+            ? t('Commande en cours…', 'Placing your order…')
             : paymentMode === '24x'
-              ? `Commander, ${formatPrice(installment(total))}/mois`
-              : `Payer ${formatPrice(total)} et commander`}
+              ? t(`Commander, ${fp(split.monthlyDuring)}/mois`, `Order, ${fp(split.monthlyDuring)}/month`)
+              : paymentMode === 'comptant'
+                ? t(`Payer ${fp(total)} et commander`, `Pay ${fp(total)} and order`)
+                : t(`Payer avec ${PROVIDER_NAME[choice.provider]}, ${fp(split.today)} aujourd’hui`, `Pay with ${PROVIDER_NAME[choice.provider]}, ${fp(split.today)} today`)}
         </button>
       </CartSummary>
     </form>

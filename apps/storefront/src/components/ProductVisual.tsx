@@ -197,7 +197,7 @@ function Pack() {
       <rect x="68" y="36" width="76" height="120" rx="14" fill="#E0E0E0" stroke="#BBBBBB" strokeWidth="2" />
       <rect x="96" y="96" width="64" height="70" rx="12" fill="#FFFFFF" stroke="#BBBBBB" strokeWidth="3" />
       <rect x="40" y="150" width="58" height="30" fill="#FF7900" />
-      <text x="69" y="171" textAnchor="middle" fontSize="16" fontWeight="700" fill="#000000" fontFamily="sans-serif">3 en 1</text>
+      <text x="69" y="171" textAnchor="middle" fontSize="16" fontWeight="700" fill="#000000" fontFamily="sans-serif">×3</text>
     </g>
   )
 }

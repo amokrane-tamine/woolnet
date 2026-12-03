@@ -1,6 +1,6 @@
 import type { Spec } from '@/lib/types'
 
-export function Specs({ specs, title = 'Caractéristiques' }: { specs: Spec[]; title?: string }) {
+export function Specs({ specs, title }: { specs: Spec[]; title: string }) {
   if (!specs.length) return null
   return (
     <section aria-labelledby="specs-title">

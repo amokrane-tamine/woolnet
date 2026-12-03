@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useCart } from '@/lib/cart'
-import { formatPrice } from '@/lib/format'
+import { useT } from '@/lib/locale-client'
 import { planName } from '@/lib/names'
 import type { Product } from '@/lib/types'
 import { Price } from './Price'
@@ -10,16 +10,19 @@ import { Price } from './Price'
 /**
  * Carte forfait. Le téléphone est proposé sur la carte même (bonne pratique
  * Pologne, Belgique) : remise maximale et lien vers les téléphones déjà
- * remisés pour ce forfait.
+ * remisés pour ce forfait. Le nom mène à la page détaillée du forfait.
  */
 export function PlanCard({ plan, headingLevel = 'h3' }: { plan: Product; headingLevel?: 'h2' | 'h3' }) {
   const { addPlan } = useCart()
+  const { t, fp } = useT()
   const Heading = headingLevel
   const popular = Boolean(plan.popular)
   return (
     <article className={`card-o relative flex w-full flex-col p-6 ${popular ? 'border-line-strong shadow-[inset_0_0_0_1px_var(--bs-color-border-emphasized)]' : ''}`}>
-      {popular && <p className="tag tag-accent absolute -top-4 left-6 m-0">Le plus choisi</p>}
-      <Heading className="h3 mb-1">{planName(plan)}</Heading>
+      {popular && <p className="tag tag-accent absolute -top-4 left-6 m-0">{t('Le plus choisi', 'Most popular')}</p>}
+      <Heading className="h3 mb-1">
+        <Link href={`/forfaits/${plan.handle}`} className="text-ink no-underline hover:underline">{planName(plan)}</Link>
+      </Heading>
       <p className="mb-0 text-[0.875rem] text-muted">{plan.tagline}</p>
       <p className="mb-0 mt-5 text-[2.5rem] font-bold leading-none tracking-[-0.02em]">
         {plan.data}
@@ -38,11 +41,15 @@ export function PlanCard({ plan, headingLevel = 'h3' }: { plan: Product; heading
       </ul>
       <div className="mt-auto grid gap-2 pt-6">
         <button type="button" onClick={() => addPlan(plan.handle)} className={`btn ${popular ? 'btn-brand' : 'btn-strong'}`}>
-          Choisir {planName(plan)}
+          {t('Choisir', 'Choose')} {planName(plan)}
         </button>
-        {plan.planFor === 'phone' && (plan.subsidy ?? 0) > 0 && (
+        {plan.planFor === 'phone' && (plan.subsidy ?? 0) > 0 ? (
           <Link href={`/telephones?forfait=${plan.handle}`} className="link link-chevron self-center">
-            Avec un téléphone : jusqu’à {formatPrice(plan.subsidy!)} de remise
+            {t(`Avec un téléphone : jusqu’à ${fp(plan.subsidy!)} de remise`, `With a phone: up to ${fp(plan.subsidy!)} off`)}
+          </Link>
+        ) : (
+          <Link href={`/forfaits/${plan.handle}`} className="link link-chevron self-center">
+            {t('Détails du forfait', 'Plan details')}
           </Link>
         )}
       </div>

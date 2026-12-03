@@ -2,6 +2,7 @@
 
 import { getCatalog, getRegionId, isMedusaConfigured, medusaFetch } from './catalog'
 import type { CartLine } from './cart'
+import type { PaymentPlan, PaymentProvider } from './pricing'
 
 /**
  * Passage de commande.
@@ -21,8 +22,9 @@ export type CheckoutInput = {
   delivery: 'standard' | 'express'
   sim: 'esim' | 'physique'
   portability: { keepNumber: boolean; number?: string; rio?: string }
-  /** Paiement comptant ou en 24 fois sans frais sur tout le panier (simulé) */
-  payment: 'comptant' | '24x'
+  /** Formule de paiement de ce qui se paie aujourd'hui (simulée) */
+  payment: PaymentPlan
+  paymentProvider: PaymentProvider
   /** Reprise estimée de l'ancien téléphone, versée après contrôle */
   tradeIn?: { model: string; value: number }
 }
@@ -96,6 +98,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
           numero_porte: input.portability.number ?? null,
           rio: input.portability.rio ?? null,
           paiement: input.payment,
+          fournisseur_paiement: input.paymentProvider,
           reprise_modele: input.tradeIn?.model ?? null,
           reprise_estimation: input.tradeIn?.value ?? null,
         },

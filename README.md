@@ -84,6 +84,10 @@ Medusa ne connaît pas nativement les forfaits ni les remises liées à un abonn
 
 Dans une commande, le forfait et l'assurance valent 0 € (rien à payer le jour de l'achat) et leur prix mensuel est stocké dans les métadonnées de la ligne. Les lignes d'un même pack partagent un `group_id`.
 
+## Langues
+
+Le site est bilingue : anglais par défaut, français par le sélecteur EN / FR en haut de page (cookie `lang`). Les textes de l'interface s'écrivent `t('texte FR', 'English text')` (`src/lib/i18n.ts`, `useT()` côté client, `getT()` côté serveur). Le catalogue anglais est un jeu de surcharges par produit (`src/data/catalog.en.json`) et le contenu éditorial anglais vit dans `src/data/content.en.json`.
+
 ## Design Orange (OUDS Web)
 
 Le storefront charge `@ouds/web-orange` 1.6.0 (CSS officiel du thème Orange) : police Helvetica Neue Orange, boutons, liens, tags, champs, alertes, fil d'Ariane et couleurs sémantiques `--bs-color-*`. Tailwind ne sert qu'à la mise en page, ses couleurs pointent vers ces tokens (`apps/storefront/src/app/(frontend)/styles.css`).

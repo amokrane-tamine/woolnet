@@ -18,7 +18,12 @@ Source : diagnostic « Digital additional sales acceleration », Sofrecom, novem
 
 - **Offres réservées au site** : le Kestrel Pro 12 affiche « Exclusivité web » et son prix en boutique barré (`webExclusive`, `storePrice`).
 - **Assurance au prix du téléphone** : un seul prix affiché, calculé selon le téléphone, sans palier à choisir (`insurancePrice`).
-- **Suivi de l'entonnoir** : vue, ajout ou refus de chaque suggestion, à côté de la conversion principale (`track.ts`, événements `cross_sell_view`, `cross_sell_add`, `insurance_choice`, `trade_in_estimate`, `purchase`).
+- **Paiement fractionné** : 4 ou 12 fois sans frais avec Klarna ou PayPal dès la fiche (boutons qui ajoutent au panier et ouvrent le paiement), 24 fois avec Orange Abrodia. Avec un téléphone et un forfait, le panier propose par défaut « Tout en mensuel » (mensualité du téléphone et forfait en un seul montant), puis « Comptant + forfait » (`PaymentOptions.tsx`, `defaultPayment`).
+- **« Voir plus »** : chaque forfait, assurance, accessoire ou téléphone proposé en vente additionnelle ouvre une fenêtre de détail sans quitter la page (`DetailsDialog.tsx`).
+- **FAQ produit pour le GEO** : chaque page de forfait, téléphone, objet connecté, accessoire et la page assurance finit par une FAQ courte générée depuis le catalogue, publiée aussi en données structurées schema.org `FAQPage` (`lib/faq.ts`).
+- **Un forfait déjà au panier n'est pas reproposé** : il est associé au téléphone (« Associer mon Forfait Max »), ce qui applique la remise sans créer de second forfait (`attachExistingPlan`).
+- **L'assurance s'explique par ce qu'elle change** (sans / avec), sans montant de réparation qui pourrait passer pour un prix.
+- **Suivi de l'entonnoir** : vue, ajout ou refus de chaque suggestion, à côté de la conversion principale (`track.ts`, événements `cross_sell_view`, `cross_sell_add`, `insurance_choice`, `payment_choice`, `trade_in_estimate`, `purchase`).
 - **Règles produit écrites une fois** : compatibilités, packs, téléphones conseillés et objets assortis vivent dans le catalogue et `crosssell.ts`, utilisés par toutes les pages.
 
 ## Choix volontaires

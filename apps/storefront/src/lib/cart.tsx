@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { devicePrice, insurancePrice, isMonthly } from './pricing'
+import { defaultPayment, devicePrice, insurancePrice, isMonthly, type PaymentChoice } from './pricing'
 import type { TradeIn } from './tradein'
 import type { Product, Variant } from './types'
 
@@ -53,6 +53,8 @@ type CartContextValue = {
   addBundle: (input: { handle: string; sku: string; planHandle?: string; insuranceHandle?: string; insuranceDeclined?: boolean; accessories?: { handle: string; sku: string }[] }) => void
   addInsurance: (deviceLineId: string, insuranceHandle: string) => void
   attachPlan: (deviceLineId: string, planHandle: string) => void
+  /** Rattache au téléphone un forfait déjà présent dans le panier */
+  attachExistingPlan: (deviceLineId: string, planLineId: string) => void
   changePlan: (planLineId: string, planHandle: string) => void
   setQuantity: (lineId: string, quantity: number) => void
   removeLine: (lineId: string) => void
@@ -61,11 +63,16 @@ type CartContextValue = {
   /** Reprise estimée de l'ancien téléphone, versée après contrôle */
   tradeIn: TradeIn | null
   setTradeIn: (tradeIn: TradeIn | null) => void
+  /** Mode de paiement choisi, ou celui par défaut */
+  payment: PaymentChoice
+  paymentIsDefault: boolean
+  setPayment: (payment: PaymentChoice | null) => void
 }
 
 const CartContext = createContext<CartContextValue | null>(null)
 const STORAGE_KEY = 'abrodia-cart-v1'
 const TRADE_IN_KEY = 'abrodia-trade-in-v1'
+const PAYMENT_KEY = 'abrodia-payment-v1'
 const uid = () => Math.random().toString(36).slice(2, 10)
 
 export function CartProvider({ products, children }: { products: Product[]; children: React.ReactNode }) {
@@ -73,6 +80,7 @@ export function CartProvider({ products, children }: { products: Product[]; chil
   const [ready, setReady] = useState(false)
   const [lastAdded, setLastAdded] = useState<LastAdded>(null)
   const [tradeIn, setTradeInState] = useState<TradeIn | null>(null)
+  const [chosenPayment, setChosenPayment] = useState<PaymentChoice | null>(null)
 
   useEffect(() => {
     try {
@@ -80,6 +88,8 @@ export function CartProvider({ products, children }: { products: Product[]; chil
       if (saved) setRaw(JSON.parse(saved))
       const savedTradeIn = window.localStorage.getItem(TRADE_IN_KEY)
       if (savedTradeIn) setTradeInState(JSON.parse(savedTradeIn))
+      const savedPayment = window.localStorage.getItem(PAYMENT_KEY)
+      if (savedPayment) setChosenPayment(JSON.parse(savedPayment))
     } catch {
       // Stockage indisponible (navigation privée stricte) : panier en mémoire
     }
@@ -192,6 +202,22 @@ export function CartProvider({ products, children }: { products: Product[]; chil
     })
   }, [defaultSku])
 
+  const attachExistingPlan = useCallback((deviceLineId: string, planLineId: string) => {
+    setRaw((current) => {
+      const device = current.find((line) => line.id === deviceLineId)
+      const planLine = current.find((line) => line.id === planLineId)
+      if (!device || !planLine) return current
+      const groupId = device.groupId ?? uid()
+      const others = current.filter((line) => line.id !== planLineId)
+      const result: CartLine[] = []
+      for (const line of others) {
+        if (line.id === deviceLineId) result.push({ ...planLine, groupId }, { ...line, groupId, planHandle: planLine.handle, quantity: 1 })
+        else result.push(line.insuresLineId === deviceLineId ? { ...line, groupId } : line)
+      }
+      return result
+    })
+  }, [])
+
   const changePlan = useCallback((planLineId: string, planHandle: string) => {
     setRaw((current) => {
       const planLine = current.find((line) => line.id === planLineId)
@@ -239,10 +265,27 @@ export function CartProvider({ products, children }: { products: Product[]; chil
     }
   }, [])
 
+  const setPayment = useCallback((value: PaymentChoice | null) => {
+    setChosenPayment(value)
+    try {
+      if (value) window.localStorage.setItem(PAYMENT_KEY, JSON.stringify(value))
+      else window.localStorage.removeItem(PAYMENT_KEY)
+    } catch {
+      // ignoré
+    }
+  }, [])
+
   const clear = useCallback(() => {
     setRaw([])
     setTradeIn(null)
-  }, [setTradeIn])
+    setPayment(null)
+  }, [setTradeIn, setPayment])
+
+  const payment = useMemo(() => {
+    const hasDevice = lines.some((line) => line.product.kind === 'phone' || line.product.kind === 'iot')
+    const fallback = defaultPayment(totals.today, totals.monthly > 0, hasDevice)
+    return chosenPayment ?? fallback
+  }, [chosenPayment, lines, totals])
   const dismissLastAdded = useCallback(() => setLastAdded(null), [])
 
   const value: CartContextValue = {
@@ -259,6 +302,7 @@ export function CartProvider({ products, children }: { products: Product[]; chil
     addBundle,
     addInsurance,
     attachPlan,
+    attachExistingPlan,
     changePlan,
     setQuantity,
     removeLine,
@@ -266,6 +310,9 @@ export function CartProvider({ products, children }: { products: Product[]; chil
     products,
     tradeIn,
     setTradeIn,
+    payment,
+    paymentIsDefault: !chosenPayment,
+    setPayment,
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

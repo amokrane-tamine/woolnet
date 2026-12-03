@@ -2,30 +2,33 @@ import { Faq } from '@/components/Faq'
 import { PlanCard } from '@/components/PlanCard'
 import { getProducts } from '@/lib/catalog'
 import { getContent } from '@/lib/content'
-import { formatPrice } from '@/lib/format'
+import { getT } from '@/lib/locale'
 import { planName } from '@/lib/names'
 
-export const metadata = { title: 'Forfaits mobiles' }
+export async function generateMetadata() {
+  const { t } = await getT()
+  return { title: t('Forfaits mobiles', 'Mobile plans') }
+}
 
 export default async function PlansPage() {
-  const [plans, content] = await Promise.all([getProducts('plan'), getContent()])
+  const [plans, content, { t, fp, perMonth }] = await Promise.all([getProducts('plan'), getContent(), getT()])
   const phonePlans = plans.filter((plan) => plan.planFor === 'phone')
   const otherPlans = plans.filter((plan) => plan.planFor !== 'phone')
   const rows: { label: string; value: (p: (typeof plans)[number]) => string }[] = [
-    { label: 'Prix', value: (p) => `${formatPrice(p.price)}/mois` },
+    { label: t('Prix', 'Price'), value: (p) => `${fp(p.price)}${perMonth}` },
     { label: 'Data', value: (p) => p.data ?? '' },
-    { label: 'Réseau', value: (p) => p.network ?? '' },
+    { label: t('Réseau', 'Network'), value: (p) => p.network ?? '' },
     ...Array.from(new Set(phonePlans.flatMap((p) => p.specs.map((s) => s.label))))
-      .filter((label) => !['Data', 'Réseau'].includes(label))
-      .map((label) => ({ label, value: (p: (typeof plans)[number]) => p.specs.find((s) => s.label === label)?.value ?? 'Non inclus' })),
+      .filter((label) => !['Data', 'Réseau', 'Network'].includes(label))
+      .map((label) => ({ label, value: (p: (typeof plans)[number]) => p.specs.find((s) => s.label === label)?.value ?? t('Non inclus', 'Not included') })),
   ]
 
   return (
     <div className="wrap">
       <header className="py-10 md:py-14">
-        <h1 className="display-medium mb-3">Forfaits mobiles</h1>
+        <h1 className="display-medium mb-3">{t('Forfaits mobiles', 'Mobile plans')}</h1>
         <p className="lead mb-0 text-muted">
-          Sans engagement, appels et SMS illimités. L’engagement de 24 mois n’intervient que si vous prenez un téléphone remisé.
+          {t('Sans engagement, appels et SMS illimités. L’engagement de 24 mois n’intervient que si vous prenez un téléphone remisé.', 'No commitment, unlimited calls and texts. The 24-month commitment only applies if you take a discounted phone.')}
         </p>
       </header>
 
@@ -38,10 +41,10 @@ export default async function PlansPage() {
       </div>
 
       <section className="mt-20" aria-labelledby="compare-title">
-        <h2 id="compare-title" className="h2">Comparer les forfaits</h2>
+        <h2 id="compare-title" className="h2">{t('Comparer les forfaits', 'Compare plans')}</h2>
         <div className="card-o mt-6 overflow-x-auto">
           <table className="w-full min-w-[40rem] border-collapse text-left">
-            <caption className="visually-hidden">Comparatif des forfaits mobiles Orange Abrodia</caption>
+            <caption className="visually-hidden">{t('Comparatif des forfaits mobiles Orange Abrodia', 'Orange Abrodia mobile plan comparison')}</caption>
             <thead>
               <tr className="border-b-1 border-line">
                 <td className="p-4" />
@@ -67,8 +70,8 @@ export default async function PlansPage() {
       </section>
 
       <section className="mt-20" aria-labelledby="iot-plans-title">
-        <h2 id="iot-plans-title" className="h2">Pour vos objets connectés</h2>
-        <p className="text-muted">Vous gardez votre téléphone ? Ajoutez une montre à votre ligne, ou une box 5G pour la maison.</p>
+        <h2 id="iot-plans-title" className="h2">{t('Pour vos objets connectés', 'For your connected devices')}</h2>
+        <p className="text-muted">{t('Vous gardez votre téléphone ? Ajoutez une montre à votre ligne, ou une box 5G pour la maison.', 'Keeping your phone? Add a watch to your line, or a 5G box for home.')}</p>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {otherPlans.map((plan) => (
             <div key={plan.handle} id={plan.handle} className="scroll-mt-28 flex">
@@ -79,7 +82,7 @@ export default async function PlansPage() {
       </section>
 
       <section className="mt-20 max-w-3xl" aria-labelledby="faq-title">
-        <h2 id="faq-title" className="h2">Questions fréquentes</h2>
+        <h2 id="faq-title" className="h2">{t('Questions fréquentes', 'Frequently asked questions')}</h2>
         <Faq items={content.faq} />
       </section>
     </div>

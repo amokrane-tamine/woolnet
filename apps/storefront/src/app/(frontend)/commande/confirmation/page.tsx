@@ -1,14 +1,21 @@
 import Link from 'next/link'
 import { InsuranceReminder } from '@/components/InsuranceReminder'
+import { getT } from '@/lib/locale'
+import { PROVIDER_NAME, type PaymentProvider } from '@/lib/pricing'
 
-export const metadata = { title: 'Commande confirmée' }
+export async function generateMetadata() {
+  const { t } = await getT()
+  return { title: t('Commande confirmée', 'Order confirmed') }
+}
 
 export default async function ConfirmationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ n?: string; mode?: string; email?: string; sim?: string; plan?: string; assurer?: string; paiement?: string }>
+  searchParams: Promise<{ n?: string; mode?: string; email?: string; sim?: string; plan?: string; assurer?: string; paiement?: string; fournisseur?: string }>
 }) {
-  const { n, mode, email, sim, plan, assurer, paiement } = await searchParams
+  const { n, mode, email, sim, plan, assurer, paiement, fournisseur } = await searchParams
+  const { t } = await getT()
+  const provider = PROVIDER_NAME[(fournisseur ?? 'carte') as PaymentProvider] ?? ''
   return (
     <div className="wrap max-w-3xl py-14">
       <div className="grid grid-cols-[3.5rem_1fr] gap-6">
@@ -18,30 +25,33 @@ export default async function ConfirmationPage({
             <div className="alert-icon" />
             <div className="alert-container">
               <div className="alert-text-container">
-                <p className="alert-label">Commande confirmée</p>
+                <p className="alert-label">{t('Commande confirmée', 'Order confirmed')}</p>
               </div>
             </div>
           </div>
-          <h1 className="h1">Merci, votre commande est enregistrée.</h1>
+          <h1 className="h1">{t('Merci, votre commande est enregistrée.', 'Thank you, your order has been placed.')}</h1>
           <p className="lead">
-            Commande <strong>{n ?? 'Orange Abrodia'}</strong>.
-            {email && <> Un récapitulatif part à <strong>{email}</strong>.</>}
+            {t('Commande', 'Order')} <strong>{n ?? 'Orange Abrodia'}</strong>.
+            {email && <> {t('Un récapitulatif part à', 'A summary is on its way to')} <strong>{email}</strong>.</>}
           </p>
           <ul className="grid gap-2">
-            {plan === '1' && sim === 'esim' && <li>Votre QR code eSIM arrive par e-mail dans les 10 minutes.</li>}
-            {plan === '1' && sim !== 'esim' && <li>Votre carte SIM est livrée avec la commande.</li>}
-            {paiement === '24x' && <li>Paiement en 24 fois sans frais : la première mensualité est prélevée à l’expédition.</li>}
-            <li>Suivi de livraison envoyé dès l’expédition.</li>
+            {plan === '1' && sim === 'esim' && <li>{t('Votre QR code eSIM arrive par e-mail dans les 10 minutes.', 'Your eSIM QR code arrives by email within 10 minutes.')}</li>}
+            {plan === '1' && sim !== 'esim' && <li>{t('Votre carte SIM est livrée avec la commande.', 'Your SIM card is delivered with the order.')}</li>}
+            {paiement === '24x' && <li>{t('Paiement en 24 fois sans frais : la première mensualité est prélevée à l’expédition.', '24 interest-free instalments: the first one is taken when your order ships.')}</li>}
+            {(paiement === '4x' || paiement === '12x') && (
+              <li>{t(`Paiement en ${paiement.replace('x', '')} fois sans frais avec ${provider} : la première échéance est prélevée aujourd’hui.`, `${paiement.replace('x', '')} interest-free payments with ${provider}: the first one is taken today.`)}</li>
+            )}
+            <li>{t('Suivi de livraison envoyé dès l’expédition.', 'Tracking sent as soon as your order ships.')}</li>
           </ul>
 
           {assurer === '1' && <InsuranceReminder />}
 
           <p className="mt-8 text-[0.875rem] text-muted">
             {mode === 'medusa'
-              ? 'Commande créée dans Medusa : retrouvez-la dans l’admin, rubrique Commandes.'
-              : 'Mode démo : la commande est simulée, aucun backend n’est connecté.'}
+              ? t('Commande créée dans Medusa : retrouvez-la dans l’admin, rubrique Commandes.', 'Order created in Medusa: find it in the admin under Orders.')
+              : t('Mode démo : la commande est simulée, aucun backend n’est connecté.', 'Demo mode: the order is simulated, no backend is connected.')}
           </p>
-          <Link href="/" className="btn btn-default">Retour à l’accueil</Link>
+          <Link href="/" className="btn btn-default">{t('Retour à l’accueil', 'Back to home')}</Link>
         </div>
       </div>
     </div>

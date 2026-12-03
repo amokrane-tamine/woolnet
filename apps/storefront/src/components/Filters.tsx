@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { getT } from '@/lib/locale'
 import { FilterPanel } from './FilterPanel'
 import { SortSelect } from './SortSelect'
 
@@ -13,7 +14,7 @@ import { SortSelect } from './SortSelect'
 
 export type FilterOption = { label: string; href: string; active: boolean; count?: number }
 
-export function FilterGroup({
+export async function FilterGroup({
   title,
   options,
   multiple = false,
@@ -22,6 +23,7 @@ export function FilterGroup({
   options: FilterOption[]
   multiple?: boolean
 }) {
+  const { t } = await getT()
   return (
     <section className="border-t-1 border-line-muted py-5 first:border-t-0 first:pt-0" aria-label={title}>
       <h2 className="filter-title">{title}</h2>
@@ -45,7 +47,7 @@ export function FilterGroup({
               {option.count !== undefined && (
                 <span className="count">
                   {option.count}
-                  <span className="visually-hidden"> résultat{option.count > 1 ? 's' : ''}</span>
+                  <span className="visually-hidden"> {t('résultat', 'result')}{option.count > 1 ? 's' : ''}</span>
                 </span>
               )}
             </Link>
@@ -58,7 +60,7 @@ export function FilterGroup({
 
 export type AppliedFilter = { label: string; removeHref: string }
 
-export function ListingLayout({
+export async function ListingLayout({
   filters,
   activeCount,
   resultLabel,
@@ -75,6 +77,7 @@ export function ListingLayout({
   sort: { current: string; options: { value: string; label: string; href: string }[] }
   children: React.ReactNode
 }) {
+  const { t } = await getT()
   return (
     <div className="grid gap-8 lg:grid-cols-[17rem_1fr]">
       <FilterPanel activeCount={activeCount}>{filters}</FilterPanel>
@@ -87,7 +90,7 @@ export function ListingLayout({
 
         {applied.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 py-4">
-            <h2 className="visually-hidden">Filtres appliqués</h2>
+            <h2 className="visually-hidden">{t('Filtres appliqués', 'Applied filters')}</h2>
             <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
               {applied.map((filter) => (
                 <li key={filter.label}>
@@ -100,12 +103,12 @@ export function ListingLayout({
                     <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" stroke="currentColor" strokeWidth="2">
                       <path d="M3 3l10 10M13 3L3 13" />
                     </svg>
-                    <span className="visually-hidden">(retirer ce filtre)</span>
+                    <span className="visually-hidden">{t('(retirer ce filtre)', '(remove this filter)')}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href={clearHref} scroll={false} className="link link-small ml-2">Tout effacer</Link>
+            <Link href={clearHref} scroll={false} className="link link-small ml-2">{t('Tout effacer', 'Clear all')}</Link>
           </div>
         )}
 

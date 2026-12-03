@@ -1,6 +1,8 @@
 import 'server-only'
 import { cache } from 'react'
-import fallback from '@/data/content.json'
+import fallbackFr from '@/data/content.json'
+import fallbackEn from '@/data/content.en.json'
+import { getLocale } from './locale'
 
 /**
  * Contenus éditoriaux gérés dans Payload (/admin). Sans base Payload
@@ -29,7 +31,10 @@ export type Content = {
 }
 
 async function loadContent(): Promise<Content> {
-  if (!process.env.DATABASE_URL) return fallback as Content
+  const locale = await getLocale()
+  const fallback = (locale === 'fr' ? fallbackFr : fallbackEn) as Content
+  // Les contenus Payload sont rédigés en français : en anglais, on lit le fichier traduit
+  if (!process.env.DATABASE_URL || locale === 'en') return fallback
   try {
     const [{ getPayload }, { default: config }] = await Promise.all([import('payload'), import('@/payload.config')])
     const payload = await getPayload({ config })
@@ -45,7 +50,7 @@ async function loadContent(): Promise<Content> {
     }
   } catch (error) {
     console.warn('[abrodia] Payload indisponible, contenus de secours :', (error as Error).message)
-    return fallback as Content
+    return fallback
   }
 }
 

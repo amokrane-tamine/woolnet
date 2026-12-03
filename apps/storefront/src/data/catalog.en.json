@@ -1,0 +1,837 @@
+{
+ "forfait-mini": {
+  "title": "Mini Plan",
+  "tagline": "The essentials to call and stay reachable",
+  "description": "Unlimited calls and texts, 20 GB on 4G for messaging and maps. No commitment, cancel in one click.",
+  "highlights": [
+   "Unlimited calls and texts",
+   "20 GB on 4G",
+   "5 GB from Europe",
+   "eSIM available"
+  ],
+  "specs": [
+   {
+    "label": "Data",
+    "value": "20 GB"
+   },
+   {
+    "label": "Network",
+    "value": "4G"
+   },
+   {
+    "label": "Europe",
+    "value": "5 GB"
+   },
+   {
+    "label": "Commitment",
+    "value": "None"
+   }
+  ],
+  "data": "20 GB"
+ },
+ "forfait-essentiel": {
+  "title": "Essential Plan",
+  "tagline": "5G for every day",
+  "description": "100 GB on 5G for streaming on the go and hotspot sharing. Up to €100 off a phone with a 24-month commitment.",
+  "highlights": [
+   "Unlimited calls and texts",
+   "100 GB on 5G",
+   "15 GB from Europe",
+   "Up to €100 off a phone"
+  ],
+  "specs": [
+   {
+    "label": "Data",
+    "value": "100 GB"
+   },
+   {
+    "label": "Network",
+    "value": "5G"
+   },
+   {
+    "label": "Europe",
+    "value": "15 GB"
+   },
+   {
+    "label": "Phone discount",
+    "value": "€100 with a 24-month commitment"
+   }
+  ],
+  "data": "100 GB"
+ },
+ "forfait-max": {
+  "title": "Max Plan",
+  "tagline": "Our customers’ favourite",
+  "description": "250 GB on 5G, an extra SIM for your watch or tablet, and up to €200 off a phone with a 24-month commitment.",
+  "highlights": [
+   "Unlimited calls and texts",
+   "250 GB on 5G",
+   "35 GB from Europe",
+   "Up to €200 off a phone"
+  ],
+  "specs": [
+   {
+    "label": "Data",
+    "value": "250 GB"
+   },
+   {
+    "label": "Network",
+    "value": "5G"
+   },
+   {
+    "label": "Europe",
+    "value": "35 GB"
+   },
+   {
+    "label": "Multi-SIM",
+    "value": "1 watch or tablet eSIM included"
+   },
+   {
+    "label": "Phone discount",
+    "value": "€200 with a 24-month commitment"
+   }
+  ],
+  "data": "250 GB"
+ },
+ "forfait-illimite": {
+  "title": "Unlimited Plan",
+  "tagline": "No limits, even abroad",
+  "description": "Unlimited data on 5G+, 60 GB in 80 countries and up to €300 off a phone with a 24-month commitment.",
+  "highlights": [
+   "Unlimited calls and texts",
+   "Unlimited data on 5G+",
+   "60 GB in 80 countries",
+   "Up to €300 off a phone"
+  ],
+  "specs": [
+   {
+    "label": "Data",
+    "value": "Unlimited"
+   },
+   {
+    "label": "Network",
+    "value": "5G+"
+   },
+   {
+    "label": "World",
+    "value": "60 GB in 80 countries"
+   },
+   {
+    "label": "Multi-SIM",
+    "value": "2 eSIMs included"
+   },
+   {
+    "label": "Phone discount",
+    "value": "€300 with a 24-month commitment"
+   }
+  ],
+  "data": "Unlimited"
+ },
+ "option-montre": {
+  "title": "Watch Option",
+  "tagline": "Your number on your wrist",
+  "description": "An eSIM that shares your phone number with your smartwatch. Calls, messages and data without your phone nearby.",
+  "highlights": [
+   "Same number as your phone",
+   "Data shared with your plan",
+   "€100 off a smartwatch"
+  ],
+  "specs": [
+   {
+    "label": "Type",
+    "value": "eSIM, shared number"
+   },
+   {
+    "label": "Device discount",
+    "value": "€100 off a cellular watch"
+   },
+   {
+    "label": "Commitment",
+    "value": "12 months with a discount"
+   }
+  ],
+  "data": "Shared"
+ },
+ "forfait-box-5g": {
+  "title": "5G Box Plan",
+  "tagline": "Home internet, no cables, no technician",
+  "description": "Unlimited 5G internet for your home or holiday home. €150 off the box with a 12-month commitment.",
+  "highlights": [
+   "Unlimited 5G data",
+   "Set up in 5 minutes",
+   "€150 off the box"
+  ],
+  "specs": [
+   {
+    "label": "Data",
+    "value": "Unlimited"
+   },
+   {
+    "label": "Average speed",
+    "value": "450 Mbit/s"
+   },
+   {
+    "label": "Device discount",
+    "value": "€150 off the Abrodia 5G Box"
+   },
+   {
+    "label": "Commitment",
+    "value": "12 months with a discount"
+   }
+  ],
+  "data": "Unlimited"
+ },
+ "nova-s5": {
+  "tagline": "Night photos, 6.7-inch screen, 7 years of updates",
+  "description": "Nova’s flagship: 200 MP triple camera, 120 Hz OLED screen and magnetic charging. Works with every Essentials magnetic accessory.",
+  "specs": [
+   {
+    "label": "Screen",
+    "value": "6.7\" OLED 120 Hz"
+   },
+   {
+    "label": "Camera",
+    "value": "200 + 50 + 12 Mpx"
+   },
+   {
+    "label": "Battery",
+    "value": "5,000 mAh, charging 45 W"
+   },
+   {
+    "label": "Network",
+    "value": "5G, eSIM"
+   },
+   {
+    "label": "Repairability index",
+    "value": "8.2/10"
+   },
+   {
+    "label": "SAR (head)",
+    "value": "0.62 W/kg"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Midnight",
+    "storage": "256 GB",
+    "title": "256 GB, Midnight"
+   },
+   {
+    "color": "Glacier",
+    "storage": "256 GB",
+    "title": "256 GB, Glacier"
+   },
+   {
+    "color": "Midnight",
+    "storage": "512 GB",
+    "title": "512 GB, Midnight"
+   },
+   {
+    "color": "Glacier",
+    "storage": "512 GB",
+    "title": "512 GB, Glacier"
+   }
+  ]
+ },
+ "kestrel-pro-12": {
+  "tagline": "The thinnest in its class, 5x optical zoom",
+  "description": "A 7.4 mm aluminium frame, a 5x periscope zoom and a battery that lasts two days. Magnetic charging, compatible with magnetic accessories.",
+  "specs": [
+   {
+    "label": "Screen",
+    "value": "6.4\" OLED 120 Hz"
+   },
+   {
+    "label": "Camera",
+    "value": "50 + 48 Mpx, 5x zoom"
+   },
+   {
+    "label": "Battery",
+    "value": "4,800 mAh, charging 65 W"
+   },
+   {
+    "label": "Network",
+    "value": "5G, eSIM"
+   },
+   {
+    "label": "Repairability index",
+    "value": "7.9/10"
+   },
+   {
+    "label": "SAR (head)",
+    "value": "0.71 W/kg"
+   }
+  ],
+  "webExclusive": "Online exclusive",
+  "variants": [
+   {
+    "color": "Sage",
+    "storage": "256 GB",
+    "title": "256 GB, Sage"
+   },
+   {
+    "color": "Sand",
+    "storage": "256 GB",
+    "title": "256 GB, Sand"
+   },
+   {
+    "color": "Sage",
+    "storage": "512 GB",
+    "title": "512 GB, Sage"
+   }
+  ]
+ },
+ "orbis-flip": {
+  "tagline": "The foldable that fits in your jeans pocket",
+  "description": "A 6.9-inch foldable screen, a useful cover screen to reply without opening it, and a hinge guaranteed for 400,000 folds.",
+  "specs": [
+   {
+    "label": "Screen",
+    "value": "6.9\" foldable + 3.6\" cover"
+   },
+   {
+    "label": "Camera",
+    "value": "50 + 12 Mpx"
+   },
+   {
+    "label": "Battery",
+    "value": "4,000 mAh, charging 25 W"
+   },
+   {
+    "label": "Network",
+    "value": "5G, eSIM"
+   },
+   {
+    "label": "Repairability index",
+    "value": "6.8/10"
+   },
+   {
+    "label": "SAR (head)",
+    "value": "0.88 W/kg"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Coral",
+    "storage": "256 GB",
+    "title": "256 GB, Coral"
+   },
+   {
+    "color": "Graphite",
+    "storage": "256 GB",
+    "title": "256 GB, Graphite"
+   }
+  ]
+ },
+ "nova-a3": {
+  "tagline": "Everything you need, at a gentle price",
+  "description": "A 120 Hz screen, two days of battery life and 5 years of security updates. The best value in the range.",
+  "specs": [
+   {
+    "label": "Screen",
+    "value": "6.5\" AMOLED 120 Hz"
+   },
+   {
+    "label": "Camera",
+    "value": "50 + 8 Mpx"
+   },
+   {
+    "label": "Battery",
+    "value": "5,000 mAh, charging 25 W"
+   },
+   {
+    "label": "Network",
+    "value": "5G"
+   },
+   {
+    "label": "Repairability index",
+    "value": "8.5/10"
+   },
+   {
+    "label": "SAR (head)",
+    "value": "0.54 W/kg"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Lilac",
+    "storage": "128 GB",
+    "title": "128 GB, Lilac"
+   },
+   {
+    "color": "Midnight",
+    "storage": "128 GB",
+    "title": "128 GB, Midnight"
+   },
+   {
+    "color": "Lilac",
+    "storage": "256 GB",
+    "title": "256 GB, Lilac"
+   }
+  ]
+ },
+ "kestrel-lite": {
+  "tagline": "Compact, tough, no fuss",
+  "description": "A 6.1-inch IP68 smartphone, ideal as a first phone or a spare.",
+  "specs": [
+   {
+    "label": "Screen",
+    "value": "6.1\" LCD 90 Hz"
+   },
+   {
+    "label": "Camera",
+    "value": "48 Mpx"
+   },
+   {
+    "label": "Battery",
+    "value": "4,500 mAh"
+   },
+   {
+    "label": "Network",
+    "value": "4G"
+   },
+   {
+    "label": "Repairability index",
+    "value": "8.9/10"
+   },
+   {
+    "label": "SAR (head)",
+    "value": "0.49 W/kg"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Sand",
+    "storage": "128 GB",
+    "title": "128 GB, Sand"
+   },
+   {
+    "color": "Graphite",
+    "storage": "128 GB",
+    "title": "128 GB, Graphite"
+   }
+  ]
+ },
+ "orbis-one-reconditionne": {
+  "title": "Refurbished Orbis One",
+  "tagline": "Excellent condition, new battery, 2-year warranty",
+  "description": "Refurbished in Europe, with a brand-new battery and a 2-year warranty, like a new phone. A sober, affordable choice.",
+  "specs": [
+   {
+    "label": "Condition",
+    "value": "Excellent"
+   },
+   {
+    "label": "Screen",
+    "value": "6.2\" OLED"
+   },
+   {
+    "label": "Battery",
+    "value": "New, 4,300 mAh"
+   },
+   {
+    "label": "Warranty",
+    "value": "2 years"
+   },
+   {
+    "label": "Network",
+    "value": "5G"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Graphite",
+    "storage": "128 GB",
+    "title": "128 GB, Graphite"
+   }
+  ]
+ },
+ "nova-watch-3": {
+  "tagline": "Call and play music without your phone",
+  "description": "A watch with a built-in eSIM, sleep tracking and fall detection. With the Watch Option, it shares your phone number.",
+  "specs": [
+   {
+    "label": "Connectivity",
+    "value": "eSIM 4G, Bluetooth, Wi-Fi"
+   },
+   {
+    "label": "Battery life",
+    "value": "3 days"
+   },
+   {
+    "label": "Water resistance",
+    "value": "5 ATM"
+   },
+   {
+    "label": "Compatible with",
+    "value": "Android 10 and later"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Midnight",
+    "title": "44 mm, Midnight"
+   },
+   {
+    "color": "Lilac",
+    "title": "44 mm, Lilac"
+   }
+  ]
+ },
+ "woolnet-box-5g": {
+  "title": "Abrodia 5G Box",
+  "tagline": "Plug it in, you’re online",
+  "description": "A Wi-Fi 7 5G router for the home. With the 5G Box Plan, the box drops to €49.",
+  "specs": [
+   {
+    "label": "Network",
+    "value": "5G SA, Wi-Fi 7"
+   },
+   {
+    "label": "Devices",
+    "value": "Up to 64"
+   },
+   {
+    "label": "Ports",
+    "value": "2 Ethernet 2.5 Gbit/s"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Pearl white",
+    "title": "Pearl white"
+   }
+  ]
+ },
+ "kestrel-band-2": {
+  "tagline": "The band you forget you’re wearing",
+  "description": "A light activity tracker with 14 days of battery and phone notifications. Works over Bluetooth, no plan needed.",
+  "specs": [
+   {
+    "label": "Connectivity",
+    "value": "Bluetooth 5.3"
+   },
+   {
+    "label": "Battery life",
+    "value": "14 days"
+   },
+   {
+    "label": "Sensors",
+    "value": "Heart rate, SpO2, sleep"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Sage",
+    "title": "Sage"
+   },
+   {
+    "color": "Graphite",
+    "title": "Graphite"
+   }
+  ]
+ },
+ "coque-nova-s5": {
+  "title": "Nova S5 Magnetic Case",
+  "tagline": "Soft silicone, built-in magnets",
+  "description": "A recycled silicone case with built-in magnets for magnetic charging and the magnetic car mount.",
+  "specs": [
+   {
+    "label": "Material",
+    "value": "Recycled silicone"
+   },
+   {
+    "label": "Drop test",
+    "value": "Tested at 2 m"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Midnight",
+    "title": "Midnight"
+   },
+   {
+    "color": "Pink",
+    "title": "Pink"
+   }
+  ]
+ },
+ "verre-nova-s5": {
+  "title": "Nova S5 Tempered Glass",
+  "tagline": "Bubble-free fitting with the included frame",
+  "description": "9H tempered glass with an application frame. Works with the Nova S5 magnetic case.",
+  "specs": [
+   {
+    "label": "Hardness",
+    "value": "9H"
+   }
+  ],
+  "variants": [
+   {
+    "title": "Clear"
+   }
+  ]
+ },
+ "coque-kestrel-pro-12": {
+  "title": "Kestrel Pro 12 Magnetic Case",
+  "tagline": "Thin, matte, magnetic",
+  "description": "A thin case with a matte finish, compatible with magnetic charging.",
+  "specs": [
+   {
+    "label": "Thickness",
+    "value": "1.1 mm"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Sage",
+    "title": "Sage"
+   },
+   {
+    "color": "Graphite",
+    "title": "Graphite"
+   }
+  ]
+ },
+ "verre-kestrel-pro-12": {
+  "title": "Kestrel Pro 12 Tempered Glass",
+  "tagline": "Edge-to-edge protection",
+  "description": "Edge-to-edge 9H tempered glass with an application frame.",
+  "specs": [
+   {
+    "label": "Hardness",
+    "value": "9H"
+   }
+  ],
+  "variants": [
+   {
+    "title": "Clear"
+   }
+  ]
+ },
+ "etui-orbis-flip": {
+  "title": "Orbis Flip Hinge Case",
+  "tagline": "Protects the hinge too",
+  "description": "A two-part case that protects the hinge without getting in the way of folding.",
+  "specs": [
+   {
+    "label": "Material",
+    "value": "Polycarbonate"
+   }
+  ],
+  "variants": [
+   {
+    "title": "Clear"
+   }
+  ]
+ },
+ "coque-nova-a3": {
+  "title": "Nova A3 Case",
+  "tagline": "Shockproof and light",
+  "description": "A shockproof case with reinforced corners.",
+  "specs": [
+   {
+    "label": "Drop test",
+    "value": "Tested at 1.5 m"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Lilac",
+    "title": "Lilac"
+   }
+  ]
+ },
+ "chargeur-45w": {
+  "title": "45 W USB-C Charger",
+  "tagline": "Fast charging for every USB-C phone",
+  "description": "A compact 45 W GaN charger. 1 m USB-C cable included. Phones are sold without a charger.",
+  "specs": [
+   {
+    "label": "Power",
+    "value": "45 W"
+   },
+   {
+    "label": "Cable",
+    "value": "1 m USB-C included"
+   }
+  ],
+  "variants": [
+   {
+    "title": "White"
+   }
+  ]
+ },
+ "chargeur-aimante": {
+  "title": "15 W Magnetic Charger",
+  "tagline": "Put it down, it charges",
+  "description": "A 15 W magnetic wireless charger for phones with magnetic charging.",
+  "specs": [
+   {
+    "label": "Power",
+    "value": "15 W"
+   }
+  ],
+  "variants": [
+   {
+    "title": "Pearl white"
+   }
+  ]
+ },
+ "support-voiture-aimante": {
+  "title": "Magnetic Car Mount",
+  "tagline": "Clips onto the air vent",
+  "description": "A magnetic car mount with built-in 15 W charging.",
+  "specs": [
+   {
+    "label": "Charging",
+    "value": "15 W intégrée"
+   }
+  ],
+  "variants": [
+   {
+    "title": "Black"
+   }
+  ]
+ },
+ "woolbuds": {
+  "title": "Pulse Buds Earbuds",
+  "tagline": "Noise-cancelling earbuds",
+  "description": "Wireless earbuds with active noise cancellation and 30 hours of battery with the case. Work with every Bluetooth phone.",
+  "specs": [
+   {
+    "label": "Battery life",
+    "value": "30 h with the case"
+   },
+   {
+    "label": "Noise cancelling",
+    "value": "Active"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Pearl white",
+    "title": "Pearl white"
+   },
+   {
+    "color": "Pink",
+    "title": "Pink"
+   }
+  ]
+ },
+ "batterie-10000": {
+  "title": "10,000 mAh Power Bank",
+  "tagline": "Two full charges in your pocket",
+  "description": "A 20 W USB-C power bank, thin enough for a jacket pocket.",
+  "specs": [
+   {
+    "label": "Capacity",
+    "value": "10,000 mAh"
+   }
+  ],
+  "variants": [
+   {
+    "title": "Graphite"
+   }
+  ]
+ },
+ "bracelet-nova-watch": {
+  "title": "Nova Watch Sport Band",
+  "tagline": "A breathable sport band",
+  "description": "A breathable, washable fabric sport band for Nova Watch 3.",
+  "specs": [
+   {
+    "label": "Size",
+    "value": "130 to 200 mm"
+   }
+  ],
+  "variants": [
+   {
+    "color": "Pink",
+    "title": "Pink"
+   },
+   {
+    "color": "Sage",
+    "title": "Sage"
+   }
+  ]
+ },
+ "pack-nova-s5": {
+  "title": "Nova S5 Essentials Pack",
+  "tagline": "Magnetic case, tempered glass and magnetic charger",
+  "description": "The three Nova S5 must-haves in a single item: the magnetic case, bubble-free tempered glass and the 15 W magnetic charger.",
+  "specs": [
+   {
+    "label": "Contents",
+    "value": "Case, glass, charger"
+   },
+   {
+    "label": "Saving",
+    "value": "€14.80 compared with buying all three separately"
+   }
+  ]
+ },
+ "pack-kestrel-pro-12": {
+  "title": "Kestrel Pro 12 Essentials Pack",
+  "tagline": "Magnetic case, tempered glass and magnetic charger",
+  "description": "The Kestrel Pro 12 magnetic case, tempered glass and 15 W magnetic charger, together in a single item.",
+  "specs": [
+   {
+    "label": "Contents",
+    "value": "Case, glass, charger"
+   },
+   {
+    "label": "Saving",
+    "value": "€14.80 compared with buying all three separately"
+   }
+  ]
+ },
+ "pack-nova-a3": {
+  "title": "Nova A3 Essentials Pack",
+  "tagline": "Case, 45 W USB-C charger and power bank",
+  "description": "The Nova A3 case, a 45 W USB-C fast charger and a 10,000 mAh power bank to last the day.",
+  "specs": [
+   {
+    "label": "Contents",
+    "value": "Case, charger, power bank"
+   },
+   {
+    "label": "Saving",
+    "value": "€14.80 compared with buying all three separately"
+   }
+  ]
+ },
+ "assurance-casse": {
+  "title": "Mobile Insurance Damage",
+  "tagline": "Broken screen, liquid damage, out-of-warranty faults",
+  "description": "Repair or replacement after accidental damage, liquid damage or a fault after the manufacturer’s warranty. Cancel any month after 12 months.",
+  "highlights": [
+   "Damage and liquid",
+   "Out-of-warranty faults",
+   "€49 excess"
+  ],
+  "specs": [
+   {
+    "label": "Excess",
+    "value": "€49"
+   }
+  ]
+ },
+ "assurance-casse-vol": {
+  "title": "Mobile Insurance Damage + Theft",
+  "tagline": "Everything in Damage, plus theft and loss",
+  "description": "Everything in Damage, plus theft with or without break-in and loss. A replacement phone delivered within 24 hours.",
+  "highlights": [
+   "Damage and liquid",
+   "Theft and loss",
+   "Replacement within 24 h",
+   "€69 excess"
+  ],
+  "specs": [
+   {
+    "label": "Excess",
+    "value": "€69"
+   }
+  ]
+ }
+}

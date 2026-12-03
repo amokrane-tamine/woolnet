@@ -4,17 +4,18 @@ import { PlanCard } from '@/components/PlanCard'
 import { ProductCard } from '@/components/ProductCard'
 import { getProducts } from '@/lib/catalog'
 import { getBanner, getContent } from '@/lib/content'
-import { formatPrice } from '@/lib/format'
+import { getT } from '@/lib/locale'
 import { devicePrice, installment, INSTALLMENT_MONTHS } from '@/lib/pricing'
 
 export default async function HomePage() {
-  const [plans, phones, iot, accessories, content, banner] = await Promise.all([
+  const [plans, phones, iot, accessories, content, banner, { t, fp, perMonth }] = await Promise.all([
     getProducts('plan'),
     getProducts('phone'),
     getProducts('iot'),
     getProducts('accessory'),
     getContent(),
     getBanner('home'),
+    getT(),
   ])
   const phonePlans = plans.filter((plan) => plan.planFor === 'phone')
   const hero = plans.find((plan) => plan.handle === content.homepage.heroPlan) ?? phonePlans[2]
@@ -31,8 +32,8 @@ export default async function HomePage() {
             <h1 className="display-large mb-6">{content.homepage.heroTitle}</h1>
             {content.homepage.heroText && <p className="lead text-muted">{content.homepage.heroText}</p>}
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/forfaits" className="btn btn-brand">Choisir mon forfait</Link>
-              <Link href="/telephones" className="btn btn-default">Voir les téléphones</Link>
+              <Link href="/forfaits" className="btn btn-brand">{t('Choisir mon forfait', 'Choose my plan')}</Link>
+              <Link href="/telephones" className="btn btn-default">{t('Voir les téléphones', 'See phones')}</Link>
             </div>
           </div>
 
@@ -42,10 +43,10 @@ export default async function HomePage() {
                 <p className="mb-0 font-bold">{hero.title}</p>
                 <div>
                   <p className="mb-0 text-[4.5rem] font-bold leading-none tracking-[-0.04em]">{hero.data}</p>
-                  <p className="mb-6 font-bold">en {hero.network}, sans engagement</p>
+                  <p className="mb-6 font-bold">{t(`en ${hero.network}, sans engagement`, `on ${hero.network}, no commitment`)}</p>
                   <p className="mb-0 text-[2rem] font-bold leading-none">
-                    {formatPrice(hero.price)}
-                    <span className="text-[1rem]">/mois</span>
+                    {fp(hero.price)}
+                    <span className="text-[1rem]">{perMonth}</span>
                   </p>
                 </div>
               </div>
@@ -59,7 +60,7 @@ export default async function HomePage() {
       </section>
 
       {content.homepage.reassurance?.length ? (
-        <section aria-label="Nos engagements" className="bg-page-2">
+        <section aria-label={t('Nos engagements', 'Our promises')} className="bg-page-2">
           <ul className="wrap my-0 grid list-none gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
             {content.homepage.reassurance.map((item) => (
               <li key={item.title}>
@@ -74,10 +75,10 @@ export default async function HomePage() {
       <section className="wrap mt-20" aria-labelledby="forfaits-title">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="forfaits-title" className="h2 mb-1">Des forfaits à votre taille</h2>
-            <p className="mb-0 text-muted">Appels et SMS illimités partout. Le téléphone est proposé dès le forfait choisi.</p>
+            <h2 id="forfaits-title" className="h2 mb-1">{t('Des forfaits à votre taille', 'Plans that fit you')}</h2>
+            <p className="mb-0 text-muted">{t('Appels et SMS illimités partout. Le téléphone est proposé dès le forfait choisi.', 'Unlimited calls and texts everywhere. A phone is offered as soon as you pick your plan.')}</p>
           </div>
-          <Link href="/forfaits" className="link link-chevron">Comparer en détail</Link>
+          <Link href="/forfaits" className="link link-chevron">{t('Comparer en détail', 'Compare in detail')}</Link>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {phonePlans.map((plan) => (
@@ -93,14 +94,17 @@ export default async function HomePage() {
       <section className="wrap mt-20" aria-labelledby="phones-title">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="phones-title" className="h2 mb-1">Téléphones, remise comprise</h2>
+            <h2 id="phones-title" className="h2 mb-1">{t('Téléphones, remise comprise', 'Phones, discount included')}</h2>
             {flagship && (
               <p className="mb-0 text-muted">
-                Le {flagship.title} dès {formatPrice(bestPrice(flagship))} avec un forfait, ou {formatPrice(installment(flagship.price))}/mois en {INSTALLMENT_MONTHS} fois sans frais.
+                {t(
+                  `Le ${flagship.title} dès ${fp(bestPrice(flagship))} avec un forfait, ou ${fp(installment(flagship.price))}/mois en ${INSTALLMENT_MONTHS} fois sans frais.`,
+                  `The ${flagship.title} from ${fp(bestPrice(flagship))} with a plan, or ${fp(installment(flagship.price))}/month over ${INSTALLMENT_MONTHS} interest-free instalments.`,
+                )}
               </p>
             )}
           </div>
-          <Link href="/telephones" className="link link-chevron">Tous les téléphones</Link>
+          <Link href="/telephones" className="link link-chevron">{t('Tous les téléphones', 'All phones')}</Link>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {phones.slice(0, 4).map((phone) => (
@@ -111,11 +115,11 @@ export default async function HomePage() {
 
       <section className="wrap mt-20 grid gap-10 lg:grid-cols-[1fr_2fr]" aria-labelledby="iot-title">
         <div>
-          <h2 id="iot-title" className="h2">Montre, box, bracelet</h2>
+          <h2 id="iot-title" className="h2">{t('Montre, box, bracelet', 'Watch, box, band')}</h2>
           <p className="text-muted">
-            Vous gardez votre téléphone ? Une montre eSIM partage votre numéro avec l’Option Montre, et elle est remisée de 100 €.
+            {t('Vous gardez votre téléphone ? Une montre eSIM partage votre numéro avec l’Option Montre à 5 €/mois, et elle est remisée de 100 €.', 'Keeping your phone? An eSIM watch shares your number with the Watch Option at €5/month, and the watch is €100 off.')}
           </p>
-          <Link href="/objets-connectes" className="btn btn-default mt-2">Voir les objets connectés</Link>
+          <Link href="/objets-connectes" className="btn btn-default mt-2">{t('Voir les objets connectés', 'See connected devices')}</Link>
         </div>
         <div className="grid gap-6 sm:grid-cols-3">
           {iot.map((item) => {
@@ -128,10 +132,10 @@ export default async function HomePage() {
       <section className="wrap mt-20" aria-labelledby="acc-title">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="acc-title" className="h2 mb-1">Les packs essentiels</h2>
-            <p className="mb-0 text-muted">Protéger, charger : les trois indispensables de votre téléphone, en un seul article et à prix de pack.</p>
+            <h2 id="acc-title" className="h2 mb-1">{t('Les packs essentiels', 'Essentials packs')}</h2>
+            <p className="mb-0 text-muted">{t('Protéger, charger : les trois indispensables de votre téléphone, en un seul article et à prix de pack.', 'Protect, charge: the three must-haves for your phone, in one item at a pack price.')}</p>
           </div>
-          <Link href="/accessoires" className="link link-chevron">Trouver ceux de mon téléphone</Link>
+          <Link href="/accessoires" className="link link-chevron">{t('Trouver ceux de mon téléphone', 'Find the ones for my phone')}</Link>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {packs.map((pack) => (

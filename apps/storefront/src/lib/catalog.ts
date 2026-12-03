@@ -1,6 +1,8 @@
 import 'server-only'
 import { cache } from 'react'
 import demo from '@/data/catalog.json'
+import { localizeProduct } from './i18n'
+import { getLocale } from './locale'
 import type { Catalog, Kind, Product, Variant } from './types'
 
 /**
@@ -117,7 +119,11 @@ async function loadCatalog(): Promise<Catalog> {
   }
 }
 
-export const getCatalog = cache(loadCatalog)
+/** Catalogue de la requête, dans la langue du visiteur */
+export const getCatalog = cache(async (): Promise<Catalog> => {
+  const [catalog, locale] = await Promise.all([loadCatalog(), getLocale()])
+  return { ...catalog, products: catalog.products.map((product) => localizeProduct(product, locale)) }
+})
 
 export async function getProducts(kind?: Kind) {
   const { products } = await getCatalog()

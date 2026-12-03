@@ -4,38 +4,42 @@ import { ProductCard } from '@/components/ProductCard'
 import { getProducts } from '@/lib/catalog'
 import { getBanner } from '@/lib/content'
 import { recommendedPhones } from '@/lib/crosssell'
-import { formatPrice } from '@/lib/format'
+import { getT } from '@/lib/locale'
 import { buildHref, inRange, listOf, type PriceRange, toggle } from '@/lib/listing'
 import { planName } from '@/lib/names'
 import { devicePrice } from '@/lib/pricing'
 import type { Product } from '@/lib/types'
 
-export const metadata = { title: 'Téléphones' }
+export async function generateMetadata() {
+  const { t } = await getT()
+  return { title: t('Téléphones', 'Phones'), description: t('Téléphones neufs et reconditionnés, remisés avec un forfait.', 'New and refurbished phones, discounted with a plan.') }
+}
 
 type Search = { forfait?: string; marque?: string; etat?: string; prix?: string; option?: string; tri?: string }
 
 const RANGES: PriceRange[] = [
-  { id: 'moins-300', label: 'Moins de 300 €', max: 30000 },
-  { id: '300-700', label: 'De 300 à 700 €', min: 30000, max: 70000 },
-  { id: 'plus-700', label: 'Plus de 700 €', min: 70000 },
+  { id: 'moins-300', label: 'Moins de 300 €', labelEn: 'Under €300', max: 30000 },
+  { id: '300-700', label: 'De 300 à 700 €', labelEn: '€300 to €700', min: 30000, max: 70000 },
+  { id: 'plus-700', label: 'Plus de 700 €', labelEn: 'Over €700', min: 70000 },
 ]
 const STATES = [
-  { id: 'neuf', label: 'Neuf', test: (p: Product) => !p.refurbished },
-  { id: 'reconditionne', label: 'Reconditionné', test: (p: Product) => Boolean(p.refurbished) },
+  { id: 'neuf', label: 'Neuf', labelEn: 'New', test: (p: Product) => !p.refurbished },
+  { id: 'reconditionne', label: 'Reconditionné', labelEn: 'Refurbished', test: (p: Product) => Boolean(p.refurbished) },
 ]
 const FEATURES = [
-  { id: 'magnetique', label: 'Recharge magnétique', test: (p: Product) => Boolean(p.tags?.includes('magnetique')) },
-  { id: 'pliable', label: 'Écran pliable', test: (p: Product) => p.handle.includes('flip') },
+  { id: 'magnetique', label: 'Recharge magnétique', labelEn: 'Magnetic charging', test: (p: Product) => Boolean(p.tags?.includes('magnetique')) },
+  { id: 'pliable', label: 'Écran pliable', labelEn: 'Foldable screen', test: (p: Product) => p.handle.includes('flip') },
 ]
 const SORTS = [
-  { value: 'selection', label: 'Notre sélection' },
-  { value: 'prix', label: 'Prix croissant' },
-  { value: 'prix-desc', label: 'Prix décroissant' },
-  { value: 'avis', label: 'Mieux notés' },
+  { value: 'selection', label: 'Notre sélection', labelEn: 'Our selection' },
+  { value: 'prix', label: 'Prix croissant', labelEn: 'Price: low to high' },
+  { value: 'prix-desc', label: 'Prix décroissant', labelEn: 'Price: high to low' },
+  { value: 'avis', label: 'Mieux notés', labelEn: 'Top rated' },
 ]
 
 export default async function PhonesPage({ searchParams }: { searchParams: Promise<Search> }) {
   const params = await searchParams
+  const { t, fp } = await getT()
   const [phones, plans, banner, all] = await Promise.all([getProducts('phone'), getProducts('plan'), getBanner('telephones'), getProducts()])
   const phonePlans = plans.filter((p) => p.planFor === 'phone' && (p.subsidy ?? 0) > 0)
   const plan = phonePlans.find((p) => p.handle === params.forfait)
@@ -68,23 +72,23 @@ export default async function PhonesPage({ searchParams }: { searchParams: Promi
   const applied: AppliedFilter[] = [
     ...(plan ? [{ label: `Prix avec ${plan.title}`, removeHref: href({ forfait: undefined }) }] : []),
     ...chosenBrands.map((b) => ({ label: b, removeHref: href({ marque: toggle(chosenBrands, b).join(',') || undefined }) })),
-    ...chosenStates.map((id) => ({ label: STATES.find((s) => s.id === id)?.label ?? id, removeHref: href({ etat: toggle(chosenStates, id).join(',') || undefined }) })),
-    ...chosenFeatures.map((id) => ({ label: FEATURES.find((f) => f.id === id)?.label ?? id, removeHref: href({ option: toggle(chosenFeatures, id).join(',') || undefined }) })),
-    ...(range ? [{ label: range.label, removeHref: href({ prix: undefined }) }] : []),
+    ...chosenStates.map((id) => ({ label: (s => (s ? t(s.label, s.labelEn) : id))(STATES.find((s) => s.id === id)), removeHref: href({ etat: toggle(chosenStates, id).join(',') || undefined }) })),
+    ...chosenFeatures.map((id) => ({ label: (f => (f ? t(f.label, f.labelEn) : id))(FEATURES.find((f) => f.id === id)), removeHref: href({ option: toggle(chosenFeatures, id).join(',') || undefined }) })),
+    ...(range ? [{ label: t(range.label, range.labelEn), removeHref: href({ prix: undefined }) }] : []),
   ]
   const maxSubsidy = Math.max(...phonePlans.map((p) => p.subsidy ?? 0))
 
   const filters = (
     <>
       <FilterGroup
-        title="Acheter avec un forfait"
+        title={t('Acheter avec un forfait', 'Buy with a plan')}
         options={[
-          { label: 'Sans forfait', href: href({ forfait: undefined }), active: !plan },
-          ...phonePlans.map((p) => ({ label: `Avec ${p.title}, −${formatPrice(p.subsidy ?? 0)}`, href: href({ forfait: p.handle }), active: plan?.handle === p.handle })),
+          { label: t('Sans forfait', 'No plan'), href: href({ forfait: undefined }), active: !plan },
+          ...phonePlans.map((p) => ({ label: t(`Avec ${p.title}, −${fp(p.subsidy ?? 0)}`, `With ${p.title}, −${fp(p.subsidy ?? 0)}`), href: href({ forfait: p.handle }), active: plan?.handle === p.handle })),
         ]}
       />
       <FilterGroup
-        title="Marque"
+        title={t('Marque', 'Brand')}
         multiple
         options={brands.map((b) => ({
           label: b,
@@ -94,21 +98,21 @@ export default async function PhonesPage({ searchParams }: { searchParams: Promi
         }))}
       />
       <FilterGroup
-        title="État"
+        title={t('État', 'Condition')}
         multiple
         options={STATES.map((s) => ({
-          label: s.label,
+          label: t(s.label, s.labelEn),
           href: href({ etat: toggle(chosenStates, s.id).join(',') || undefined }),
           active: chosenStates.includes(s.id),
           count: phones.filter((p) => s.test(p) && matches(p, 'etat')).length,
         }))}
       />
       <FilterGroup
-        title={plan ? 'Prix avec le forfait' : 'Prix'}
+        title={plan ? t('Prix avec le forfait', 'Price with the plan') : t('Prix', 'Price')}
         options={[
-          { label: 'Tous les prix', href: href({ prix: undefined }), active: !range },
+          { label: t('Tous les prix', 'All prices'), href: href({ prix: undefined }), active: !range },
           ...RANGES.map((r) => ({
-            label: r.label,
+            label: t(r.label, r.labelEn),
             href: href({ prix: r.id }),
             active: range?.id === r.id,
             count: phones.filter((p) => inRange(price(p), r) && matches(p, 'prix')).length,
@@ -116,10 +120,10 @@ export default async function PhonesPage({ searchParams }: { searchParams: Promi
         ]}
       />
       <FilterGroup
-        title="Fonctionnalités"
+        title={t('Fonctionnalités', 'Features')}
         multiple
         options={FEATURES.map((f) => ({
-          label: f.label,
+          label: t(f.label, f.labelEn),
           href: href({ option: toggle(chosenFeatures, f.id).join(',') || undefined }),
           active: chosenFeatures.includes(f.id),
           count: phones.filter((p) => f.test(p) && matches(p, 'option')).length,
@@ -131,19 +135,22 @@ export default async function PhonesPage({ searchParams }: { searchParams: Promi
   return (
     <div className="wrap">
       <header className="py-10 md:py-14">
-        <h1 className="display-medium mb-3">Téléphones</h1>
+        <h1 className="display-medium mb-3">{t('Téléphones', 'Phones')}</h1>
         <p className="lead mb-0 text-muted">
-          Neufs ou reconditionnés, jusqu’à {formatPrice(maxSubsidy)} de remise avec un forfait, et en 24 fois sans frais avec leurs accessoires.
+          {t(`Neufs ou reconditionnés, jusqu’à ${fp(maxSubsidy)} de remise avec un forfait, et en plusieurs fois sans frais avec leurs accessoires.`, `New or refurbished, up to ${fp(maxSubsidy)} off with a plan, and in interest-free instalments with their accessories.`)}
         </p>
       </header>
 
       <ListingLayout
         filters={filters}
         activeCount={applied.length}
-        resultLabel={`${list.length} téléphone${list.length > 1 ? 's' : ''}${plan ? `, prix avec ${plan.title} et engagement 24 mois` : ''}`}
+        resultLabel={t(
+          `${list.length} téléphone${list.length > 1 ? 's' : ''}${plan ? `, prix avec ${plan.title} et engagement 24 mois` : ''}`,
+          `${list.length} phone${list.length > 1 ? 's' : ''}${plan ? `, prices with the ${plan.title} and 24-month commitment` : ''}`,
+        )}
         applied={applied}
         clearHref="/telephones"
-        sort={{ current: sort, options: SORTS.map((s) => ({ ...s, href: href({ tri: s.value === 'selection' ? undefined : s.value }) })) }}
+        sort={{ current: sort, options: SORTS.map((s) => ({ value: s.value, label: t(s.label, s.labelEn), href: href({ tri: s.value === 'selection' ? undefined : s.value }) })) }}
       >
         {list.length ? (
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -154,7 +161,7 @@ export default async function PhonesPage({ searchParams }: { searchParams: Promi
                     product={phone}
                     bestWithPlan={price(phone)}
                     href={`/telephones/${phone.handle}?forfait=${plan.handle}`}
-                    badge={recommended.includes(phone.handle) ? `Conseillé avec ${planName(plan)}` : undefined}
+                    badge={recommended.includes(phone.handle) ? t(`Conseillé avec ${planName(plan)}`, `Recommended with ${planName(plan)}`) : undefined}
                   />
                 ) : (
                   <ProductCard product={phone} bestWithPlan={devicePrice(phone, phone.variants[0], phonePlans[phonePlans.length - 1])} />
@@ -169,8 +176,8 @@ export default async function PhonesPage({ searchParams }: { searchParams: Promi
           </div>
         ) : (
           <div className="card-o p-10 text-center">
-            <p className="h4">Aucun téléphone ne correspond à ces filtres.</p>
-            <a href="/telephones" className="btn btn-default mt-2">Effacer les filtres</a>
+            <p className="h4">{t('Aucun téléphone ne correspond à ces filtres.', 'No phone matches these filters.')}</p>
+            <a href="/telephones" className="btn btn-default mt-2">{t('Effacer les filtres', 'Clear filters')}</a>
           </div>
         )}
       </ListingLayout>
