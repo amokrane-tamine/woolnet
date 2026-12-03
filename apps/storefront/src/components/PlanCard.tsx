@@ -13,7 +13,8 @@ import { Price } from './Price'
  * remisés pour ce forfait. Le nom mène à la page détaillée du forfait.
  */
 export function PlanCard({ plan, headingLevel = 'h3' }: { plan: Product; headingLevel?: 'h2' | 'h3' }) {
-  const { addPlan } = useCart()
+  const { addPlan, lines, ready } = useCart()
+  const inBasket = ready && lines.some((line) => line.handle === plan.handle)
   const { t, fp } = useT()
   const Heading = headingLevel
   const popular = Boolean(plan.popular)
@@ -40,9 +41,21 @@ export function PlanCard({ plan, headingLevel = 'h3' }: { plan: Product; heading
         ))}
       </ul>
       <div className="mt-auto grid gap-2 pt-6">
-        <button type="button" onClick={() => addPlan(plan.handle)} className={`btn ${popular ? 'btn-brand' : 'btn-strong'}`}>
-          {t('Choisir', 'Choose')} {planName(plan)}
-        </button>
+        {inBasket ? (
+          <>
+            <p className="m-0 flex items-center justify-center gap-2 font-bold text-positive" role="status">
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" />
+              </svg>
+              {t(`${planName(plan)} est dans votre panier`, `${planName(plan)} is in your basket`)}
+            </p>
+            <Link href="/panier" className="btn btn-default">{t('Voir le panier', 'View basket')}</Link>
+          </>
+        ) : (
+          <button type="button" onClick={() => addPlan(plan.handle)} className={`btn ${popular ? 'btn-brand' : 'btn-strong'}`}>
+            {t('Choisir', 'Choose')} {planName(plan)}
+          </button>
+        )}
         {plan.planFor === 'phone' && (plan.subsidy ?? 0) > 0 ? (
           <Link href={`/telephones?forfait=${plan.handle}`} className="link link-chevron self-center">
             {t(`Avec un téléphone : jusqu’à ${fp(plan.subsidy!)} de remise`, `With a phone: up to ${fp(plan.subsidy!)} off`)}

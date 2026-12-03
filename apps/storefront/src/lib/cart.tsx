@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { defaultPayment, devicePrice, insurancePrice, isMonthly, type PaymentChoice } from './pricing'
+import { defaultPayment, devicePrice, insurancePrice, isEligiblePlan, isMonthly, type PaymentChoice } from './pricing'
 import type { TradeIn } from './tradein'
 import type { Product, Variant } from './types'
 
@@ -50,7 +50,12 @@ type CartContextValue = {
   dismissLastAdded: () => void
   addItem: (handle: string, sku: string, quantity?: number) => void
   addPlan: (planHandle: string) => void
-  addBundle: (input: { handle: string; sku: string; planHandle?: string; insuranceHandle?: string; insuranceDeclined?: boolean; accessories?: { handle: string; sku: string }[] }) => void
+  /**
+   * Ajoute un appareil et ce qui l'accompagne. Avec existingPlanLineId, le forfait
+   * déjà au panier est rattaché à l'appareil (et changé si planHandle diffère)
+   * au lieu d'en ajouter un second.
+   */
+  addBundle: (input: { handle: string; sku: string; planHandle?: string; existingPlanLineId?: string; insuranceHandle?: string; insuranceDeclined?: boolean; accessories?: { handle: string; sku: string }[] }) => void
   addInsurance: (deviceLineId: string, insuranceHandle: string) => void
   attachPlan: (deviceLineId: string, planHandle: string) => void
   /** Rattache au téléphone un forfait déjà présent dans le panier */
@@ -161,17 +166,24 @@ export function CartProvider({ products, children }: { products: Product[]; chil
     setLastAdded({ lineId: id, handle: planHandle })
   }, [defaultSku])
 
-  const addBundle = useCallback<CartContextValue['addBundle']>(({ handle, sku, planHandle, insuranceHandle, insuranceDeclined, accessories = [] }) => {
+  const addBundle = useCallback<CartContextValue['addBundle']>(({ handle, sku, planHandle, existingPlanLineId, insuranceHandle, insuranceDeclined, accessories = [] }) => {
     const groupId = uid()
     const deviceId = uid()
-    const next: CartLine[] = []
-    if (planHandle) next.push({ id: uid(), handle: planHandle, sku: defaultSku(planHandle), quantity: 1, groupId })
-    next.push({ id: deviceId, handle, sku, quantity: 1, groupId, planHandle, insuranceDeclined })
-    if (insuranceHandle) {
-      next.push({ id: uid(), handle: insuranceHandle, sku: defaultSku(insuranceHandle), quantity: 1, groupId, insuresLineId: deviceId })
-    }
-    for (const accessory of accessories) next.push({ id: uid(), handle: accessory.handle, sku: accessory.sku, quantity: 1, groupId })
-    setRaw((current) => [...current, ...next])
+    setRaw((current) => {
+      const existingPlan = planHandle && existingPlanLineId ? current.find((line) => line.id === existingPlanLineId) : undefined
+      const next: CartLine[] = []
+      if (planHandle) {
+        // Le forfait déjà au panier garde sa ligne : il change de bloc, et de formule si besoin
+        next.push({ id: existingPlan?.id ?? uid(), handle: planHandle, sku: defaultSku(planHandle), quantity: 1, groupId })
+      }
+      next.push({ id: deviceId, handle, sku, quantity: 1, groupId, planHandle, insuranceDeclined })
+      if (insuranceHandle) {
+        next.push({ id: uid(), handle: insuranceHandle, sku: defaultSku(insuranceHandle), quantity: 1, groupId, insuresLineId: deviceId })
+      }
+      for (const accessory of accessories) next.push({ id: uid(), handle: accessory.handle, sku: accessory.sku, quantity: 1, groupId })
+      const kept = existingPlan ? current.filter((line) => line.id !== existingPlan.id) : current
+      return [...kept, ...next]
+    })
     setLastAdded({ lineId: deviceId, handle })
   }, [defaultSku])
 
@@ -316,6 +328,19 @@ export function CartProvider({ products, children }: { products: Product[]; chil
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
+}
+
+/**
+ * Forfait du panier qui n'accompagne encore aucun appareil et qui convient à
+ * celui-ci : il doit être rattaché à l'appareil plutôt que doublé.
+ */
+export function loosePlanFor(lines: PricedLine[], device: Product) {
+  return lines.find(
+    (line) =>
+      line.product.kind === 'plan' &&
+      isEligiblePlan(device, line.product) &&
+      !lines.some((other) => other.groupId && other.groupId === line.groupId && (other.product.kind === 'phone' || other.product.kind === 'iot')),
+  )
 }
 
 export function useCart() {

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect } from 'react'
-import { type PricedLine, useCart } from '@/lib/cart'
+import { loosePlanFor, type PricedLine, useCart } from '@/lib/cart'
 import { groupedAccessories, nextPlan, packContents, packFor, packListPrice } from '@/lib/crosssell'
 import { productUrl } from '@/lib/format'
 import { useT } from '@/lib/locale-client'
@@ -68,14 +68,7 @@ function DeviceUpsells({ device, group }: { device: PricedLine; group: PricedLin
   const { t, fp, perMonth } = useT()
   const planLine = group.find((l) => l.product.kind === 'plan')
   // Forfait déjà au panier mais seul dans son bloc : on propose de l'associer, pas d'en ajouter un second
-  const loosePlan = planLine
-    ? undefined
-    : lines.find(
-        (l) =>
-          l.product.kind === 'plan' &&
-          isEligiblePlan(device.product, l.product) &&
-          !lines.some((o) => o.groupId && o.groupId === l.groupId && (o.product.kind === 'phone' || o.product.kind === 'iot')),
-      )
+  const loosePlan = planLine ? undefined : loosePlanFor(lines, device.product)
   const insured = group.some((l) => l.insuresLineId === device.id)
   const offers: React.ReactNode[] = []
 

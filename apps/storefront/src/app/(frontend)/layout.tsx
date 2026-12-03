@@ -1,6 +1,7 @@
 import './styles.css'
 import type { Metadata } from 'next'
 import { AddedDrawer } from '@/components/AddedDrawer'
+import { Amplitude } from '@/components/Amplitude'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { CartProvider } from '@/lib/cart'
@@ -26,6 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={locale} data-bs-theme="light">
       <body>
+        <Amplitude />
         <a href="#contenu" className="visually-hidden-focusable btn btn-strong absolute left-4 top-4 z-50">
           {t('Aller au contenu', 'Skip to content')}
         </a>

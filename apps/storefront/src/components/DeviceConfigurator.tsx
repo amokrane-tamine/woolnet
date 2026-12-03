@@ -1,8 +1,9 @@
 'use client'
 
+import { track as amplitudeTrack } from '@amplitude/unified'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useCart } from '@/lib/cart'
+import { loosePlanFor, useCart } from '@/lib/cart'
 import { groupedAccessories, packContents, packFor, packListPrice } from '@/lib/crosssell'
 import { useT } from '@/lib/locale-client'
 import { insuranceName } from '@/lib/names'
@@ -51,7 +52,7 @@ export function DeviceConfigurator({
   products: Product[]
   initialPlan?: string
 }) {
-  const { addBundle, tradeIn, setPayment, dismissLastAdded } = useCart()
+  const { addBundle, tradeIn, setPayment, dismissLastAdded, lines, ready } = useCart()
   const { t, fp, perMonth } = useT()
   const router = useRouter()
   const isPhone = product.kind === 'phone'
@@ -73,6 +74,16 @@ export function DeviceConfigurator({
   const [insuranceError, setInsuranceError] = useState(false)
   const [extras, setExtras] = useState<string[]>([])
   const insuranceRef = useRef<HTMLFieldSetElement>(null)
+
+  // Forfait déjà pris (par exemple depuis la page des forfaits) : il est
+  // présélectionné, puis rattaché à cet appareil au lieu d'être ajouté une seconde fois
+  const loosePlan = ready ? loosePlanFor(lines, product) : undefined
+  const loosePlanHandle = loosePlan?.handle
+  useEffect(() => {
+    if (!loosePlanHandle) return
+    setWithPlan(true)
+    setPlanHandle(loosePlanHandle)
+  }, [loosePlanHandle])
 
   const variant = useMemo(
     () =>
@@ -120,11 +131,13 @@ export function DeviceConfigurator({
     }
     for (const extra of extraProducts) track({ event: 'cross_sell_add', placement: 'fiche', offer: extra.bundle ? 'pack' : 'accessoire', product: extra.handle, value: extra.price })
     track({ event: 'add_to_cart', product: product.handle, value: today })
+    amplitudeTrack('add_to_cart')
     if (payment) setPayment(payment)
     addBundle({
       handle: product.handle,
       sku: variant.sku,
       planHandle: plan?.handle,
+      existingPlanLineId: plan ? loosePlan?.id : undefined,
       insuranceHandle: insurance?.handle,
       insuranceDeclined: insuranceHandle === '',
       accessories: extraProducts.map((p) => ({ handle: p.handle, sku: p.variants[0].sku })),
@@ -232,7 +245,11 @@ export function DeviceConfigurator({
                     <span>
                       <span className="flex flex-wrap items-center gap-2 font-bold">
                         {p.title}
-                        {p.popular && <span className="tag tag-small tag-accent">{t('Le plus choisi', 'Most popular')}</span>}
+                        {p.handle === loosePlanHandle ? (
+                          <span className="tag tag-small tag-positive">{t('Dans votre panier', 'In your basket')}</span>
+                        ) : (
+                          p.popular && <span className="tag tag-small tag-accent">{t('Le plus choisi', 'Most popular')}</span>
+                        )}
                       </span>
                       <span className="block text-[0.875rem]">
                         <strong>{fp(p.price)}{perMonth}</strong>
@@ -249,6 +266,22 @@ export function DeviceConfigurator({
                 </div>
               ))}
             </div>
+            {loosePlan && plan && (
+              <div className="alert alert-info mt-3" role="status">
+                <div className="alert-icon"><p className="visually-hidden">{t('Info', 'Info')}</p></div>
+                <p className="alert-label">
+                  {plan.handle === loosePlan.handle
+                    ? t(
+                        `Votre ${loosePlan.product.title} est déjà dans votre panier : il sera associé à ce ${isPhone ? 'téléphone' : 'produit'}, sans second forfait.`,
+                        `Your ${loosePlan.product.title} is already in your basket: it will be linked to this ${isPhone ? 'phone' : 'device'}, with no second plan.`,
+                      )
+                    : t(
+                        `Le ${loosePlan.product.title} de votre panier sera remplacé par le ${plan.title}.`,
+                        `The ${loosePlan.product.title} in your basket will be replaced by the ${plan.title}.`,
+                      )}
+                </p>
+              </div>
+            )}
           </fieldset>
         )}
 
