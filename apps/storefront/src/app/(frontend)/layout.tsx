@@ -27,11 +27,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={locale} data-bs-theme="light">
       <body>
-        <Amplitude />
         <a href="#contenu" className="visually-hidden-focusable btn btn-strong absolute left-4 top-4 z-50">
           {t('Aller au contenu', 'Skip to content')}
         </a>
         <LocaleProvider locale={locale}>
+          <Amplitude />
           <CartProvider products={catalog.products}>
             <Header />
             <main id="contenu">{children}</main>
