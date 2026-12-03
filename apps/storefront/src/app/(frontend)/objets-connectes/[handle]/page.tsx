@@ -1,10 +1,8 @@
 import { notFound } from 'next/navigation'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import { DeviceConfigurator } from '@/components/DeviceConfigurator'
-import { ProductCard } from '@/components/ProductCard'
 import { Specs } from '@/components/Specs'
 import { getProduct, getProducts } from '@/lib/catalog'
-import { compatibleAccessories } from '@/lib/crosssell'
 
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }) {
   const product = await getProduct((await params).handle)
@@ -24,31 +22,22 @@ export default async function IotProductPage({
 
   const all = await getProducts()
   const plans = all.filter((p) => p.kind === 'plan')
-  const accessories = compatibleAccessories(all, [product]).filter((a) => !a.compatibleWith?.includes('*')).slice(0, 4)
+  // Les accessoires universels (écouteurs) ne sont pas proposés avec un objet connecté
+  const products = all.filter((p) => !(p.kind === 'accessory' && p.compatibleWith?.includes('*')))
 
   return (
     <div className="wrap">
       <div className="py-6">
         <Breadcrumb items={[{ href: '/', label: 'Accueil' }, { href: '/objets-connectes', label: 'Objets connectés' }, { label: product.title }]} />
       </div>
-      <DeviceConfigurator product={product} plans={plans} insurances={[]} initialPlan={forfait} />
+      <DeviceConfigurator product={product} plans={plans} insurances={[]} products={products} initialPlan={forfait} />
       <div className="mt-20 grid gap-16 lg:grid-cols-[1fr_1fr]">
         <section aria-labelledby="about-title">
-          <h2 id="about-title" className="text-3xl">En bref</h2>
-          <p className="mt-4 text-lg text-encre-soft">{product.description}</p>
+          <h2 id="about-title" className="h3">En bref</h2>
+          <p className="lead text-muted">{product.description}</p>
         </section>
         <Specs specs={product.specs} />
       </div>
-      {accessories.length > 0 && (
-        <section className="mt-20" aria-labelledby="compat-title">
-          <h2 id="compat-title" className="text-4xl">Pour aller avec</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {accessories.map((accessory) => (
-              <ProductCard key={accessory.handle} product={accessory} />
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   )
 }

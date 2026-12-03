@@ -2,10 +2,11 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { devicePrice, insurancePrice, isMonthly } from './pricing'
+import type { TradeIn } from './tradein'
 import type { Product, Variant } from './types'
 
 /**
- * Panier Woolnet, conservé dans le navigateur (localStorage).
+ * Panier Orange Abrodia, conservé dans le navigateur (localStorage).
  *
  * Un « pack » regroupe un forfait, l'appareil remisé et son assurance sous un
  * même groupId. À la commande, les lignes sont envoyées à Medusa qui recalcule
@@ -22,6 +23,8 @@ export type CartLine = {
   planHandle?: string
   /** Ligne de l'appareil couvert par cette assurance */
   insuresLineId?: string
+  /** Le client a refusé l'assurance sur la fiche : le tiroir ne la repropose pas */
+  insuranceDeclined?: boolean
 }
 
 export type PricedLine = CartLine & {
@@ -47,7 +50,7 @@ type CartContextValue = {
   dismissLastAdded: () => void
   addItem: (handle: string, sku: string, quantity?: number) => void
   addPlan: (planHandle: string) => void
-  addBundle: (input: { handle: string; sku: string; planHandle?: string; insuranceHandle?: string }) => void
+  addBundle: (input: { handle: string; sku: string; planHandle?: string; insuranceHandle?: string; insuranceDeclined?: boolean; accessories?: { handle: string; sku: string }[] }) => void
   addInsurance: (deviceLineId: string, insuranceHandle: string) => void
   attachPlan: (deviceLineId: string, planHandle: string) => void
   changePlan: (planLineId: string, planHandle: string) => void
@@ -55,21 +58,28 @@ type CartContextValue = {
   removeLine: (lineId: string) => void
   clear: () => void
   products: Product[]
+  /** Reprise estimée de l'ancien téléphone, versée après contrôle */
+  tradeIn: TradeIn | null
+  setTradeIn: (tradeIn: TradeIn | null) => void
 }
 
 const CartContext = createContext<CartContextValue | null>(null)
-const STORAGE_KEY = 'woolnet-cart-v1'
+const STORAGE_KEY = 'abrodia-cart-v1'
+const TRADE_IN_KEY = 'abrodia-trade-in-v1'
 const uid = () => Math.random().toString(36).slice(2, 10)
 
 export function CartProvider({ products, children }: { products: Product[]; children: React.ReactNode }) {
   const [raw, setRaw] = useState<CartLine[]>([])
   const [ready, setReady] = useState(false)
   const [lastAdded, setLastAdded] = useState<LastAdded>(null)
+  const [tradeIn, setTradeInState] = useState<TradeIn | null>(null)
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY)
       if (saved) setRaw(JSON.parse(saved))
+      const savedTradeIn = window.localStorage.getItem(TRADE_IN_KEY)
+      if (savedTradeIn) setTradeInState(JSON.parse(savedTradeIn))
     } catch {
       // Stockage indisponible (navigation privée stricte) : panier en mémoire
     }
@@ -141,15 +151,16 @@ export function CartProvider({ products, children }: { products: Product[]; chil
     setLastAdded({ lineId: id, handle: planHandle })
   }, [defaultSku])
 
-  const addBundle = useCallback<CartContextValue['addBundle']>(({ handle, sku, planHandle, insuranceHandle }) => {
+  const addBundle = useCallback<CartContextValue['addBundle']>(({ handle, sku, planHandle, insuranceHandle, insuranceDeclined, accessories = [] }) => {
     const groupId = uid()
     const deviceId = uid()
     const next: CartLine[] = []
     if (planHandle) next.push({ id: uid(), handle: planHandle, sku: defaultSku(planHandle), quantity: 1, groupId })
-    next.push({ id: deviceId, handle, sku, quantity: 1, groupId, planHandle })
+    next.push({ id: deviceId, handle, sku, quantity: 1, groupId, planHandle, insuranceDeclined })
     if (insuranceHandle) {
       next.push({ id: uid(), handle: insuranceHandle, sku: defaultSku(insuranceHandle), quantity: 1, groupId, insuresLineId: deviceId })
     }
+    for (const accessory of accessories) next.push({ id: uid(), handle: accessory.handle, sku: accessory.sku, quantity: 1, groupId })
     setRaw((current) => [...current, ...next])
     setLastAdded({ lineId: deviceId, handle })
   }, [defaultSku])
@@ -218,7 +229,20 @@ export function CartProvider({ products, children }: { products: Product[]; chil
     })
   }, [byHandle])
 
-  const clear = useCallback(() => setRaw([]), [])
+  const setTradeIn = useCallback((value: TradeIn | null) => {
+    setTradeInState(value)
+    try {
+      if (value) window.localStorage.setItem(TRADE_IN_KEY, JSON.stringify(value))
+      else window.localStorage.removeItem(TRADE_IN_KEY)
+    } catch {
+      // ignoré
+    }
+  }, [])
+
+  const clear = useCallback(() => {
+    setRaw([])
+    setTradeIn(null)
+  }, [setTradeIn])
   const dismissLastAdded = useCallback(() => setLastAdded(null), [])
 
   const value: CartContextValue = {
@@ -240,6 +264,8 @@ export function CartProvider({ products, children }: { products: Product[]; chil
     removeLine,
     clear,
     products,
+    tradeIn,
+    setTradeIn,
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

@@ -4,7 +4,7 @@
     {
       "handle": "forfait-mini",
       "kind": "plan",
-      "title": "Woolnet Mini",
+      "title": "Forfait Mini",
       "tagline": "L'essentiel pour appeler et rester joignable",
       "description": "Appels et SMS illimités, 20 Go en 4G pour les messageries et le GPS. Sans engagement, résiliable en un clic.",
       "price": 799,
@@ -12,20 +12,42 @@
       "data": "20 Go",
       "network": "4G",
       "subsidy": 0,
-      "highlights": ["Appels et SMS illimités", "20 Go en 4G", "5 Go depuis l'Europe", "eSIM disponible"],
+      "highlights": [
+        "Appels et SMS illimités",
+        "20 Go en 4G",
+        "5 Go depuis l'Europe",
+        "eSIM disponible"
+      ],
       "specs": [
-        { "label": "Data", "value": "20 Go" },
-        { "label": "Réseau", "value": "4G" },
-        { "label": "Europe et DOM", "value": "5 Go" },
-        { "label": "Engagement", "value": "Aucun" }
+        {
+          "label": "Data",
+          "value": "20 Go"
+        },
+        {
+          "label": "Réseau",
+          "value": "4G"
+        },
+        {
+          "label": "Europe et DOM",
+          "value": "5 Go"
+        },
+        {
+          "label": "Engagement",
+          "value": "Aucun"
+        }
       ],
       "rating": 4.4,
-      "reviews": 812
+      "reviews": 812,
+      "recommendedPhones": [
+        "kestrel-lite",
+        "orbis-one-reconditionne",
+        "nova-a3"
+      ]
     },
     {
       "handle": "forfait-essentiel",
       "kind": "plan",
-      "title": "Woolnet Essentiel",
+      "title": "Forfait Essentiel",
       "tagline": "La 5G pour tous les jours",
       "description": "100 Go en 5G pour le streaming dans les transports et le partage de connexion. Jusqu'à 100 € de remise sur un téléphone avec engagement 24 mois.",
       "price": 1499,
@@ -33,20 +55,42 @@
       "data": "100 Go",
       "network": "5G",
       "subsidy": 10000,
-      "highlights": ["Appels et SMS illimités", "100 Go en 5G", "15 Go depuis l'Europe", "Jusqu'à 100 € de remise téléphone"],
+      "highlights": [
+        "Appels et SMS illimités",
+        "100 Go en 5G",
+        "15 Go depuis l'Europe",
+        "Jusqu'à 100 € de remise téléphone"
+      ],
       "specs": [
-        { "label": "Data", "value": "100 Go" },
-        { "label": "Réseau", "value": "5G" },
-        { "label": "Europe et DOM", "value": "15 Go" },
-        { "label": "Remise téléphone", "value": "100 € avec engagement 24 mois" }
+        {
+          "label": "Data",
+          "value": "100 Go"
+        },
+        {
+          "label": "Réseau",
+          "value": "5G"
+        },
+        {
+          "label": "Europe et DOM",
+          "value": "15 Go"
+        },
+        {
+          "label": "Remise téléphone",
+          "value": "100 € avec engagement 24 mois"
+        }
       ],
       "rating": 4.6,
-      "reviews": 1964
+      "reviews": 1964,
+      "recommendedPhones": [
+        "nova-a3",
+        "kestrel-lite",
+        "kestrel-pro-12"
+      ]
     },
     {
       "handle": "forfait-max",
       "kind": "plan",
-      "title": "Woolnet Max",
+      "title": "Forfait Max",
       "tagline": "Le plus choisi par nos clients",
       "description": "250 Go en 5G, une SIM supplémentaire pour la montre ou la tablette, et jusqu'à 200 € de remise sur un téléphone avec engagement 24 mois.",
       "price": 2499,
@@ -55,21 +99,46 @@
       "network": "5G",
       "subsidy": 20000,
       "popular": true,
-      "highlights": ["Appels et SMS illimités", "250 Go en 5G", "35 Go depuis l'Europe", "Jusqu'à 200 € de remise téléphone"],
+      "highlights": [
+        "Appels et SMS illimités",
+        "250 Go en 5G",
+        "35 Go depuis l'Europe",
+        "Jusqu'à 200 € de remise téléphone"
+      ],
       "specs": [
-        { "label": "Data", "value": "250 Go" },
-        { "label": "Réseau", "value": "5G" },
-        { "label": "Europe et DOM", "value": "35 Go" },
-        { "label": "Multi-SIM", "value": "1 eSIM montre ou tablette incluse" },
-        { "label": "Remise téléphone", "value": "200 € avec engagement 24 mois" }
+        {
+          "label": "Data",
+          "value": "250 Go"
+        },
+        {
+          "label": "Réseau",
+          "value": "5G"
+        },
+        {
+          "label": "Europe et DOM",
+          "value": "35 Go"
+        },
+        {
+          "label": "Multi-SIM",
+          "value": "1 eSIM montre ou tablette incluse"
+        },
+        {
+          "label": "Remise téléphone",
+          "value": "200 € avec engagement 24 mois"
+        }
       ],
       "rating": 4.7,
-      "reviews": 3410
+      "reviews": 3410,
+      "recommendedPhones": [
+        "kestrel-pro-12",
+        "nova-s5",
+        "orbis-flip"
+      ]
     },
     {
       "handle": "forfait-illimite",
       "kind": "plan",
-      "title": "Woolnet Illimité",
+      "title": "Forfait Illimité",
       "tagline": "Sans compter, même en voyage",
       "description": "Data illimitée en 5G+, 60 Go dans 80 pays et jusqu'à 300 € de remise sur un téléphone avec engagement 24 mois.",
       "price": 3499,
@@ -77,21 +146,46 @@
       "data": "Illimité",
       "network": "5G+",
       "subsidy": 30000,
-      "highlights": ["Appels et SMS illimités", "Data illimitée en 5G+", "60 Go dans 80 pays", "Jusqu'à 300 € de remise téléphone"],
+      "highlights": [
+        "Appels et SMS illimités",
+        "Data illimitée en 5G+",
+        "60 Go dans 80 pays",
+        "Jusqu'à 300 € de remise téléphone"
+      ],
       "specs": [
-        { "label": "Data", "value": "Illimitée" },
-        { "label": "Réseau", "value": "5G+" },
-        { "label": "Monde", "value": "60 Go dans 80 pays" },
-        { "label": "Multi-SIM", "value": "2 eSIM incluses" },
-        { "label": "Remise téléphone", "value": "300 € avec engagement 24 mois" }
+        {
+          "label": "Data",
+          "value": "Illimitée"
+        },
+        {
+          "label": "Réseau",
+          "value": "5G+"
+        },
+        {
+          "label": "Monde",
+          "value": "60 Go dans 80 pays"
+        },
+        {
+          "label": "Multi-SIM",
+          "value": "2 eSIM incluses"
+        },
+        {
+          "label": "Remise téléphone",
+          "value": "300 € avec engagement 24 mois"
+        }
       ],
       "rating": 4.8,
-      "reviews": 1288
+      "reviews": 1288,
+      "recommendedPhones": [
+        "nova-s5",
+        "orbis-flip",
+        "kestrel-pro-12"
+      ]
     },
     {
       "handle": "option-montre",
       "kind": "plan",
-      "title": "Woolnet Montre",
+      "title": "Option Montre",
       "tagline": "Votre numéro sur votre poignet",
       "description": "Une eSIM qui partage le numéro de votre téléphone avec votre montre connectée. Appels, messages et data sans le téléphone à proximité.",
       "price": 500,
@@ -99,11 +193,24 @@
       "data": "Partagée",
       "network": "4G",
       "subsidy": 10000,
-      "highlights": ["Même numéro que le téléphone", "Data partagée avec votre forfait", "100 € de remise sur une montre"],
+      "highlights": [
+        "Même numéro que le téléphone",
+        "Data partagée avec votre forfait",
+        "100 € de remise sur une montre"
+      ],
       "specs": [
-        { "label": "Type", "value": "eSIM numéro partagé" },
-        { "label": "Remise objet", "value": "100 € sur une montre cellulaire" },
-        { "label": "Engagement", "value": "12 mois si remise" }
+        {
+          "label": "Type",
+          "value": "eSIM numéro partagé"
+        },
+        {
+          "label": "Remise objet",
+          "value": "100 € sur une montre cellulaire"
+        },
+        {
+          "label": "Engagement",
+          "value": "12 mois si remise"
+        }
       ],
       "rating": 4.5,
       "reviews": 402
@@ -111,7 +218,7 @@
     {
       "handle": "forfait-box-5g",
       "kind": "plan",
-      "title": "Woolnet Box 5G",
+      "title": "Forfait Box 5G",
       "tagline": "Internet à la maison, sans fil ni technicien",
       "description": "Une connexion 5G illimitée pour la maison ou la résidence secondaire. 150 € de remise sur la box avec engagement 12 mois.",
       "price": 2999,
@@ -119,12 +226,28 @@
       "data": "Illimité",
       "network": "5G",
       "subsidy": 15000,
-      "highlights": ["Data illimitée en 5G", "Installation en 5 minutes", "150 € de remise sur la box"],
+      "highlights": [
+        "Data illimitée en 5G",
+        "Installation en 5 minutes",
+        "150 € de remise sur la box"
+      ],
       "specs": [
-        { "label": "Data", "value": "Illimitée" },
-        { "label": "Débit moyen", "value": "450 Mbit/s" },
-        { "label": "Remise objet", "value": "150 € sur la Woolnet Box" },
-        { "label": "Engagement", "value": "12 mois si remise" }
+        {
+          "label": "Data",
+          "value": "Illimitée"
+        },
+        {
+          "label": "Débit moyen",
+          "value": "450 Mbit/s"
+        },
+        {
+          "label": "Remise objet",
+          "value": "150 € sur la Box 5G Abrodia"
+        },
+        {
+          "label": "Engagement",
+          "value": "12 mois si remise"
+        }
       ],
       "rating": 4.3,
       "reviews": 655
@@ -135,22 +258,76 @@
       "title": "Nova S5",
       "brand": "Nova",
       "tagline": "Photo de nuit, écran 6,7 pouces, 7 ans de mises à jour",
-      "description": "Le haut de gamme de Nova : triple capteur 200 Mpx, écran OLED 120 Hz et recharge magnétique. Compatible avec tous les accessoires Woolnet Aimanté.",
+      "description": "Le haut de gamme de Nova : triple capteur 200 Mpx, écran OLED 120 Hz et recharge magnétique. Compatible avec tous les accessoires magnétiques Essentials.",
       "price": 109900,
-      "tags": ["nova-s5", "usb-c", "magnetique"],
+      "tags": [
+        "nova-s5",
+        "usb-c",
+        "magnetique"
+      ],
       "variants": [
-        { "sku": "NOVA-S5-256-NUIT", "title": "256 Go, Nuit", "storage": "256 Go", "color": "Nuit", "colorHex": "#1E2140", "price": 109900, "stock": 18 },
-        { "sku": "NOVA-S5-256-GLACIER", "title": "256 Go, Glacier", "storage": "256 Go", "color": "Glacier", "colorHex": "#CFE3EE", "price": 109900, "stock": 6 },
-        { "sku": "NOVA-S5-512-NUIT", "title": "512 Go, Nuit", "storage": "512 Go", "color": "Nuit", "colorHex": "#1E2140", "price": 122900, "stock": 9 },
-        { "sku": "NOVA-S5-512-GLACIER", "title": "512 Go, Glacier", "storage": "512 Go", "color": "Glacier", "colorHex": "#CFE3EE", "price": 122900, "stock": 3 }
+        {
+          "sku": "NOVA-S5-256-NUIT",
+          "title": "256 Go, Nuit",
+          "storage": "256 Go",
+          "color": "Nuit",
+          "colorHex": "#1E2140",
+          "price": 109900,
+          "stock": 18
+        },
+        {
+          "sku": "NOVA-S5-256-GLACIER",
+          "title": "256 Go, Glacier",
+          "storage": "256 Go",
+          "color": "Glacier",
+          "colorHex": "#CFE3EE",
+          "price": 109900,
+          "stock": 6
+        },
+        {
+          "sku": "NOVA-S5-512-NUIT",
+          "title": "512 Go, Nuit",
+          "storage": "512 Go",
+          "color": "Nuit",
+          "colorHex": "#1E2140",
+          "price": 122900,
+          "stock": 9
+        },
+        {
+          "sku": "NOVA-S5-512-GLACIER",
+          "title": "512 Go, Glacier",
+          "storage": "512 Go",
+          "color": "Glacier",
+          "colorHex": "#CFE3EE",
+          "price": 122900,
+          "stock": 3
+        }
       ],
       "specs": [
-        { "label": "Écran", "value": "6,7\" OLED 120 Hz" },
-        { "label": "Photo", "value": "200 + 50 + 12 Mpx" },
-        { "label": "Batterie", "value": "5 000 mAh, charge 45 W" },
-        { "label": "Réseau", "value": "5G, eSIM" },
-        { "label": "Indice de réparabilité", "value": "8,2/10" },
-        { "label": "DAS tête", "value": "0,62 W/kg" }
+        {
+          "label": "Écran",
+          "value": "6,7\" OLED 120 Hz"
+        },
+        {
+          "label": "Photo",
+          "value": "200 + 50 + 12 Mpx"
+        },
+        {
+          "label": "Batterie",
+          "value": "5 000 mAh, charge 45 W"
+        },
+        {
+          "label": "Réseau",
+          "value": "5G, eSIM"
+        },
+        {
+          "label": "Indice de réparabilité",
+          "value": "8,2/10"
+        },
+        {
+          "label": "DAS tête",
+          "value": "0,62 W/kg"
+        }
       ],
       "rating": 4.7,
       "reviews": 526,
@@ -162,25 +339,73 @@
       "brand": "Kestrel",
       "title": "Kestrel Pro 12",
       "tagline": "Le plus fin de sa catégorie, zoom optique x5",
-      "description": "Un châssis aluminium de 7,4 mm, un zoom périscope x5 et une batterie qui tient deux jours. Recharge magnétique compatible Woolnet Aimanté.",
+      "description": "Un châssis aluminium de 7,4 mm, un zoom périscope x5 et une batterie qui tient deux jours. Recharge magnétique compatible avec les accessoires magnétiques.",
       "price": 89900,
-      "tags": ["kestrel-pro-12", "usb-c", "magnetique"],
+      "tags": [
+        "kestrel-pro-12",
+        "usb-c",
+        "magnetique"
+      ],
       "variants": [
-        { "sku": "KPRO12-256-SAUGE", "title": "256 Go, Sauge", "storage": "256 Go", "color": "Sauge", "colorHex": "#9DB8A0", "price": 89900, "stock": 14 },
-        { "sku": "KPRO12-256-SABLE", "title": "256 Go, Sable", "storage": "256 Go", "color": "Sable", "colorHex": "#E6D7BE", "price": 89900, "stock": 11 },
-        { "sku": "KPRO12-512-SAUGE", "title": "512 Go, Sauge", "storage": "512 Go", "color": "Sauge", "colorHex": "#9DB8A0", "price": 99900, "stock": 4 }
+        {
+          "sku": "KPRO12-256-SAUGE",
+          "title": "256 Go, Sauge",
+          "storage": "256 Go",
+          "color": "Sauge",
+          "colorHex": "#9DB8A0",
+          "price": 89900,
+          "stock": 14
+        },
+        {
+          "sku": "KPRO12-256-SABLE",
+          "title": "256 Go, Sable",
+          "storage": "256 Go",
+          "color": "Sable",
+          "colorHex": "#E6D7BE",
+          "price": 89900,
+          "stock": 11
+        },
+        {
+          "sku": "KPRO12-512-SAUGE",
+          "title": "512 Go, Sauge",
+          "storage": "512 Go",
+          "color": "Sauge",
+          "colorHex": "#9DB8A0",
+          "price": 99900,
+          "stock": 4
+        }
       ],
       "specs": [
-        { "label": "Écran", "value": "6,4\" OLED 120 Hz" },
-        { "label": "Photo", "value": "50 + 48 Mpx, zoom x5" },
-        { "label": "Batterie", "value": "4 800 mAh, charge 65 W" },
-        { "label": "Réseau", "value": "5G, eSIM" },
-        { "label": "Indice de réparabilité", "value": "7,9/10" },
-        { "label": "DAS tête", "value": "0,71 W/kg" }
+        {
+          "label": "Écran",
+          "value": "6,4\" OLED 120 Hz"
+        },
+        {
+          "label": "Photo",
+          "value": "50 + 48 Mpx, zoom x5"
+        },
+        {
+          "label": "Batterie",
+          "value": "4 800 mAh, charge 65 W"
+        },
+        {
+          "label": "Réseau",
+          "value": "5G, eSIM"
+        },
+        {
+          "label": "Indice de réparabilité",
+          "value": "7,9/10"
+        },
+        {
+          "label": "DAS tête",
+          "value": "0,71 W/kg"
+        }
       ],
       "rating": 4.6,
       "reviews": 311,
-      "accent": "#9DB8A0"
+      "accent": "#9DB8A0",
+      "webExclusive": "Exclusivité web",
+      "storePrice": 94900
     },
     {
       "handle": "orbis-flip",
@@ -190,18 +415,55 @@
       "tagline": "Le pliable qui tient dans une poche de jean",
       "description": "Un écran pliable de 6,9 pouces, un écran externe utile pour répondre sans ouvrir, et une charnière garantie 400 000 pliages.",
       "price": 99900,
-      "tags": ["orbis-flip", "usb-c"],
+      "tags": [
+        "orbis-flip",
+        "usb-c"
+      ],
       "variants": [
-        { "sku": "OFLIP-256-CORAIL", "title": "256 Go, Corail", "storage": "256 Go", "color": "Corail", "colorHex": "#FF7A6B", "price": 99900, "stock": 7 },
-        { "sku": "OFLIP-256-ENCRE", "title": "256 Go, Encre", "storage": "256 Go", "color": "Encre", "colorHex": "#2A2D34", "price": 99900, "stock": 12 }
+        {
+          "sku": "OFLIP-256-CORAIL",
+          "title": "256 Go, Corail",
+          "storage": "256 Go",
+          "color": "Corail",
+          "colorHex": "#FF7A6B",
+          "price": 99900,
+          "stock": 7
+        },
+        {
+          "sku": "OFLIP-256-ENCRE",
+          "title": "256 Go, Encre",
+          "storage": "256 Go",
+          "color": "Encre",
+          "colorHex": "#2A2D34",
+          "price": 99900,
+          "stock": 12
+        }
       ],
       "specs": [
-        { "label": "Écran", "value": "6,9\" pliable + 3,6\" externe" },
-        { "label": "Photo", "value": "50 + 12 Mpx" },
-        { "label": "Batterie", "value": "4 000 mAh, charge 25 W" },
-        { "label": "Réseau", "value": "5G, eSIM" },
-        { "label": "Indice de réparabilité", "value": "6,8/10" },
-        { "label": "DAS tête", "value": "0,88 W/kg" }
+        {
+          "label": "Écran",
+          "value": "6,9\" pliable + 3,6\" externe"
+        },
+        {
+          "label": "Photo",
+          "value": "50 + 12 Mpx"
+        },
+        {
+          "label": "Batterie",
+          "value": "4 000 mAh, charge 25 W"
+        },
+        {
+          "label": "Réseau",
+          "value": "5G, eSIM"
+        },
+        {
+          "label": "Indice de réparabilité",
+          "value": "6,8/10"
+        },
+        {
+          "label": "DAS tête",
+          "value": "0,88 W/kg"
+        }
       ],
       "rating": 4.4,
       "reviews": 189,
@@ -215,19 +477,64 @@
       "tagline": "Tout ce qu'il faut, à prix doux",
       "description": "Un écran 120 Hz, deux jours d'autonomie et 5 ans de mises à jour de sécurité. Le meilleur rapport qualité-prix de la gamme.",
       "price": 44900,
-      "tags": ["nova-a3", "usb-c"],
+      "tags": [
+        "nova-a3",
+        "usb-c"
+      ],
       "variants": [
-        { "sku": "NOVA-A3-128-LILAS", "title": "128 Go, Lilas", "storage": "128 Go", "color": "Lilas", "colorHex": "#C9B6E8", "price": 44900, "stock": 30 },
-        { "sku": "NOVA-A3-128-NUIT", "title": "128 Go, Nuit", "storage": "128 Go", "color": "Nuit", "colorHex": "#1E2140", "price": 44900, "stock": 24 },
-        { "sku": "NOVA-A3-256-LILAS", "title": "256 Go, Lilas", "storage": "256 Go", "color": "Lilas", "colorHex": "#C9B6E8", "price": 49900, "stock": 10 }
+        {
+          "sku": "NOVA-A3-128-LILAS",
+          "title": "128 Go, Lilas",
+          "storage": "128 Go",
+          "color": "Lilas",
+          "colorHex": "#C9B6E8",
+          "price": 44900,
+          "stock": 30
+        },
+        {
+          "sku": "NOVA-A3-128-NUIT",
+          "title": "128 Go, Nuit",
+          "storage": "128 Go",
+          "color": "Nuit",
+          "colorHex": "#1E2140",
+          "price": 44900,
+          "stock": 24
+        },
+        {
+          "sku": "NOVA-A3-256-LILAS",
+          "title": "256 Go, Lilas",
+          "storage": "256 Go",
+          "color": "Lilas",
+          "colorHex": "#C9B6E8",
+          "price": 49900,
+          "stock": 10
+        }
       ],
       "specs": [
-        { "label": "Écran", "value": "6,5\" AMOLED 120 Hz" },
-        { "label": "Photo", "value": "50 + 8 Mpx" },
-        { "label": "Batterie", "value": "5 000 mAh, charge 25 W" },
-        { "label": "Réseau", "value": "5G" },
-        { "label": "Indice de réparabilité", "value": "8,5/10" },
-        { "label": "DAS tête", "value": "0,54 W/kg" }
+        {
+          "label": "Écran",
+          "value": "6,5\" AMOLED 120 Hz"
+        },
+        {
+          "label": "Photo",
+          "value": "50 + 8 Mpx"
+        },
+        {
+          "label": "Batterie",
+          "value": "5 000 mAh, charge 25 W"
+        },
+        {
+          "label": "Réseau",
+          "value": "5G"
+        },
+        {
+          "label": "Indice de réparabilité",
+          "value": "8,5/10"
+        },
+        {
+          "label": "DAS tête",
+          "value": "0,54 W/kg"
+        }
       ],
       "rating": 4.5,
       "reviews": 1402,
@@ -241,18 +548,55 @@
       "tagline": "Compact, robuste, sans chichis",
       "description": "Un smartphone de 6,1 pouces certifié IP68, idéal comme premier téléphone ou téléphone de secours.",
       "price": 29900,
-      "tags": ["kestrel-lite", "usb-c"],
+      "tags": [
+        "kestrel-lite",
+        "usb-c"
+      ],
       "variants": [
-        { "sku": "KLITE-128-SABLE", "title": "128 Go, Sable", "storage": "128 Go", "color": "Sable", "colorHex": "#E6D7BE", "price": 29900, "stock": 40 },
-        { "sku": "KLITE-128-ENCRE", "title": "128 Go, Encre", "storage": "128 Go", "color": "Encre", "colorHex": "#2A2D34", "price": 29900, "stock": 35 }
+        {
+          "sku": "KLITE-128-SABLE",
+          "title": "128 Go, Sable",
+          "storage": "128 Go",
+          "color": "Sable",
+          "colorHex": "#E6D7BE",
+          "price": 29900,
+          "stock": 40
+        },
+        {
+          "sku": "KLITE-128-ENCRE",
+          "title": "128 Go, Encre",
+          "storage": "128 Go",
+          "color": "Encre",
+          "colorHex": "#2A2D34",
+          "price": 29900,
+          "stock": 35
+        }
       ],
       "specs": [
-        { "label": "Écran", "value": "6,1\" LCD 90 Hz" },
-        { "label": "Photo", "value": "48 Mpx" },
-        { "label": "Batterie", "value": "4 500 mAh" },
-        { "label": "Réseau", "value": "4G" },
-        { "label": "Indice de réparabilité", "value": "8,9/10" },
-        { "label": "DAS tête", "value": "0,49 W/kg" }
+        {
+          "label": "Écran",
+          "value": "6,1\" LCD 90 Hz"
+        },
+        {
+          "label": "Photo",
+          "value": "48 Mpx"
+        },
+        {
+          "label": "Batterie",
+          "value": "4 500 mAh"
+        },
+        {
+          "label": "Réseau",
+          "value": "4G"
+        },
+        {
+          "label": "Indice de réparabilité",
+          "value": "8,9/10"
+        },
+        {
+          "label": "DAS tête",
+          "value": "0,49 W/kg"
+        }
       ],
       "rating": 4.2,
       "reviews": 877,
@@ -267,16 +611,42 @@
       "description": "Reconditionné en France, batterie remplacée à neuf et garanti 2 ans comme un téléphone neuf. Un choix sobre et économique.",
       "price": 21900,
       "refurbished": true,
-      "tags": ["orbis-one", "usb-c"],
+      "tags": [
+        "orbis-one",
+        "usb-c"
+      ],
       "variants": [
-        { "sku": "ORBIS1-R-128-ENCRE", "title": "128 Go, Encre", "storage": "128 Go", "color": "Encre", "colorHex": "#2A2D34", "price": 21900, "stock": 5 }
+        {
+          "sku": "ORBIS1-R-128-ENCRE",
+          "title": "128 Go, Encre",
+          "storage": "128 Go",
+          "color": "Encre",
+          "colorHex": "#2A2D34",
+          "price": 21900,
+          "stock": 5
+        }
       ],
       "specs": [
-        { "label": "État", "value": "Très bon état" },
-        { "label": "Écran", "value": "6,2\" OLED" },
-        { "label": "Batterie", "value": "Neuve, 4 300 mAh" },
-        { "label": "Garantie", "value": "2 ans" },
-        { "label": "Réseau", "value": "5G" }
+        {
+          "label": "État",
+          "value": "Très bon état"
+        },
+        {
+          "label": "Écran",
+          "value": "6,2\" OLED"
+        },
+        {
+          "label": "Batterie",
+          "value": "Neuve, 4 300 mAh"
+        },
+        {
+          "label": "Garantie",
+          "value": "2 ans"
+        },
+        {
+          "label": "Réseau",
+          "value": "5G"
+        }
       ],
       "rating": 4.3,
       "reviews": 264,
@@ -288,41 +658,95 @@
       "brand": "Nova",
       "title": "Nova Watch 3 Cellular",
       "tagline": "Appelez et écoutez de la musique sans votre téléphone",
-      "description": "Une montre avec eSIM intégrée, suivi du sommeil et détection de chute. Avec l'option Woolnet Montre, elle partage le numéro de votre téléphone.",
+      "description": "Une montre avec eSIM intégrée, suivi du sommeil et détection de chute. Avec l'Option Montre, elle partage le numéro de votre téléphone.",
       "price": 34900,
-      "compatiblePlans": ["option-montre"],
-      "tags": ["nova-watch-3"],
+      "compatiblePlans": [
+        "option-montre"
+      ],
+      "tags": [
+        "nova-watch-3"
+      ],
       "variants": [
-        { "sku": "NW3-44-NUIT", "title": "44 mm, Nuit", "color": "Nuit", "colorHex": "#1E2140", "price": 34900, "stock": 15 },
-        { "sku": "NW3-44-LILAS", "title": "44 mm, Lilas", "color": "Lilas", "colorHex": "#C9B6E8", "price": 34900, "stock": 8 }
+        {
+          "sku": "NW3-44-NUIT",
+          "title": "44 mm, Nuit",
+          "color": "Nuit",
+          "colorHex": "#1E2140",
+          "price": 34900,
+          "stock": 15
+        },
+        {
+          "sku": "NW3-44-LILAS",
+          "title": "44 mm, Lilas",
+          "color": "Lilas",
+          "colorHex": "#C9B6E8",
+          "price": 34900,
+          "stock": 8
+        }
       ],
       "specs": [
-        { "label": "Connectivité", "value": "eSIM 4G, Bluetooth, Wi-Fi" },
-        { "label": "Autonomie", "value": "3 jours" },
-        { "label": "Étanchéité", "value": "5 ATM" },
-        { "label": "Compatible", "value": "Android 10 et plus" }
+        {
+          "label": "Connectivité",
+          "value": "eSIM 4G, Bluetooth, Wi-Fi"
+        },
+        {
+          "label": "Autonomie",
+          "value": "3 jours"
+        },
+        {
+          "label": "Étanchéité",
+          "value": "5 ATM"
+        },
+        {
+          "label": "Compatible",
+          "value": "Android 10 et plus"
+        }
       ],
       "rating": 4.5,
       "reviews": 233,
-      "accent": "#1E2140"
+      "accent": "#1E2140",
+      "pairsWith": [
+        "nova-s5",
+        "nova-a3"
+      ]
     },
     {
       "handle": "woolnet-box-5g",
       "kind": "iot",
-      "brand": "Woolnet",
-      "title": "Woolnet Box 5G",
+      "brand": "Orange Abrodia",
+      "title": "Box 5G Abrodia",
       "tagline": "Branchez, c'est connecté",
-      "description": "Un routeur 5G Wi-Fi 7 pour la maison. Avec le forfait Woolnet Box 5G, la box passe à 49 €.",
+      "description": "Un routeur 5G Wi-Fi 7 pour la maison. Avec le Forfait Box 5G, la box passe à 49 €.",
       "price": 19900,
-      "compatiblePlans": ["forfait-box-5g"],
-      "tags": ["woolnet-box"],
+      "compatiblePlans": [
+        "forfait-box-5g"
+      ],
+      "tags": [
+        "woolnet-box"
+      ],
       "variants": [
-        { "sku": "WBOX-5G", "title": "Blanc laine", "color": "Blanc laine", "colorHex": "#F4F2FA", "price": 19900, "stock": 50 }
+        {
+          "sku": "WBOX-5G",
+          "title": "Blanc perle",
+          "color": "Blanc perle",
+          "colorHex": "#F4F2FA",
+          "price": 19900,
+          "stock": 50
+        }
       ],
       "specs": [
-        { "label": "Réseau", "value": "5G SA, Wi-Fi 7" },
-        { "label": "Appareils", "value": "Jusqu'à 64" },
-        { "label": "Ports", "value": "2 Ethernet 2,5 Gbit/s" }
+        {
+          "label": "Réseau",
+          "value": "5G SA, Wi-Fi 7"
+        },
+        {
+          "label": "Appareils",
+          "value": "Jusqu'à 64"
+        },
+        {
+          "label": "Ports",
+          "value": "2 Ethernet 2,5 Gbit/s"
+        }
       ],
       "rating": 4.3,
       "reviews": 410,
@@ -336,37 +760,88 @@
       "tagline": "Le bracelet qui se fait oublier",
       "description": "Un bracelet d'activité léger, 14 jours d'autonomie et notifications du téléphone. Fonctionne en Bluetooth, sans forfait.",
       "price": 7900,
-      "tags": ["kestrel-band"],
+      "tags": [
+        "kestrel-band"
+      ],
       "variants": [
-        { "sku": "KBAND2-SAUGE", "title": "Sauge", "color": "Sauge", "colorHex": "#9DB8A0", "price": 7900, "stock": 60 },
-        { "sku": "KBAND2-ENCRE", "title": "Encre", "color": "Encre", "colorHex": "#2A2D34", "price": 7900, "stock": 48 }
+        {
+          "sku": "KBAND2-SAUGE",
+          "title": "Sauge",
+          "color": "Sauge",
+          "colorHex": "#9DB8A0",
+          "price": 7900,
+          "stock": 60
+        },
+        {
+          "sku": "KBAND2-ENCRE",
+          "title": "Encre",
+          "color": "Encre",
+          "colorHex": "#2A2D34",
+          "price": 7900,
+          "stock": 48
+        }
       ],
       "specs": [
-        { "label": "Connectivité", "value": "Bluetooth 5.3" },
-        { "label": "Autonomie", "value": "14 jours" },
-        { "label": "Capteurs", "value": "Cardio, SpO2, sommeil" }
+        {
+          "label": "Connectivité",
+          "value": "Bluetooth 5.3"
+        },
+        {
+          "label": "Autonomie",
+          "value": "14 jours"
+        },
+        {
+          "label": "Capteurs",
+          "value": "Cardio, SpO2, sommeil"
+        }
       ],
       "rating": 4.1,
       "reviews": 958,
-      "accent": "#9DB8A0"
+      "accent": "#9DB8A0",
+      "pairsWith": [
+        "kestrel-pro-12",
+        "kestrel-lite"
+      ]
     },
     {
       "handle": "coque-nova-s5",
       "kind": "accessory",
-      "brand": "Woolnet",
-      "title": "Coque aimantée Nova S5",
+      "brand": "Essentials",
+      "title": "Coque magnétique Nova S5",
       "tagline": "Silicone doux, aimants intégrés",
-      "description": "Une coque en silicone recyclé avec aimants intégrés pour la recharge magnétique et le support voiture Woolnet Aimanté.",
+      "description": "Une coque en silicone recyclé avec aimants intégrés pour la recharge magnétique et le support voiture magnétique.",
       "price": 2990,
       "accessoryType": "Protection",
-      "compatibleWith": ["nova-s5"],
+      "compatibleWith": [
+        "nova-s5"
+      ],
       "variants": [
-        { "sku": "COQ-NS5-NUIT", "title": "Nuit", "color": "Nuit", "colorHex": "#1E2140", "price": 2990, "stock": 80 },
-        { "sku": "COQ-NS5-ROSE", "title": "Pelote", "color": "Pelote", "colorHex": "#FF4F9A", "price": 2990, "stock": 45 }
+        {
+          "sku": "COQ-NS5-NUIT",
+          "title": "Nuit",
+          "color": "Nuit",
+          "colorHex": "#1E2140",
+          "price": 2990,
+          "stock": 80
+        },
+        {
+          "sku": "COQ-NS5-ROSE",
+          "title": "Pelote",
+          "color": "Pelote",
+          "colorHex": "#FF4F9A",
+          "price": 2990,
+          "stock": 45
+        }
       ],
       "specs": [
-        { "label": "Matière", "value": "Silicone recyclé" },
-        { "label": "Chute", "value": "Testée à 2 m" }
+        {
+          "label": "Matière",
+          "value": "Silicone recyclé"
+        },
+        {
+          "label": "Chute",
+          "value": "Testée à 2 m"
+        }
       ],
       "rating": 4.6,
       "reviews": 342,
@@ -375,15 +850,29 @@
     {
       "handle": "verre-nova-s5",
       "kind": "accessory",
-      "brand": "Woolnet",
+      "brand": "Essentials",
       "title": "Verre trempé Nova S5",
       "tagline": "Pose sans bulle avec le cadre fourni",
       "description": "Un verre trempé 9H avec cadre de pose. Compatible avec la coque aimantée Nova S5.",
       "price": 1990,
       "accessoryType": "Protection",
-      "compatibleWith": ["nova-s5"],
-      "variants": [{ "sku": "VER-NS5", "title": "Transparent", "price": 1990, "stock": 120 }],
-      "specs": [{ "label": "Dureté", "value": "9H" }],
+      "compatibleWith": [
+        "nova-s5"
+      ],
+      "variants": [
+        {
+          "sku": "VER-NS5",
+          "title": "Transparent",
+          "price": 1990,
+          "stock": 120
+        }
+      ],
+      "specs": [
+        {
+          "label": "Dureté",
+          "value": "9H"
+        }
+      ],
       "rating": 4.4,
       "reviews": 518,
       "accent": "#CFE3EE"
@@ -391,18 +880,39 @@
     {
       "handle": "coque-kestrel-pro-12",
       "kind": "accessory",
-      "brand": "Woolnet",
-      "title": "Coque aimantée Kestrel Pro 12",
+      "brand": "Essentials",
+      "title": "Coque magnétique Kestrel Pro 12",
       "tagline": "Fine, mate, aimantée",
       "description": "Une coque fine au toucher mat, compatible recharge magnétique.",
       "price": 2990,
       "accessoryType": "Protection",
-      "compatibleWith": ["kestrel-pro-12"],
-      "variants": [
-        { "sku": "COQ-KP12-SAUGE", "title": "Sauge", "color": "Sauge", "colorHex": "#9DB8A0", "price": 2990, "stock": 60 },
-        { "sku": "COQ-KP12-ENCRE", "title": "Encre", "color": "Encre", "colorHex": "#2A2D34", "price": 2990, "stock": 40 }
+      "compatibleWith": [
+        "kestrel-pro-12"
       ],
-      "specs": [{ "label": "Épaisseur", "value": "1,1 mm" }],
+      "variants": [
+        {
+          "sku": "COQ-KP12-SAUGE",
+          "title": "Sauge",
+          "color": "Sauge",
+          "colorHex": "#9DB8A0",
+          "price": 2990,
+          "stock": 60
+        },
+        {
+          "sku": "COQ-KP12-ENCRE",
+          "title": "Encre",
+          "color": "Encre",
+          "colorHex": "#2A2D34",
+          "price": 2990,
+          "stock": 40
+        }
+      ],
+      "specs": [
+        {
+          "label": "Épaisseur",
+          "value": "1,1 mm"
+        }
+      ],
       "rating": 4.5,
       "reviews": 201,
       "accent": "#9DB8A0"
@@ -410,15 +920,29 @@
     {
       "handle": "verre-kestrel-pro-12",
       "kind": "accessory",
-      "brand": "Woolnet",
+      "brand": "Essentials",
       "title": "Verre trempé Kestrel Pro 12",
       "tagline": "Protection bord à bord",
       "description": "Verre trempé 9H bord à bord avec cadre de pose.",
       "price": 1990,
       "accessoryType": "Protection",
-      "compatibleWith": ["kestrel-pro-12"],
-      "variants": [{ "sku": "VER-KP12", "title": "Transparent", "price": 1990, "stock": 90 }],
-      "specs": [{ "label": "Dureté", "value": "9H" }],
+      "compatibleWith": [
+        "kestrel-pro-12"
+      ],
+      "variants": [
+        {
+          "sku": "VER-KP12",
+          "title": "Transparent",
+          "price": 1990,
+          "stock": 90
+        }
+      ],
+      "specs": [
+        {
+          "label": "Dureté",
+          "value": "9H"
+        }
+      ],
       "rating": 4.3,
       "reviews": 167,
       "accent": "#CFE3EE"
@@ -426,15 +950,29 @@
     {
       "handle": "etui-orbis-flip",
       "kind": "accessory",
-      "brand": "Woolnet",
+      "brand": "Essentials",
       "title": "Étui charnière Orbis Flip",
       "tagline": "Protège aussi la charnière",
       "description": "Un étui en deux parties qui protège la charnière sans gêner le pliage.",
       "price": 3490,
       "accessoryType": "Protection",
-      "compatibleWith": ["orbis-flip"],
-      "variants": [{ "sku": "ETUI-OFLIP", "title": "Transparent", "price": 3490, "stock": 35 }],
-      "specs": [{ "label": "Matière", "value": "Polycarbonate" }],
+      "compatibleWith": [
+        "orbis-flip"
+      ],
+      "variants": [
+        {
+          "sku": "ETUI-OFLIP",
+          "title": "Transparent",
+          "price": 3490,
+          "stock": 35
+        }
+      ],
+      "specs": [
+        {
+          "label": "Matière",
+          "value": "Polycarbonate"
+        }
+      ],
       "rating": 4.2,
       "reviews": 88,
       "accent": "#FF7A6B"
@@ -442,15 +980,31 @@
     {
       "handle": "coque-nova-a3",
       "kind": "accessory",
-      "brand": "Woolnet",
+      "brand": "Essentials",
       "title": "Coque Nova A3",
       "tagline": "Antichoc et légère",
       "description": "Une coque antichoc aux coins renforcés.",
       "price": 1990,
       "accessoryType": "Protection",
-      "compatibleWith": ["nova-a3"],
-      "variants": [{ "sku": "COQ-NA3", "title": "Lilas", "color": "Lilas", "colorHex": "#C9B6E8", "price": 1990, "stock": 70 }],
-      "specs": [{ "label": "Chute", "value": "Testée à 1,5 m" }],
+      "compatibleWith": [
+        "nova-a3"
+      ],
+      "variants": [
+        {
+          "sku": "COQ-NA3",
+          "title": "Lilas",
+          "color": "Lilas",
+          "colorHex": "#C9B6E8",
+          "price": 1990,
+          "stock": 70
+        }
+      ],
+      "specs": [
+        {
+          "label": "Chute",
+          "value": "Testée à 1,5 m"
+        }
+      ],
       "rating": 4.3,
       "reviews": 290,
       "accent": "#C9B6E8"
@@ -458,17 +1012,32 @@
     {
       "handle": "chargeur-45w",
       "kind": "accessory",
-      "brand": "Woolnet",
+      "brand": "Essentials",
       "title": "Chargeur USB-C 45 W",
       "tagline": "Recharge rapide pour tous les téléphones USB-C",
       "description": "Un chargeur compact GaN de 45 W. Câble USB-C 1 m inclus. Les téléphones sont vendus sans chargeur.",
       "price": 3490,
       "accessoryType": "Charge",
-      "compatibleWith": ["usb-c"],
-      "variants": [{ "sku": "CHG-45W", "title": "Blanc", "price": 3490, "stock": 150 }],
+      "compatibleWith": [
+        "usb-c"
+      ],
+      "variants": [
+        {
+          "sku": "CHG-45W",
+          "title": "Blanc",
+          "price": 3490,
+          "stock": 150
+        }
+      ],
       "specs": [
-        { "label": "Puissance", "value": "45 W" },
-        { "label": "Câble", "value": "USB-C 1 m inclus" }
+        {
+          "label": "Puissance",
+          "value": "45 W"
+        },
+        {
+          "label": "Câble",
+          "value": "USB-C 1 m inclus"
+        }
       ],
       "rating": 4.7,
       "reviews": 1022,
@@ -477,15 +1046,29 @@
     {
       "handle": "chargeur-aimante",
       "kind": "accessory",
-      "brand": "Woolnet",
-      "title": "Chargeur Woolnet Aimanté 15 W",
+      "brand": "Essentials",
+      "title": "Chargeur magnétique 15 W",
       "tagline": "Posez, ça charge",
       "description": "Un chargeur sans fil magnétique de 15 W pour les téléphones compatibles recharge magnétique.",
       "price": 3990,
       "accessoryType": "Charge",
-      "compatibleWith": ["magnetique"],
-      "variants": [{ "sku": "CHG-MAG", "title": "Blanc laine", "price": 3990, "stock": 64 }],
-      "specs": [{ "label": "Puissance", "value": "15 W" }],
+      "compatibleWith": [
+        "magnetique"
+      ],
+      "variants": [
+        {
+          "sku": "CHG-MAG",
+          "title": "Blanc perle",
+          "price": 3990,
+          "stock": 64
+        }
+      ],
+      "specs": [
+        {
+          "label": "Puissance",
+          "value": "15 W"
+        }
+      ],
       "rating": 4.5,
       "reviews": 376,
       "accent": "#F4F2FA"
@@ -493,15 +1076,29 @@
     {
       "handle": "support-voiture-aimante",
       "kind": "accessory",
-      "brand": "Woolnet",
-      "title": "Support voiture Aimanté",
+      "brand": "Essentials",
+      "title": "Support voiture magnétique",
       "tagline": "Se fixe sur la grille d'aération",
       "description": "Un support voiture magnétique avec recharge 15 W intégrée.",
       "price": 4490,
       "accessoryType": "Auto",
-      "compatibleWith": ["magnetique"],
-      "variants": [{ "sku": "SUP-VOIT-MAG", "title": "Noir", "price": 4490, "stock": 33 }],
-      "specs": [{ "label": "Recharge", "value": "15 W intégrée" }],
+      "compatibleWith": [
+        "magnetique"
+      ],
+      "variants": [
+        {
+          "sku": "SUP-VOIT-MAG",
+          "title": "Noir",
+          "price": 4490,
+          "stock": 33
+        }
+      ],
+      "specs": [
+        {
+          "label": "Recharge",
+          "value": "15 W intégrée"
+        }
+      ],
       "rating": 4.4,
       "reviews": 144,
       "accent": "#2A2D34"
@@ -509,20 +1106,42 @@
     {
       "handle": "woolbuds",
       "kind": "accessory",
-      "brand": "Woolnet",
-      "title": "Woolbuds",
+      "brand": "Pulse",
+      "title": "Écouteurs Pulse Buds",
       "tagline": "Écouteurs à réduction de bruit",
       "description": "Des écouteurs sans fil à réduction de bruit active, 30 heures d'autonomie avec le boîtier. Compatibles avec tous les téléphones Bluetooth.",
       "price": 7990,
       "accessoryType": "Audio",
-      "compatibleWith": ["*"],
+      "compatibleWith": [
+        "*"
+      ],
       "variants": [
-        { "sku": "WBUDS-BLANC", "title": "Blanc laine", "color": "Blanc laine", "colorHex": "#F4F2FA", "price": 7990, "stock": 70 },
-        { "sku": "WBUDS-ROSE", "title": "Pelote", "color": "Pelote", "colorHex": "#FF4F9A", "price": 7990, "stock": 25 }
+        {
+          "sku": "WBUDS-BLANC",
+          "title": "Blanc perle",
+          "color": "Blanc perle",
+          "colorHex": "#F4F2FA",
+          "price": 7990,
+          "stock": 70
+        },
+        {
+          "sku": "WBUDS-ROSE",
+          "title": "Pelote",
+          "color": "Pelote",
+          "colorHex": "#FF4F9A",
+          "price": 7990,
+          "stock": 25
+        }
       ],
       "specs": [
-        { "label": "Autonomie", "value": "30 h avec boîtier" },
-        { "label": "Réduction de bruit", "value": "Active" }
+        {
+          "label": "Autonomie",
+          "value": "30 h avec boîtier"
+        },
+        {
+          "label": "Réduction de bruit",
+          "value": "Active"
+        }
       ],
       "rating": 4.5,
       "reviews": 688,
@@ -531,15 +1150,29 @@
     {
       "handle": "batterie-10000",
       "kind": "accessory",
-      "brand": "Woolnet",
+      "brand": "Essentials",
       "title": "Batterie externe 10 000 mAh",
       "tagline": "Deux recharges complètes dans la poche",
       "description": "Une batterie externe USB-C 20 W, assez fine pour une poche de veste.",
       "price": 2990,
       "accessoryType": "Charge",
-      "compatibleWith": ["usb-c"],
-      "variants": [{ "sku": "BAT-10K", "title": "Encre", "price": 2990, "stock": 85 }],
-      "specs": [{ "label": "Capacité", "value": "10 000 mAh" }],
+      "compatibleWith": [
+        "usb-c"
+      ],
+      "variants": [
+        {
+          "sku": "BAT-10K",
+          "title": "Encre",
+          "price": 2990,
+          "stock": 85
+        }
+      ],
+      "specs": [
+        {
+          "label": "Capacité",
+          "value": "10 000 mAh"
+        }
+      ],
       "rating": 4.4,
       "reviews": 455,
       "accent": "#2A2D34"
@@ -547,54 +1180,196 @@
     {
       "handle": "bracelet-nova-watch",
       "kind": "accessory",
-      "brand": "Woolnet",
-      "title": "Bracelet tricot Nova Watch",
-      "tagline": "Un bracelet en maille respirante",
-      "description": "Un bracelet en maille tricotée, lavable, pour Nova Watch 3.",
+      "brand": "Essentials",
+      "title": "Bracelet sport Nova Watch",
+      "tagline": "Un bracelet sport respirant",
+      "description": "Un bracelet sport en tissu respirant, lavable, pour Nova Watch 3.",
       "price": 2490,
       "accessoryType": "Montre",
-      "compatibleWith": ["nova-watch-3"],
-      "variants": [
-        { "sku": "BRAC-NW3-ROSE", "title": "Pelote", "color": "Pelote", "colorHex": "#FF4F9A", "price": 2490, "stock": 40 },
-        { "sku": "BRAC-NW3-SAUGE", "title": "Sauge", "color": "Sauge", "colorHex": "#9DB8A0", "price": 2490, "stock": 40 }
+      "compatibleWith": [
+        "nova-watch-3"
       ],
-      "specs": [{ "label": "Taille", "value": "130 à 200 mm" }],
+      "variants": [
+        {
+          "sku": "BRAC-NW3-ROSE",
+          "title": "Pelote",
+          "color": "Pelote",
+          "colorHex": "#FF4F9A",
+          "price": 2490,
+          "stock": 40
+        },
+        {
+          "sku": "BRAC-NW3-SAUGE",
+          "title": "Sauge",
+          "color": "Sauge",
+          "colorHex": "#9DB8A0",
+          "price": 2490,
+          "stock": 40
+        }
+      ],
+      "specs": [
+        {
+          "label": "Taille",
+          "value": "130 à 200 mm"
+        }
+      ],
       "rating": 4.6,
       "reviews": 97,
       "accent": "#FF4F9A"
     },
     {
+      "handle": "pack-nova-s5",
+      "kind": "accessory",
+      "title": "Pack essentiel Nova S5",
+      "brand": "Essentials",
+      "tagline": "Coque magnétique, verre trempé et chargeur magnétique",
+      "description": "Les trois indispensables du Nova S5 en un seul article : la coque magnétique, le verre trempé posé sans bulle et le chargeur magnétique 15 W.",
+      "price": 7490,
+      "accessoryType": "Pack",
+      "compatibleWith": [
+        "nova-s5"
+      ],
+      "bundle": [
+        "coque-nova-s5",
+        "verre-nova-s5",
+        "chargeur-aimante"
+      ],
+      "specs": [
+        {
+          "label": "Contenu",
+          "value": "Coque, verre, chargeur"
+        },
+        {
+          "label": "Économie",
+          "value": "14,80 € par rapport aux trois achetés séparément"
+        }
+      ],
+      "rating": 4.7,
+      "reviews": 214
+    },
+    {
+      "handle": "pack-kestrel-pro-12",
+      "kind": "accessory",
+      "title": "Pack essentiel Kestrel Pro 12",
+      "brand": "Essentials",
+      "tagline": "Coque magnétique, verre trempé et chargeur magnétique",
+      "description": "Coque magnétique, verre trempé et chargeur magnétique 15 W du Kestrel Pro 12, réunis en un seul article.",
+      "price": 7490,
+      "accessoryType": "Pack",
+      "compatibleWith": [
+        "kestrel-pro-12"
+      ],
+      "bundle": [
+        "coque-kestrel-pro-12",
+        "verre-kestrel-pro-12",
+        "chargeur-aimante"
+      ],
+      "specs": [
+        {
+          "label": "Contenu",
+          "value": "Coque, verre, chargeur"
+        },
+        {
+          "label": "Économie",
+          "value": "14,80 € par rapport aux trois achetés séparément"
+        }
+      ],
+      "rating": 4.6,
+      "reviews": 97
+    },
+    {
+      "handle": "pack-nova-a3",
+      "kind": "accessory",
+      "title": "Pack essentiel Nova A3",
+      "brand": "Essentials",
+      "tagline": "Coque, chargeur USB-C 45 W et batterie externe",
+      "description": "La coque du Nova A3, un chargeur rapide USB-C 45 W et une batterie externe 10 000 mAh pour tenir la journée.",
+      "price": 6990,
+      "accessoryType": "Pack",
+      "compatibleWith": [
+        "nova-a3"
+      ],
+      "bundle": [
+        "coque-nova-a3",
+        "chargeur-45w",
+        "batterie-10000"
+      ],
+      "specs": [
+        {
+          "label": "Contenu",
+          "value": "Coque, chargeur, batterie"
+        },
+        {
+          "label": "Économie",
+          "value": "14,80 € par rapport aux trois achetés séparément"
+        }
+      ],
+      "rating": 4.5,
+      "reviews": 61
+    },
+    {
       "handle": "assurance-casse",
       "kind": "insurance",
-      "brand": "Woolnet",
-      "title": "Woolnet Protect Casse",
+      "brand": "Orange Abrodia",
+      "title": "Assurance Mobile Casse",
       "tagline": "Écran cassé, oxydation, panne hors garantie",
       "description": "Réparation ou remplacement en cas de casse accidentelle, d'oxydation ou de panne après la garantie constructeur. Résiliable chaque mois après 12 mois.",
       "price": 699,
       "tiers": [
-        { "maxDevicePrice": 50000, "price": 699 },
-        { "maxDevicePrice": 999999999, "price": 999 }
+        {
+          "maxDevicePrice": 50000,
+          "price": 699
+        },
+        {
+          "maxDevicePrice": 999999999,
+          "price": 999
+        }
       ],
-      "highlights": ["Casse et oxydation", "Panne hors garantie", "Franchise 49 €"],
-      "specs": [{ "label": "Franchise", "value": "49 €" }],
+      "highlights": [
+        "Casse et oxydation",
+        "Panne hors garantie",
+        "Franchise 49 €"
+      ],
+      "specs": [
+        {
+          "label": "Franchise",
+          "value": "49 €"
+        }
+      ],
       "rating": 4.3,
       "reviews": 640
     },
     {
       "handle": "assurance-casse-vol",
       "kind": "insurance",
-      "brand": "Woolnet",
-      "title": "Woolnet Protect Casse + Vol",
+      "brand": "Orange Abrodia",
+      "title": "Assurance Mobile Casse + Vol",
       "tagline": "Tout Casse, plus le vol et la perte",
       "description": "Toutes les garanties Casse, plus le vol avec ou sans effraction et la perte. Un téléphone de remplacement livré en 24 h.",
       "price": 999,
       "recommended": true,
       "tiers": [
-        { "maxDevicePrice": 50000, "price": 999 },
-        { "maxDevicePrice": 999999999, "price": 1399 }
+        {
+          "maxDevicePrice": 50000,
+          "price": 999
+        },
+        {
+          "maxDevicePrice": 999999999,
+          "price": 1399
+        }
       ],
-      "highlights": ["Casse et oxydation", "Vol et perte", "Remplacement en 24 h", "Franchise 69 €"],
-      "specs": [{ "label": "Franchise", "value": "69 €" }],
+      "highlights": [
+        "Casse et oxydation",
+        "Vol et perte",
+        "Remplacement en 24 h",
+        "Franchise 69 €"
+      ],
+      "specs": [
+        {
+          "label": "Franchise",
+          "value": "69 €"
+        }
+      ],
       "rating": 4.5,
       "reviews": 1120
     }

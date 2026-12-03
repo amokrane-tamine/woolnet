@@ -1,17 +1,18 @@
-# Woolnet
+# Orange Abrodia (ex-Woolnet)
 
-Site e-commerce d'un opérateur télécom fictif, conçu pour la formation aux métiers du e-commerce, du CRO et du cross-sell.
+Site e-commerce d'**Orange Abrodia**, filiale fictive du groupe Orange, conçu pour la formation aux métiers du e-commerce, du CRO et des ventes additionnelles. Le site s'appelait Woolnet ; il est désormais au design Orange (OUDS Web 1.6) et suit les bonnes pratiques du diagnostic « Digital additional sales acceleration » (Sofrecom, novembre 2026).
 
 Les visiteurs peuvent :
 
 - souscrire à un forfait mobile seul ;
 - prendre un forfait avec un téléphone remisé (engagement 24 mois) ;
-- acheter un téléphone sans forfait, neuf ou reconditionné ;
+- acheter un téléphone sans forfait, neuf ou reconditionné, et faire reprendre l'ancien ;
 - acheter un objet connecté, avec ou sans l'option qui va avec (montre eSIM, box 5G) ;
-- ajouter des accessoires compatibles avec leur appareil ;
-- assurer leur téléphone (Woolnet Protect), uniquement s'ils en achètent un.
+- ajouter des accessoires compatibles, seuls ou en pack ;
+- assurer leur téléphone, uniquement s'ils en achètent un, ou dans les 30 jours ;
+- payer tout le panier en 24 fois sans frais (simulé).
 
-Marques, produits et prix sont fictifs. Le paiement est simulé.
+Marques, produits et prix sont fictifs. Le paiement et le crédit sont simulés. Le site n'est pas indexé par les moteurs de recherche et rappelle en haut de chaque page qu'il s'agit d'une démonstration.
 
 ## Architecture
 
@@ -54,7 +55,7 @@ npm run dev                          # http://localhost:3000
 
 La clé publishable se trouve dans l'admin Medusa, rubrique Paramètres > Clés API publishable.
 
-Comptes de démonstration : `admin@woolnet.fr` / `Woolnet2026` (Medusa et Payload).
+Comptes de démonstration : `admin@woolnet.fr` / `Woolnet2026` (Medusa et Payload, identifiants inchangés).
 
 ## Où trouver quoi
 
@@ -71,22 +72,39 @@ Comptes de démonstration : `admin@woolnet.fr` / `Woolnet2026` (Medusa et Payloa
 
 ### Modèle télécom
 
-Medusa ne connaît pas nativement les forfaits ni les remises liées à un abonnement. Les champs propres au télécom sont rangés dans `product.metadata.woolnet` :
+Medusa ne connaît pas nativement les forfaits ni les remises liées à un abonnement. Les champs propres au télécom sont rangés dans `product.metadata.woolnet` (nom technique conservé) :
 
 - **forfait** : `planFor`, `data`, `network`, `subsidy` (remise sur l'appareil, en centimes) ;
 - **téléphone** : `tags` (« nova-s5 », « usb-c », « magnetique ») ;
-- **accessoire** : `compatibleWith` (tags acceptés, `*` pour universel) ;
+- **accessoire** : `compatibleWith` (tags acceptés, `*` pour universel), `bundle` pour un pack ;
+- **forfait** : `recommendedPhones`, téléphones proposés juste après ce forfait ;
+- **objet connecté** : `pairsWith`, téléphones avec lesquels il est proposé ;
 - **objet connecté** : `compatiblePlans` ;
 - **assurance** : `tiers` (prix mensuel selon le prix du téléphone).
 
 Dans une commande, le forfait et l'assurance valent 0 € (rien à payer le jour de l'achat) et leur prix mensuel est stocké dans les métadonnées de la ligne. Les lignes d'un même pack partagent un `group_id`.
 
+## Design Orange (OUDS Web)
+
+Le storefront charge `@ouds/web-orange` 1.6.0 (CSS officiel du thème Orange) : police Helvetica Neue Orange, boutons, liens, tags, champs, alertes, fil d'Ariane et couleurs sémantiques `--bs-color-*`. Tailwind ne sert qu'à la mise en page, ses couleurs pointent vers ces tokens (`apps/storefront/src/app/(frontend)/styles.css`).
+
+Règles appliquées : actions principales en noir (`btn-strong`), une action orange (`btn-brand`) pour la conversion, angles droits, jamais de texte courant en orange, logo officiel (`public/orange-logo.svg`). Le pixel de suivi d'usage intégré au CSS OUDS est désactivé (`:root::after`). Le référentiel complet est dans le projet claude.ai « Site e-commerce » (design system Orange Abrodia).
+
+## Ventes additionnelles
+
+Le détail des pratiques et de leur implémentation est dans [`docs/cross-sell.md`](docs/cross-sell.md). Toutes les règles produit sont écrites une seule fois dans `src/lib/crosssell.ts`, `src/lib/pricing.ts` et `src/lib/tradein.ts`, et chaque suggestion affichée ou ajoutée produit un événement dans `window.dataLayer` (`src/lib/track.ts`).
+
 ## Bonnes pratiques CRO et cross-sell à observer
 
 - **Prix double** : sur chaque téléphone, le prix avec forfait et le prix seul sont visibles ensemble.
 - **Récapitulatif scindé** : « à payer aujourd'hui » et « puis chaque mois » ne sont jamais additionnés.
-- **Tiroir après ajout** : assurance, pack protection et accessoires compatibles, juste après l'ajout d'un téléphone.
-- **Compatibilité stricte** : seuls les accessoires compatibles sont proposés, et la page Accessoires se filtre par appareil.
+- **Téléphone juste après le forfait** : le tiroir propose trois téléphones choisis pour ce forfait, remise et mensualité affichées.
+- **Tiroir après ajout** : assurance argumentée, pack essentiel, accessoires compatibles par usage et objet connecté assorti.
+- **Assurance argumentée** : choix actif sur la fiche (rien n'est pré-coché, le client répond), coût d'une réparation d'écran affiché, rappel après l'achat.
+- **Reprise** : estimation en quatre questions sur la fiche, déduite du prix montré.
+- **24 fois sans frais sur tout le panier**, accessoires et objets compris.
+- **Compatibilité stricte** : seuls les accessoires compatibles sont proposés, en trois groupes (protéger, charger, écouter) et un pack à prix de pack.
+- **Filtres à gauche** : sur les listes, groupes séparés, tri à part au-dessus des résultats, filtres appliqués supprimables, panneau repliable sur mobile.
 - **Montée en gamme dans le panier** : « Passez à Illimité : 100 € de moins sur le téléphone ».
 - **Rattrapage** : un téléphone acheté seul affiche le prix qu'il aurait avec un forfait.
 - **Assurance jamais pré-cochée**, avec confirmation de lecture de la notice au paiement.
@@ -96,9 +114,10 @@ Dans une commande, le forfait et l'assurance valent 0 € (rien à payer le jour
 
 1. Ajouter un téléphone et ses accessoires dans `catalog.json`, relancer le seed, vérifier les compatibilités.
 2. Créer une bannière dans Payload sur l'emplacement « Panier » et mesurer son effet.
-3. Écrire une nouvelle règle de cross-sell (par exemple, proposer les Woolbuds à partir de 500 € de panier).
-4. Ajouter un paiement en plusieurs fois sur les téléphones.
-5. Brancher un outil d'analytics et instrumenter le tunnel (vue produit, ajout, tiroir, commande).
+3. Écrire une nouvelle règle de cross-sell (par exemple, proposer les écouteurs Pulse Buds à partir de 500 € de panier).
+4. Créer un pack pour l'Orbis Flip et mesurer son taux d'ajout.
+5. Brancher Amplitude ou PostHog sur `window.dataLayer` et suivre l'entonnoir des ventes additionnelles à côté de la conversion principale.
+6. Tester une variante : assurance pré-sélectionnée « non » (Espagne) contre choix actif (France).
 
 ## Déploiement
 

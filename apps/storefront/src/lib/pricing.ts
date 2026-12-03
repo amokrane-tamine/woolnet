@@ -1,7 +1,7 @@
 import type { Product, Variant } from './types'
 
 /**
- * Règles de prix Woolnet, partagées entre l'affichage et le panier.
+ * Règles de prix Orange Abrodia, partagées entre l'affichage et le panier.
  * Le backend Medusa applique les mêmes règles côté serveur
  * (apps/backend/src/api/store/woolnet/carts/[id]/lines/route.ts).
  */
@@ -9,6 +9,13 @@ import type { Product, Variant } from './types'
 export const PHONE_COMMITMENT_MONTHS = 24
 export const IOT_COMMITMENT_MONTHS = 12
 export const MIN_DEVICE_PRICE = 100 // 1 € : prix plancher d'un téléphone subventionné
+
+/** Paiement en plusieurs fois sans frais, sur tout le panier (téléphone, accessoires, objets) */
+export const INSTALLMENT_MONTHS = 24
+export const INSTALLMENT_MIN_TOTAL = 10000 // 100 €
+
+/** Coût moyen d'une réparation d'écran, montré quand le client refuse l'assurance */
+export const SCREEN_REPAIR_COST = 40000
 
 /** Le forfait donne-t-il droit à une remise sur cet appareil ? */
 export function isEligiblePlan(device: Product, plan: Product) {
@@ -34,3 +41,11 @@ export function insurancePrice(insurance: Product, deviceVariant: Variant) {
 }
 
 export const isMonthly = (product: Product) => product.kind === 'plan' || product.kind === 'insurance'
+
+/** Un montant payable aujourd'hui peut-il être étalé ? */
+export const canPayInInstallments = (cents: number) => cents >= INSTALLMENT_MIN_TOTAL
+
+/** Mensualité sans frais, arrondie au centime supérieur */
+export function installment(cents: number, months = INSTALLMENT_MONTHS) {
+  return Math.ceil(cents / months)
+}

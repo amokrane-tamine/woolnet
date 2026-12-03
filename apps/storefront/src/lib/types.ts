@@ -37,13 +37,23 @@ export type Product = {
   subsidy?: number
   highlights?: string[]
   popular?: boolean
+  /** Téléphones mis en avant juste après le choix de ce forfait (règle éditoriale) */
+  recommendedPhones?: string[]
   // Téléphones et objets
   tags?: string[]
   refurbished?: boolean
   compatiblePlans?: string[]
+  /** Objet connecté : téléphones avec lesquels il est proposé */
+  pairsWith?: string[]
+  /** Offre réservée au site (libellé affiché) */
+  webExclusive?: string
+  /** Prix en boutique, en centimes, quand le prix web est plus bas */
+  storePrice?: number
   // Accessoires
   accessoryType?: string
   compatibleWith?: string[]
+  /** Pack : handles des accessoires qu'il contient */
+  bundle?: string[]
   // Assurances
   tiers?: { maxDevicePrice: number; price: number }[]
   recommended?: boolean

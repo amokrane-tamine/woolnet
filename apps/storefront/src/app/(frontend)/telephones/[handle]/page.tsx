@@ -4,7 +4,8 @@ import { DeviceConfigurator } from '@/components/DeviceConfigurator'
 import { ProductCard } from '@/components/ProductCard'
 import { Specs } from '@/components/Specs'
 import { getProduct, getProducts } from '@/lib/catalog'
-import { compatibleAccessories } from '@/lib/crosssell'
+import { pairedConnectedObjects } from '@/lib/crosssell'
+import { devicePrice } from '@/lib/pricing'
 
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }) {
   const product = await getProduct((await params).handle)
@@ -25,30 +26,32 @@ export default async function PhonePage({
   const all = await getProducts()
   const plans = all.filter((p) => p.kind === 'plan')
   const insurances = all.filter((p) => p.kind === 'insurance')
-  const accessories = compatibleAccessories(all, [product]).slice(0, 4)
+  const objects = pairedConnectedObjects(all, product)
 
   return (
     <div className="wrap">
       <div className="py-6">
         <Breadcrumb items={[{ href: '/', label: 'Accueil' }, { href: '/telephones', label: 'Téléphones' }, { label: product.title }]} />
       </div>
-      <DeviceConfigurator product={product} plans={plans} insurances={insurances} initialPlan={forfait} />
+      <DeviceConfigurator product={product} plans={plans} insurances={insurances} products={all} initialPlan={forfait} />
 
       <div className="mt-20 grid gap-16 lg:grid-cols-[1fr_1fr]">
         <section aria-labelledby="about-title">
-          <h2 id="about-title" className="text-3xl">En bref</h2>
-          <p className="mt-4 text-lg text-encre-soft">{product.description}</p>
+          <h2 id="about-title" className="h3">En bref</h2>
+          <p className="lead text-muted">{product.description}</p>
         </section>
         <Specs specs={product.specs} />
       </div>
 
-      {accessories.length > 0 && (
-        <section className="mt-20" aria-labelledby="compat-title">
-          <h2 id="compat-title" className="text-4xl">Compatibles avec le {product.title}</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {accessories.map((accessory) => (
-              <ProductCard key={accessory.handle} product={accessory} />
-            ))}
+      {objects.length > 0 && (
+        <section className="mt-20" aria-labelledby="objets-title">
+          <h2 id="objets-title" className="h2">Va bien avec votre {product.title}</h2>
+          <p className="text-muted">Une montre ou un bracelet assortis, payables en 24 fois ou remisés avec leur option.</p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {objects.map((item) => {
+              const plan = plans.find((p) => item.compatiblePlans?.includes(p.handle))
+              return <ProductCard key={item.handle} product={item} bestWithPlan={plan ? devicePrice(item, item.variants[0], plan) : undefined} />
+            })}
           </div>
         </section>
       )}

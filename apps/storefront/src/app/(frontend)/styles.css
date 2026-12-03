@@ -1,70 +1,67 @@
-@import 'tailwindcss';
-
 /*
- * Woolnet, charte de démonstration
+ * Orange Abrodia : design system Orange (OUDS Web 1.6, thème Orange).
  *
- * Encre     #17153D  texte et fonds sombres
- * Myrtille  #3B33D1  actions principales, liens
- * Laine     #F4F3FB  fond de page, froid et doux
- * Pelote    #FF4F9A  accent de marque (tricot, badges forfait)
- * Citron    #FFD23F  remises et économies
- * Sauge     #2E9C7E  confirmations, disponibilité
+ * OUDS Web fournit le reboot (police Helvetica Neue Orange, titres, liens),
+ * les composants (boutons, liens, tags, champs, alertes, sticker) et les
+ * couleurs sémantiques --bs-color-*, qui basculent seules en mode sombre.
+ * Tailwind ne sert qu'à la mise en page : ses couleurs pointent vers les
+ * tokens OUDS, et son reset (preflight) n'est pas chargé.
+ *
+ * Règles de marque appliquées :
+ * - noir, blanc et orange ; l'orange est un accent, jamais un fond généralisé ;
+ * - actions principales en noir (btn-strong), une seule action orange
+ *   (btn-brand) par écran, pour la conversion ;
+ * - jamais de texte courant en orange, jamais de texte blanc sur orange ;
+ * - angles droits partout, pilules pour les tags et les puces.
+ *
+ * Attention aux classes OUDS homonymes de Tailwind : `.border` (OUDS, noir,
+ * !important) remplace l'utilitaire Tailwind. Utiliser `border-1`.
  */
-@theme {
-  --color-encre: #17153d;
-  --color-encre-soft: #4a4875;
-  --color-myrtille: #3b33d1;
-  --color-myrtille-dark: #2a23a3;
-  --color-myrtille-50: #ecebfd;
-  --color-laine: #f4f3fb;
-  --color-laine-deep: #e7e5f6;
-  --color-pelote: #ff4f9a;
-  --color-pelote-50: #ffe6f1;
-  --color-citron: #ffd23f;
-  --color-citron-50: #fff6d6;
-  --color-sauge: #2e9c7e;
-  --color-sauge-50: #e2f5ef;
-  --color-alerte: #c4223f;
+@layer theme, base, ouds, components, utilities;
 
-  --font-display: 'Bricolage Grotesque Variable', 'Arial Black', sans-serif;
-  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+@import 'tailwindcss/theme.css' layer(theme);
+@import '@ouds/web-orange/dist/css/ouds-web.min.css' layer(ouds);
+@import 'tailwindcss/utilities.css' layer(utilities);
 
-  --radius-tag: 1.25rem;
+@theme inline {
+  --color-ink: var(--bs-color-content-default);
+  --color-muted: var(--bs-color-content-muted);
+  --color-inverse: var(--bs-color-content-inverse);
+  --color-brand: var(--bs-color-surface-brand-primary);
+  --color-brand-ink: var(--bs-color-content-brand-primary);
+  --color-page: var(--bs-color-bg-primary);
+  --color-page-2: var(--bs-color-bg-secondary);
+  --color-warm: var(--bs-color-bg-tertiary);
+  --color-surface: var(--bs-color-surface-primary);
+  --color-surface-2: var(--bs-color-surface-secondary);
+  --color-dark: var(--bs-color-bg-inverse-high);
+  --color-line: var(--bs-color-border-default);
+  --color-line-muted: var(--bs-color-border-muted);
+  --color-line-strong: var(--bs-color-border-emphasized);
+  --color-positive: var(--bs-color-content-status-positive);
+  --color-positive-bg: var(--bs-color-surface-status-positive-muted);
+  --color-negative: var(--bs-color-content-status-negative);
+  --color-negative-bg: var(--bs-color-surface-status-negative-muted);
+  --color-info: var(--bs-color-content-status-info);
+  --color-info-bg: var(--bs-color-surface-status-info-muted);
+  --color-warning: var(--bs-color-content-status-warning);
+  --color-warning-bg: var(--bs-color-surface-status-warning-muted);
+  --color-accent-bg: var(--bs-color-surface-status-accent-muted);
+
+  --font-sans: var(--bs-font-sans-serif);
 }
 
 @layer base {
   html {
-    background: var(--color-laine);
-    color: var(--color-encre);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    background: var(--bs-color-bg-primary);
   }
 
-  body {
-    font-size: 1rem;
-    line-height: 1.55;
+  img,
+  svg {
+    display: block;
   }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    font-variation-settings: 'wdth' 90;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--color-pelote);
-    outline-offset: 3px;
-    border-radius: 6px;
+  svg[class*='inline'] {
+    display: inline-block;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -78,155 +75,135 @@
 }
 
 @layer components {
+  /* Pixel de suivi d'usage OUDS désactivé : site de formation */
+  :root::after {
+    content: none;
+    background-image: none;
+  }
+
   .wrap {
-    width: min(100% - 2.5rem, 76rem);
+    width: min(100% - 2 * var(--bs-grid-margin), 80rem);
     margin-inline: auto;
   }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0 1.4rem;
-    border-radius: 999px;
-    font-weight: 700;
-    transition: background-color 0.15s ease, transform 0.15s ease;
-  }
-  .btn:active {
-    transform: scale(0.98);
-  }
-  .btn-primary {
-    background: var(--color-myrtille);
-    color: white;
-  }
-  .btn-primary:hover {
-    background: var(--color-myrtille-dark);
-  }
-  .btn-primary:disabled {
-    background: var(--color-encre-soft);
-    cursor: not-allowed;
-  }
-  .btn-ghost {
-    background: white;
-    color: var(--color-encre);
-    box-shadow: inset 0 0 0 2px var(--color-encre);
-  }
-  .btn-ghost:hover {
-    background: var(--color-laine-deep);
+  /* Carte OUDS : surface, bordure fine, angles droits */
+  .card-o {
+    background: var(--bs-color-surface-primary);
+    border: 1px solid var(--bs-color-border-default);
   }
 
-  /* Étiquette de forfait : la carte reprend la forme d'une étiquette de vêtement */
-  .tag-card {
-    position: relative;
-    background: white;
-    border-radius: var(--radius-tag);
-    padding: 2.25rem 1.5rem 1.5rem;
-  }
-  .tag-card::before {
-    content: '';
-    position: absolute;
-    top: 0.9rem;
-    left: 50%;
-    width: 0.8rem;
-    height: 0.8rem;
-    margin-left: -0.4rem;
-    border-radius: 50%;
-    background: var(--color-laine);
-    box-shadow: inset 0 1px 2px rgb(23 21 61 / 0.25);
-  }
-  .tag-card::after {
-    content: '';
-    position: absolute;
-    inset: 0.45rem;
-    border: 1.5px dashed rgb(23 21 61 / 0.18);
-    border-radius: calc(var(--radius-tag) - 0.35rem);
-    pointer-events: none;
-  }
-  .tag-card[data-popular='true'] {
-    background: var(--color-encre);
-    color: white;
-  }
-  .tag-card[data-popular='true']::after {
-    border-color: rgb(255 79 154 / 0.6);
-  }
-  .tag-card[data-popular='true']::before {
-    background: var(--color-laine);
-  }
-
-  .field {
-    display: grid;
-    gap: 0.35rem;
-  }
-  .field label {
-    font-weight: 700;
-    font-size: 0.95rem;
-  }
-  .field input,
-  .field select {
-    min-height: 3rem;
-    padding: 0 1rem;
-    border-radius: 0.75rem;
-    background: white;
-    border: 2px solid var(--color-laine-deep);
-    font: inherit;
-  }
-  .field input:focus {
-    border-color: var(--color-myrtille);
-    outline: none;
-  }
-  .field input[aria-invalid='true'] {
-    border-color: var(--color-alerte);
-  }
-  .field .hint {
-    font-size: 0.85rem;
-    color: var(--color-encre-soft);
-  }
-  .field .error {
-    font-size: 0.85rem;
-    color: var(--color-alerte);
-    font-weight: 700;
-  }
-
+  /* Option à choisir (radio ou case) présentée comme une carte */
   .choice {
     display: flex;
-    gap: 0.9rem;
+    gap: 0.75rem;
     align-items: flex-start;
-    padding: 1rem 1.1rem;
-    border-radius: 1rem;
-    background: white;
-    border: 2px solid var(--color-laine-deep);
+    min-height: 3rem;
+    padding: 0.875rem 1rem;
+    background: var(--bs-color-surface-primary);
+    border: 1px solid var(--bs-color-border-default);
     cursor: pointer;
-    transition: border-color 0.15s ease;
   }
   .choice:hover {
-    border-color: var(--color-encre-soft);
+    border-color: var(--bs-color-border-emphasized);
   }
   .choice:has(input:checked) {
-    border-color: var(--color-myrtille);
-    box-shadow: 0 0 0 2px var(--color-myrtille);
+    border-color: var(--bs-color-border-emphasized);
+    box-shadow: inset 0 0 0 1px var(--bs-color-border-emphasized);
+    background: var(--bs-color-surface-secondary);
   }
-  .choice input {
-    margin-top: 0.3rem;
-    accent-color: var(--color-myrtille);
-    width: 1.1rem;
-    height: 1.1rem;
+  .choice:has(input:focus-visible) {
+    outline: 3px solid var(--bs-color-border-focus);
+    outline-offset: 2px;
+  }
+  .choice input[type='radio'],
+  .choice input[type='checkbox'] {
     flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    accent-color: var(--bs-color-action-enabled);
   }
-}
 
-@keyframes knit-in {
-  from {
-    clip-path: inset(0 100% 0 0);
+  /* Pastille de couleur des coloris */
+  .swatch {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--bs-color-border-default);
   }
-  to {
-    clip-path: inset(0 0 0 0);
+  input:checked + .swatch {
+    box-shadow:
+      0 0 0 2px var(--bs-color-bg-primary),
+      0 0 0 4px var(--bs-color-border-emphasized);
   }
-}
+  input:focus-visible + .swatch {
+    outline: 3px solid var(--bs-color-border-focus);
+    outline-offset: 4px;
+  }
 
-.knit-reveal {
-  animation: knit-in 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+  /* Prix : chiffres en gras, centimes et période en petit */
+  .price {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  /* Titre de groupe de filtres */
+  .filter-title {
+    font-size: var(--bs-font-size-label-large);
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+  }
+
+  /* Liste de filtres : une option par ligne, zone cliquable de 44px */
+  .filter-option {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    margin-inline: -0.5rem;
+    color: var(--bs-color-content-default);
+    text-decoration: none;
+  }
+  .filter-option:hover {
+    background: var(--bs-color-action-support-hover);
+  }
+  .filter-option .box {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid var(--bs-color-border-emphasized);
+    background: var(--bs-color-bg-primary);
+  }
+  .filter-option .box.round {
+    border-radius: 999px;
+  }
+  .filter-option[aria-current] .box {
+    background: var(--bs-color-action-enabled);
+    border-color: var(--bs-color-action-enabled);
+  }
+  .filter-option[aria-current] .box.round {
+    background: var(--bs-color-bg-primary);
+    box-shadow: inset 0 0 0 4px var(--bs-color-action-enabled);
+  }
+  .filter-option[aria-current] {
+    font-weight: 700;
+  }
+  .filter-option .count {
+    margin-left: auto;
+    color: var(--bs-color-content-muted);
+    font-size: var(--bs-font-size-body-small);
+  }
+
+  /* Bloc graphique orange de la marque (aplats carrés, jamais de texte blanc dessus) */
+  .brand-block {
+    background: var(--bs-color-surface-brand-primary);
+    color: #000;
+  }
 }
 
 @keyframes drawer-in {
@@ -238,5 +215,5 @@
   }
 }
 .drawer-in {
-  animation: drawer-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: drawer-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }

@@ -11,22 +11,48 @@ const NAV = [
   { href: '/telephones', label: 'Téléphones' },
   { href: '/objets-connectes', label: 'Objets connectés' },
   { href: '/accessoires', label: 'Accessoires' },
+  { href: '/assurances', label: 'Assurance mobile' },
 ]
 
+/**
+ * Header Orange (modèle OUDS Web) : barre supérieure d'univers, logo suivi du
+ * nom du pays, navigation principale en gras, panier avec compteur.
+ * La rubrique active est soulignée en orange et reste écrite en noir :
+ * un texte orange de 16px ne serait pas assez contrasté sur blanc.
+ */
 export function Header() {
   const { count, ready } = useCart()
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-laine-deep bg-laine/90 backdrop-blur">
-      <div className="wrap flex h-18 items-center gap-6 py-3">
-        <Link href="/" aria-label="Woolnet, accueil" className="shrink-0">
+    <header className="sticky top-0 z-40 bg-page shadow-[0_1px_0_var(--bs-color-border-muted)]">
+      <div className="bg-page text-ink" data-bs-theme="dark">
+        <div className="wrap flex min-h-9 items-center justify-between gap-4 text-[0.875rem]">
+          <nav aria-label="Univers">
+            <ul className="m-0 flex list-none gap-5 p-0">
+              <li>
+                <a href="/" aria-current="true" className="font-bold text-ink no-underline">Particuliers</a>
+              </li>
+              <li>
+                <span className="text-muted">Entreprises</span>
+              </li>
+            </ul>
+          </nav>
+          <p className="m-0 hidden text-muted sm:block">
+            Site de démonstration : Orange Abrodia est une filiale fictive, aucune commande n’est réelle.
+          </p>
+          <span lang="fr" className="font-bold">FR</span>
+        </div>
+      </div>
+
+      <div className="wrap flex min-h-[4.75rem] items-end gap-8 pb-3 pt-3">
+        <Link href="/" aria-label="Orange Abrodia, retour à l’accueil" className="shrink-0 text-ink no-underline">
           <Logo />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden flex-1 md:block">
-          <ul className="flex gap-1">
+        <nav aria-label="Navigation principale" className="hidden flex-1 lg:block">
+          <ul className="m-0 flex list-none gap-6 p-0">
             {NAV.map((item) => {
               const active = pathname.startsWith(item.href)
               return (
@@ -34,7 +60,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`rounded-full px-4 py-2 font-bold transition-colors ${active ? 'bg-encre text-white' : 'hover:bg-laine-deep'}`}
+                    className={`block border-b-4 pb-1 font-bold text-ink no-underline hover:border-line-strong ${active ? 'border-brand' : 'border-transparent'}`}
                   >
                     {item.label}
                   </Link>
@@ -45,18 +71,24 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Link href="/panier" className="btn btn-ghost min-h-11 px-4" aria-label={`Panier, ${count} article${count > 1 ? 's' : ''}`}>
-            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-              <path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.7h-7a2 2 0 0 1-2-1.7z M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <Link
+            href="/panier"
+            className="relative flex min-h-12 min-w-12 items-center justify-center gap-2 px-2 font-bold text-ink no-underline hover:bg-surface-2"
+            aria-label={`Panier, ${count} article${count > 1 ? 's' : ''}`}
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor">
+              <path d="M7 6V5a5 5 0 0 1 10 0v1h3.5l-1.4 14.2A2 2 0 0 1 17.1 22H6.9a2 2 0 0 1-2-1.8L3.5 6zm2 0h6V5a3 3 0 0 0-6 0zm-3.3 2 1.2 12h10.2l1.2-12z" />
             </svg>
-            <span>Panier</span>
+            <span className="hidden sm:inline">Panier</span>
             {ready && count > 0 && (
-              <span className="grid h-6 min-w-6 place-items-center rounded-full bg-pelote px-1.5 text-sm text-encre">{count}</span>
+              <span className="badge badge-count absolute right-0 top-0 sm:static" aria-hidden="true">
+                {count}
+              </span>
             )}
           </Link>
           <button
             type="button"
-            className="btn btn-ghost min-h-11 px-3 md:hidden"
+            className="btn btn-default btn-small lg:hidden"
             aria-expanded={open}
             aria-controls="menu-mobile"
             onClick={() => setOpen((v) => !v)}
@@ -66,11 +98,11 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <nav id="menu-mobile" aria-label="Navigation mobile" className="wrap pb-4 md:hidden">
-          <ul className="grid gap-1">
+        <nav id="menu-mobile" aria-label="Navigation mobile" className="wrap pb-4 lg:hidden">
+          <ul className="m-0 grid list-none p-0">
             {NAV.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 font-bold hover:bg-laine-deep">
+              <li key={item.href} className="border-t-1 border-line-muted">
+                <Link href={item.href} onClick={() => setOpen(false)} className="block py-3 font-bold text-ink no-underline">
                   {item.label}
                 </Link>
               </li>

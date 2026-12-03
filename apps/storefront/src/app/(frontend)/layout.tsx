@@ -1,5 +1,3 @@
-import '@fontsource-variable/bricolage-grotesque/wdth.css'
-import '@fontsource-variable/atkinson-hyperlegible-next'
 import './styles.css'
 import type { Metadata } from 'next'
 import { AddedDrawer } from '@/components/AddedDrawer'
@@ -12,16 +10,19 @@ import { getCatalog } from '@/lib/catalog'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: { default: 'Woolnet, forfaits mobiles et téléphones', template: '%s | Woolnet' },
-  description: 'Forfaits 5G sans engagement, téléphones remisés avec forfait, objets connectés et accessoires compatibles.',
+  title: { default: 'Orange Abrodia, forfaits mobiles et téléphones', template: '%s | Orange Abrodia' },
+  description:
+    'Site de démonstration Orange Abrodia (filiale fictive) : forfaits 5G, téléphones remisés avec forfait, objets connectés et accessoires compatibles.',
+  // Site de formation : il ne doit pas apparaître dans les moteurs de recherche
+  robots: { index: false, follow: false },
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const catalog = await getCatalog()
   return (
-    <html lang="fr">
+    <html lang="fr" data-bs-theme="light">
       <body>
-        <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
+        <a href="#contenu" className="visually-hidden-focusable btn btn-strong absolute left-4 top-4 z-50">
           Aller au contenu
         </a>
         <CartProvider products={catalog.products}>

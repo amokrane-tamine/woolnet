@@ -1,17 +1,13 @@
 import Link from 'next/link'
 
+/** Fil d'Ariane OUDS (séparateur fourni par le CSS) */
 export function Breadcrumb({ items }: { items: { href?: string; label: string }[] }) {
   return (
-    <nav aria-label="Fil d’Ariane" className="text-sm text-encre-soft">
-      <ol className="flex flex-wrap gap-2">
-        {items.map((item, index) => (
-          <li key={item.label} className="flex gap-2">
-            {index > 0 && <span aria-hidden="true">/</span>}
-            {item.href ? (
-              <Link href={item.href} className="hover:text-encre hover:underline">{item.label}</Link>
-            ) : (
-              <span aria-current="page" className="text-encre">{item.label}</span>
-            )}
+    <nav aria-label="Fil d’Ariane">
+      <ol className="breadcrumb">
+        {items.map((item) => (
+          <li key={item.label} className={`breadcrumb-item ${item.href ? '' : 'active'}`} aria-current={item.href ? undefined : 'page'}>
+            {item.href ? <Link href={item.href}>{item.label}</Link> : <span>{item.label}</span>}
           </li>
         ))}
       </ol>

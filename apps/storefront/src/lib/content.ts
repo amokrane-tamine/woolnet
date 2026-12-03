@@ -44,7 +44,7 @@ async function loadContent(): Promise<Content> {
       faq: faq.docs.length ? (faq.docs as Content['faq']) : fallback.faq,
     }
   } catch (error) {
-    console.warn('[woolnet] Payload indisponible, contenus de secours :', (error as Error).message)
+    console.warn('[abrodia] Payload indisponible, contenus de secours :', (error as Error).message)
     return fallback as Content
   }
 }

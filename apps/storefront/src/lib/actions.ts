@@ -7,7 +7,7 @@ import type { CartLine } from './cart'
  * Passage de commande.
  *
  * Mode Medusa : crée un panier Medusa, y ajoute les lignes via la route
- * Woolnet (qui recalcule les remises côté serveur), renseigne l'adresse et la
+ * de la boutique (qui recalcule les remises côté serveur), renseigne l'adresse et la
  * livraison, initialise un paiement « système » (paiement fictif de Medusa)
  * puis finalise la commande. Elle apparaît ensuite dans l'admin Medusa.
  *
@@ -21,13 +21,17 @@ export type CheckoutInput = {
   delivery: 'standard' | 'express'
   sim: 'esim' | 'physique'
   portability: { keepNumber: boolean; number?: string; rio?: string }
+  /** Paiement comptant ou en 24 fois sans frais sur tout le panier (simulé) */
+  payment: 'comptant' | '24x'
+  /** Reprise estimée de l'ancien téléphone, versée après contrôle */
+  tradeIn?: { model: string; value: number }
 }
 
 export type CheckoutResult =
   | { ok: true; mode: 'medusa' | 'demo'; orderNumber: string }
   | { ok: false; error: string }
 
-const demoNumber = () => `WN-${Math.floor(100000 + Math.random() * 900000)}`
+const demoNumber = () => `OA-${Math.floor(100000 + Math.random() * 900000)}`
 
 export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> {
   if (!input.lines.length) return { ok: false, error: 'Votre panier est vide.' }
@@ -91,6 +95,9 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
           portability: input.portability.keepNumber ? 'oui' : 'non',
           numero_porte: input.portability.number ?? null,
           rio: input.portability.rio ?? null,
+          paiement: input.payment,
+          reprise_modele: input.tradeIn?.model ?? null,
+          reprise_estimation: input.tradeIn?.value ?? null,
         },
       }),
     })
@@ -123,9 +130,9 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
     if (completed.type !== 'order' || !completed.order) {
       return { ok: false, error: completed.error?.message ?? 'La commande n’a pas pu être finalisée.' }
     }
-    return { ok: true, mode: 'medusa', orderNumber: `WN-${String(completed.order.display_id).padStart(6, '0')}` }
+    return { ok: true, mode: 'medusa', orderNumber: `OA-${String(completed.order.display_id).padStart(6, '0')}` }
   } catch (error) {
-    console.error('[woolnet] Échec de la commande Medusa', error)
+    console.error('[abrodia] Échec de la commande Medusa', error)
     return { ok: false, error: 'Le service de commande ne répond pas. Réessayez dans quelques instants.' }
   }
 }

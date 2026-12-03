@@ -1,43 +1,86 @@
 {
   "homepage": {
-    "heroTitle": "Un réseau tricoté serré, des prix qui ne grattent pas",
-    "heroText": "Forfaits 5G sans engagement, téléphones remisés jusqu'à 300 € et une eSIM activée en dix minutes.",
+    "heroTitle": "Le réseau 5G d'Abrodia, avec le téléphone qui va avec",
+    "heroText": "Forfaits sans engagement, téléphones remisés jusqu'à 300 € avec un forfait, et paiement en 24 fois sans frais sur tout le panier.",
     "heroPlan": "forfait-max",
     "reassurance": [
-      { "title": "eSIM en 10 minutes", "text": "Activée dès la commande validée, sans attendre la carte SIM." },
-      { "title": "Gardez votre numéro", "text": "Donnez votre code RIO, on s'occupe du transfert." },
-      { "title": "14 jours pour changer d'avis", "text": "Retour gratuit en point relais." },
-      { "title": "Livraison offerte", "text": "En 48 h, ou 24 h en express." }
+      {
+        "title": "24 fois sans frais",
+        "text": "Sur le téléphone, ses accessoires et les objets connectés, dans un seul paiement."
+      },
+      {
+        "title": "Reprise de votre ancien mobile",
+        "text": "Estimée en quatre questions, versée par virement après contrôle."
+      },
+      {
+        "title": "eSIM en 10 minutes",
+        "text": "Activée dès la commande validée, sans attendre la carte SIM."
+      },
+      {
+        "title": "14 jours pour changer d'avis",
+        "text": "Retour gratuit en point relais, livraison offerte en 48 h."
+      }
     ]
   },
   "banners": [
     {
       "title": "Jusqu'à 300 € de remise sur votre téléphone",
-      "text": "Avec un forfait Essentiel, Max ou Illimité et un engagement de 24 mois.",
+      "text": "Avec un Forfait Essentiel, Max ou Illimité et un engagement de 24 mois. Le reste se paie en 24 fois sans frais.",
       "placement": "home",
       "ctaLabel": "Voir les téléphones",
       "ctaHref": "/telephones",
-      "tone": "citron"
+      "tone": "pelote"
     },
     {
-      "title": "Le Nova S5 à 799 € avec Woolnet Illimité",
-      "text": "Soit 300 € de remise, et la recharge magnétique en prime avec nos accessoires Aimanté.",
+      "title": "Exclusivité web : le Kestrel Pro 12 à 50 € de moins qu'en boutique",
+      "text": "899 € au lieu de 949 €, ou moins encore avec un forfait. Réservé aux commandes passées sur le site.",
       "placement": "telephones",
-      "ctaLabel": "Découvrir le Nova S5",
-      "ctaHref": "/telephones/nova-s5",
+      "ctaLabel": "Découvrir le Kestrel Pro 12",
+      "ctaHref": "/telephones/kestrel-pro-12",
       "tone": "myrtille"
     },
     {
       "title": "Livraison express à 4,90 €",
       "text": "Commandez avant 15 h, recevez demain.",
       "placement": "panier",
-      "tone": "pelote"
+      "tone": "citron"
     }
   ],
   "faq": [
-    { "question": "Puis-je garder mon numéro ?", "answer": "Oui. Composez le 3179 depuis votre ligne actuelle pour obtenir votre code RIO, puis saisissez-le pendant la commande. Le transfert prend trois jours ouvrés et résilie automatiquement votre ancien forfait.", "topic": "commande" },
-    { "question": "Comment fonctionne la remise sur le téléphone ?", "answer": "Avec un forfait Essentiel, Max ou Illimité, le prix du téléphone baisse de 100 à 300 € en échange d'un engagement de 24 mois sur le forfait.", "topic": "telephones" },
-    { "question": "Qu'est-ce qu'une eSIM ?", "answer": "Une carte SIM intégrée au téléphone. Vous l'activez en scannant un QR code, sans attendre de courrier.", "topic": "forfaits" },
-    { "question": "Que couvre Woolnet Protect ?", "answer": "La formule Casse couvre la casse accidentelle, l'oxydation et les pannes hors garantie. La formule Casse + Vol y ajoute le vol et la perte, avec un téléphone de remplacement livré en 24 h.", "topic": "assurance" }
+    {
+      "question": "Puis-je garder mon numéro ?",
+      "answer": "Oui. Composez le 3179 depuis votre ligne actuelle pour obtenir votre code RIO, puis saisissez-le pendant la commande. Le transfert prend trois jours ouvrés et résilie automatiquement votre ancien forfait.",
+      "topic": "commande"
+    },
+    {
+      "question": "Comment fonctionne la remise sur le téléphone ?",
+      "answer": "Avec un forfait Essentiel, Max ou Illimité, le prix du téléphone baisse de 100 à 300 € en échange d'un engagement de 24 mois sur le forfait.",
+      "topic": "telephones"
+    },
+    {
+      "question": "Qu'est-ce qu'une eSIM ?",
+      "answer": "Une carte SIM intégrée au téléphone. Vous l'activez en scannant un QR code, sans attendre de courrier.",
+      "topic": "forfaits"
+    },
+    {
+      "question": "Que couvre l'Assurance Mobile ?",
+      "answer": "La formule Casse couvre la casse accidentelle, l'oxydation et les pannes hors garantie. La formule Casse + Vol y ajoute le vol et la perte, avec un téléphone de remplacement livré en 24 h.",
+      "topic": "assurance"
+    },
+    {
+      "question": "Puis-je payer en plusieurs fois ?",
+      "answer": "Oui, en 24 mensualités sans frais à partir de 100 € d'achat. Le financement couvre tout le panier : téléphone, accessoires et objets connectés. Sur ce site de démonstration, aucun crédit n'est réellement accordé.",
+      "topic": "commande"
+    },
+    {
+      "question": "Comment fonctionne la reprise de mon ancien téléphone ?",
+      "answer": "Répondez à quatre questions sur la fiche du téléphone pour obtenir une estimation. Envoyez ensuite votre ancien mobile avec l'étiquette fournie : le montant est versé par virement après contrôle.",
+      "topic": "telephones"
+    },
+    {
+      "question": "Puis-je assurer mon téléphone après l'achat ?",
+      "answer": "Oui, pendant 30 jours après la livraison, depuis votre espace client ou par téléphone.",
+      "topic": "assurance"
+    }
   ]
 }

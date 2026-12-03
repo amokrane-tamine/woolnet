@@ -1,6 +1,6 @@
 import { splitPrice } from '@/lib/format'
 
-/** Prix typographique : euros en grand, centimes et période en petit */
+/** Prix : euros en gras, centimes et période en petit (règle OUDS : prix en noir, jamais en orange) */
 export function Price({
   cents,
   monthly = false,
@@ -15,16 +15,20 @@ export function Price({
   className?: string
 }) {
   const { euros, cents: rest } = splitPrice(cents)
-  const sizes = { sm: 'text-2xl', md: 'text-4xl', lg: 'text-5xl', xl: 'text-6xl md:text-7xl' }
+  const sizes = { sm: 'text-[1.5rem]', md: 'text-[2rem]', lg: 'text-[2.5rem]', xl: 'text-[3rem] md:text-[3.5rem]' }
   return (
-    <span className={`inline-flex items-baseline gap-2 ${className}`}>
-      <span className={`font-display font-extrabold leading-none tracking-tight ${sizes[size]}`}>
+    <span className={`inline-flex flex-wrap items-baseline gap-x-2 ${className}`}>
+      <span className={`price ${sizes[size]}`}>
         {euros}
-        <span className="text-[0.5em] align-top">{rest}&nbsp;€</span>
+        <span className="align-top text-[0.5em]">{rest}&nbsp;€</span>
       </span>
-      {monthly && <span className="text-sm font-bold opacity-75">/mois</span>}
+      {monthly && <span className="text-[0.875rem] font-bold">/mois</span>}
       {strike && strike > cents ? (
-        <span className="text-sm line-through opacity-60">{splitPrice(strike).euros}{splitPrice(strike).cents} €</span>
+        <span className="text-[0.875rem] text-muted line-through">
+          <span className="visually-hidden">au lieu de </span>
+          {splitPrice(strike).euros}
+          {splitPrice(strike).cents} €
+        </span>
       ) : null}
     </span>
   )

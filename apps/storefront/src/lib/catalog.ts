@@ -112,7 +112,7 @@ async function loadCatalog(): Promise<Catalog> {
     const mapped = products.map(fromMedusa).sort((a, b) => (order.get(a.handle) ?? 999) - (order.get(b.handle) ?? 999))
     return { source: 'medusa', products: mapped }
   } catch (error) {
-    console.warn('[woolnet] Medusa injoignable, bascule sur le catalogue de démo :', (error as Error).message)
+    console.warn('[abrodia] Medusa injoignable, bascule sur le catalogue de démo :', (error as Error).message)
     return demoCatalog()
   }
 }

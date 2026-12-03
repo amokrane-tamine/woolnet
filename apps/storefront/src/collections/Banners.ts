@@ -28,9 +28,9 @@ export const Banners: CollectionConfig = {
       type: 'select',
       defaultValue: 'pelote',
       options: [
-        { label: 'Pelote (rose)', value: 'pelote' },
-        { label: 'Myrtille (bleu)', value: 'myrtille' },
-        { label: 'Citron (jaune)', value: 'citron' },
+        { label: 'Orange', value: 'pelote' },
+        { label: 'Noir', value: 'myrtille' },
+        { label: 'Beige chaud', value: 'citron' },
       ],
     },
     { name: 'active', label: 'Active', type: 'checkbox', defaultValue: true },

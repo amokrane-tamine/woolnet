@@ -17,7 +17,7 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     user: Users.slug,
-    meta: { titleSuffix: ' · Woolnet CMS' },
+    meta: { titleSuffix: ' · Orange Abrodia CMS' },
     importMap: {
       baseDir: path.resolve(dirname),
     },
