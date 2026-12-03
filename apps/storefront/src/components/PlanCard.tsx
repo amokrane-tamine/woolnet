@@ -57,7 +57,7 @@ export function PlanCard({ plan, headingLevel = 'h3' }: { plan: Product; heading
           </button>
         )}
         {plan.planFor === 'phone' && (plan.subsidy ?? 0) > 0 ? (
-          <Link href={`/telephones?forfait=${plan.handle}`} className="link link-chevron self-center">
+          <Link href={`/telephones?forfait=${plan.handle}`} className="link link-chevron self-center" data-guide={popular ? 'plan-phone-offer' : undefined}>
             {t(`Avec un téléphone : jusqu’à ${fp(plan.subsidy!)} de remise`, `With a phone: up to ${fp(plan.subsidy!)} off`)}
           </Link>
         ) : (

@@ -22,7 +22,7 @@ export function TradeInEstimator({ phonePrice }: { phonePrice: number }) {
 
   if (tradeIn && !open) {
     return (
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 bg-positive-bg p-4">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 bg-positive-bg p-4" data-guide="trade-in">
         <p className="mb-0">
           <strong>{t('Reprise estimée : ', 'Estimated trade-in: ')}{fp(tradeIn.value)}</strong> {t(`pour votre ${tradeIn.label}, versée par virement après contrôle.`, `for your ${tradeIn.label}, paid by bank transfer after inspection.`)}
         </p>
@@ -34,7 +34,7 @@ export function TradeInEstimator({ phonePrice }: { phonePrice: number }) {
   }
 
   return (
-    <section className="mt-8 card-o" aria-labelledby="reprise-title">
+    <section className="mt-8 card-o" aria-labelledby="reprise-title" data-guide="trade-in">
       <h2 id="reprise-title" className="mb-0">
         <button
           type="button"

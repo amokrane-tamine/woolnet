@@ -26,7 +26,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="border-b-1 border-line-muted">
+      <section className="border-b-1 border-line-muted" data-guide="tour-start">
         <div className="wrap grid items-center gap-10 py-12 md:grid-cols-[1.2fr_1fr] md:py-20">
           <div>
             <h1 className="display-large mb-6">{content.homepage.heroTitle}</h1>

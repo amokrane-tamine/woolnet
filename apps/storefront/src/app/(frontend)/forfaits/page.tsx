@@ -69,7 +69,7 @@ export default async function PlansPage() {
         </div>
       </section>
 
-      <section className="mt-20" aria-labelledby="iot-plans-title">
+      <section className="mt-20" aria-labelledby="iot-plans-title" data-guide="iot-for-plan">
         <h2 id="iot-plans-title" className="h2">{t('Pour vos objets connectés', 'For your connected devices')}</h2>
         <p className="text-muted">{t('Vous gardez votre téléphone ? Ajoutez une montre à votre ligne, ou une box 5G pour la maison.', 'Keeping your phone? Add a watch to your line, or a 5G box for home.')}</p>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

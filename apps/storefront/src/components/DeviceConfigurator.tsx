@@ -288,7 +288,7 @@ export function DeviceConfigurator({
         {isPhone && <TradeInEstimator phonePrice={devicePriceToday} />}
 
         {isPhone && insurances.length > 0 && (
-          <fieldset ref={insuranceRef} className="mt-8 scroll-mt-40" aria-describedby="assurance-arg">
+          <fieldset ref={insuranceRef} className="mt-8 scroll-mt-40" aria-describedby="assurance-arg" data-guide="insurance-choice">
             <legend className="filter-title">{t(`Voulez-vous assurer votre ${product.title} ?`, `Would you like to insure your ${product.title}?`)}</legend>
             <div id="assurance-arg" className="mb-3 grid border-1 border-line-muted text-[0.875rem] sm:grid-cols-2">
               <div className="p-4">
@@ -343,7 +343,7 @@ export function DeviceConfigurator({
         )}
 
         {(pack || groups.length > 0) && (
-          <fieldset className="mt-8">
+          <fieldset className="mt-8" data-guide="accessories">
             <legend className="filter-title">{isPhone ? t('À ajouter avec votre téléphone', 'Add with your phone') : t('À ajouter avec votre appareil', 'Add with your device')}</legend>
             <p className="mb-3 text-[0.875rem] text-muted">{t('Uniquement des accessoires compatibles, payables en plusieurs fois avec l’appareil.', 'Only compatible accessories, payable in instalments with your device.')}</p>
             {pack && (
@@ -439,7 +439,7 @@ export function DeviceConfigurator({
           </button>
 
           {paymentAvailable('4x', today) && !outOfStock && (
-            <section className="mt-5 border-t-1 border-line pt-4" aria-labelledby="pay-later">
+            <section className="mt-5 border-t-1 border-line pt-4" aria-labelledby="pay-later" data-guide="pay-later">
               <h2 id="pay-later" className="mb-3 text-[1rem] font-bold">{t('Ou payez en plusieurs fois sans frais', 'Or pay in interest-free instalments')}</h2>
               <ul className="m-0 grid list-none gap-2 p-0">
                 {payOptions

@@ -78,7 +78,7 @@ export function InsuranceOffers({ insurances, phones }: { insurances: Product[];
         ))}
       </div>
 
-      <section ref={formRef} id="souscrire" className="mt-10 scroll-mt-32 card-o p-6 md:p-8" aria-labelledby="souscrire-title">
+      <section ref={formRef} id="souscrire" data-guide="insurance-after-purchase" className="mt-10 scroll-mt-32 card-o p-6 md:p-8" aria-labelledby="souscrire-title">
         <h2 id="souscrire-title" className="h3">
           {t('Souscrire', 'Subscribe to')} {insurance ? insuranceName(insurance) : ''}
         </h2>
