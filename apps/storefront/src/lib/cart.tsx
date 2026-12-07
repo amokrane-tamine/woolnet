@@ -55,7 +55,7 @@ type CartContextValue = {
    * déjà au panier est rattaché à l'appareil (et changé si planHandle diffère)
    * au lieu d'en ajouter un second.
    */
-  addBundle: (input: { handle: string; sku: string; planHandle?: string; existingPlanLineId?: string; insuranceHandle?: string; insuranceDeclined?: boolean; accessories?: { handle: string; sku: string }[] }) => void
+  addBundle: (input: { handle: string; sku: string; planHandle?: string; existingPlanLineId?: string; removePlanLineId?: string; insuranceHandle?: string; insuranceDeclined?: boolean; accessories?: { handle: string; sku: string }[] }) => void
   addInsurance: (deviceLineId: string, insuranceHandle: string) => void
   attachPlan: (deviceLineId: string, planHandle: string) => void
   /** Rattache au téléphone un forfait déjà présent dans le panier */
@@ -166,7 +166,7 @@ export function CartProvider({ products, children }: { products: Product[]; chil
     setLastAdded({ lineId: id, handle: planHandle })
   }, [defaultSku])
 
-  const addBundle = useCallback<CartContextValue['addBundle']>(({ handle, sku, planHandle, existingPlanLineId, insuranceHandle, insuranceDeclined, accessories = [] }) => {
+  const addBundle = useCallback<CartContextValue['addBundle']>(({ handle, sku, planHandle, existingPlanLineId, removePlanLineId, insuranceHandle, insuranceDeclined, accessories = [] }) => {
     const groupId = uid()
     const deviceId = uid()
     setRaw((current) => {
@@ -176,7 +176,7 @@ export function CartProvider({ products, children }: { products: Product[]; chil
         // Le forfait déjà au panier garde sa ligne : il change de bloc, et de formule si besoin
         next.push({ id: existingPlan?.id ?? uid(), handle: planHandle, sku: defaultSku(planHandle), quantity: 1, groupId })
       } else if (existingPlan) {
-        // Appareil au prix normal : le forfait rejoint son bloc, sans remise ni engagement
+        // Appareil seul, forfait gardé : le forfait rejoint son bloc, sans remise ni engagement
         next.push({ ...existingPlan, groupId })
       }
       next.push({ id: deviceId, handle, sku, quantity: 1, groupId, planHandle, insuranceDeclined })
@@ -184,7 +184,8 @@ export function CartProvider({ products, children }: { products: Product[]; chil
         next.push({ id: uid(), handle: insuranceHandle, sku: defaultSku(insuranceHandle), quantity: 1, groupId, insuresLineId: deviceId })
       }
       for (const accessory of accessories) next.push({ id: uid(), handle: accessory.handle, sku: accessory.sku, quantity: 1, groupId })
-      const kept = existingPlan ? current.filter((line) => line.id !== existingPlan.id) : current
+      // removePlanLineId : le client a renoncé au forfait choisi plus tôt, il quitte le panier
+      const kept = current.filter((line) => line.id !== existingPlan?.id && line.id !== removePlanLineId)
       return [...kept, ...next]
     })
     setLastAdded({ lineId: deviceId, handle })
