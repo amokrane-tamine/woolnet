@@ -7,7 +7,7 @@ import { groupedAccessories, nextPlan, packContents, packFor, packListPrice } fr
 import { productUrl } from '@/lib/format'
 import { useT } from '@/lib/locale-client'
 import { insuranceName, planName } from '@/lib/names'
-import { devicePrice, insurancePrice, isEligiblePlan } from '@/lib/pricing'
+import { commitmentMonths, devicePrice, insurancePrice, isEligiblePlan } from '@/lib/pricing'
 import { track } from '@/lib/track'
 import type { Product } from '@/lib/types'
 import { CartSummary } from './CartSummary'
@@ -151,6 +151,40 @@ function DeviceUpsells({ device, group }: { device: PricedLine; group: PricedLin
       )
     }
   } else {
+    const devicePlans = products.filter((p) => p.kind === 'plan' && isEligiblePlan(device.product, p))
+    if (devicePlans.length > 1) {
+      offers.push(
+        <div key="change" className="flex flex-wrap items-center gap-3 text-[0.875rem]">
+          <label htmlFor={`plan-${device.id}`} className="font-bold">{t('Changer de forfait', 'Change plan')}</label>
+          <select
+            id={`plan-${device.id}`}
+            className="border-1 border-line bg-page px-2 py-1"
+            value={planLine.handle}
+            onChange={(event) => changePlan(planLine.id, event.target.value)}
+          >
+            {devicePlans.map((p) => (
+              <option key={p.handle} value={p.handle}>{p.title} · {fp(p.price)}{perMonth}</option>
+            ))}
+          </select>
+        </div>,
+      )
+    }
+    const linkedDiscount = device.listPrice - devicePrice(device.product, device.variant, planLine.product)
+    if (!device.planHandle && linkedDiscount > 0) {
+      offers.push(
+        <div key="discount" className="bg-page-2 p-4">
+          <p className="mb-1 font-bold">
+            {t(`Profitez de ${fp(linkedDiscount)} de remise avec votre ${planLine.product.title}`, `Get ${fp(linkedDiscount)} off with your ${planLine.product.title}`)}
+          </p>
+          <p className="mb-3 text-[0.875rem] text-muted">
+            {t(`En échange d’un engagement de ${commitmentMonths(device.product)} mois sur le forfait.`, `In return for a ${commitmentMonths(device.product)}-month commitment on the plan.`)}
+          </p>
+          <button type="button" className="btn btn-strong btn-small" onClick={() => attachExistingPlan(device.id, planLine.id)}>
+            {t('Appliquer la remise', 'Apply the discount')}
+          </button>
+        </div>,
+      )
+    }
     if (device.unitPrice < device.listPrice) {
       offers.push(
         <div key="linked" className="alert alert-positive">
@@ -164,7 +198,7 @@ function DeviceUpsells({ device, group }: { device: PricedLine; group: PricedLin
         </div>,
       )
     }
-    const upgrade = nextPlan(products, planLine.product)
+    const upgrade = device.planHandle ? nextPlan(products, planLine.product) : undefined
     if (upgrade && isEligiblePlan(device.product, upgrade)) {
       const extraMonthly = upgrade.price - planLine.product.price
       const extraSubsidy = (upgrade.subsidy ?? 0) - (planLine.product.subsidy ?? 0)
@@ -285,6 +319,9 @@ export function CartView({ banner }: { banner?: React.ReactNode }) {
               <h2 className="h4 mb-0">{title}</h2>
               {plan && device && device.unitPrice < device.listPrice && (
                 <p className="mb-0 text-[0.875rem] text-muted">{t('Engagement 24 mois sur le forfait en échange de la remise.', '24-month commitment on the plan in return for the discount.')}</p>
+              )}
+              {plan && device && !device.planHandle && (
+                <p className="mb-0 text-[0.875rem] text-muted">{t('Appareil au prix normal, forfait sans engagement.', 'Device at full price, plan with no commitment.')}</p>
               )}
               <ul className="m-0 list-none divide-y divide-[var(--bs-color-border-muted)] p-0">
                 {group.map((line) => (

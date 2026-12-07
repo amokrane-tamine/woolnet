@@ -170,11 +170,14 @@ export function CartProvider({ products, children }: { products: Product[]; chil
     const groupId = uid()
     const deviceId = uid()
     setRaw((current) => {
-      const existingPlan = planHandle && existingPlanLineId ? current.find((line) => line.id === existingPlanLineId) : undefined
+      const existingPlan = existingPlanLineId ? current.find((line) => line.id === existingPlanLineId) : undefined
       const next: CartLine[] = []
       if (planHandle) {
         // Le forfait déjà au panier garde sa ligne : il change de bloc, et de formule si besoin
         next.push({ id: existingPlan?.id ?? uid(), handle: planHandle, sku: defaultSku(planHandle), quantity: 1, groupId })
+      } else if (existingPlan) {
+        // Appareil au prix normal : le forfait rejoint son bloc, sans remise ni engagement
+        next.push({ ...existingPlan, groupId })
       }
       next.push({ id: deviceId, handle, sku, quantity: 1, groupId, planHandle, insuranceDeclined })
       if (insuranceHandle) {

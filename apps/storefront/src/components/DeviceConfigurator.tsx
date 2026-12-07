@@ -84,6 +84,9 @@ export function DeviceConfigurator({
     setWithPlan(true)
     setPlanHandle(loosePlanHandle)
   }, [loosePlanHandle])
+  // Parti d'un forfait : on ne propose que ce forfait et les forfaits supérieurs,
+  // présentés comme une montée en gamme. Descendre reste possible depuis le panier.
+  const offeredPlans = loosePlan ? eligiblePlans.filter((p) => p.price >= loosePlan.product.price) : eligiblePlans
 
   const variant = useMemo(
     () =>
@@ -137,7 +140,7 @@ export function DeviceConfigurator({
       handle: product.handle,
       sku: variant.sku,
       planHandle: plan?.handle,
-      existingPlanLineId: plan ? loosePlan?.id : undefined,
+      existingPlanLineId: loosePlan?.id,
       insuranceHandle: insurance?.handle,
       insuranceDeclined: insuranceHandle === '',
       accessories: extraProducts.map((p) => ({ handle: p.handle, sku: p.variants[0].sku })),
@@ -216,29 +219,64 @@ export function DeviceConfigurator({
               <label className="choice">
                 <input type="radio" name="mode" checked={withPlan} onChange={() => setWithPlan(true)} />
                 <span>
-                  <span className="block font-bold">{isPhone ? t('Avec un forfait', 'With a plan') : t('Avec son option', 'With its option')}</span>
-                  <span className="text-[0.875rem] text-muted">
-                    {deviceWord} {t('dès', 'from')} {fp(Math.min(...eligiblePlans.map((p) => devicePrice(product, variant, p))))}
-                    {!isPhone && <>, {t('option dès', 'option from')} {fp(Math.min(...eligiblePlans.map((p) => p.price)))}{perMonth}</>}
-                  </span>
+                  {loosePlan ? (
+                    <>
+                      <span className="block font-bold">{t(`Avec mon ${loosePlan.product.title}`, `With my ${loosePlan.product.title}`)}</span>
+                      <span className="text-[0.875rem] text-muted">
+                        {deviceWord} {t('à', 'at')} {fp(devicePrice(product, variant, loosePlan.product))}
+                        {(loosePlan.product.subsidy ?? 0) > 0 && t(`, engagement ${commitmentMonths(product)} mois`, `, ${commitmentMonths(product)}-month commitment`)}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="block font-bold">{isPhone ? t('Avec un forfait', 'With a plan') : t('Avec son option', 'With its option')}</span>
+                      <span className="text-[0.875rem] text-muted">
+                        {deviceWord} {t('dès', 'from')} {fp(Math.min(...eligiblePlans.map((p) => devicePrice(product, variant, p))))}
+                        {!isPhone && <>, {t('option dès', 'option from')} {fp(Math.min(...eligiblePlans.map((p) => p.price)))}{perMonth}</>}
+                      </span>
+                    </>
+                  )}
                 </span>
               </label>
               <label className="choice">
                 <input type="radio" name="mode" checked={!withPlan} onChange={() => setWithPlan(false)} />
                 <span>
-                  <span className="block font-bold">{isPhone ? t('Seul, sans forfait', 'On its own, no plan') : t('Seul, sans option', 'On its own, no option')}</span>
-                  <span className="text-[0.875rem] text-muted">{deviceWord}{t(' : ', ': ')}{fp(variant.price)}</span>
+                  {loosePlan ? (
+                    <>
+                      <span className="block font-bold">{t(`${deviceWord} au prix normal`, `${deviceWord} at full price`)}</span>
+                      <span className="text-[0.875rem] text-muted">
+                        {fp(variant.price)}, {t(`votre ${loosePlan.product.title} reste sans engagement`, `your ${loosePlan.product.title} stays commitment-free`)}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="block font-bold">{isPhone ? t('Seul, sans forfait', 'On its own, no plan') : t('Seul, sans option', 'On its own, no option')}</span>
+                      <span className="text-[0.875rem] text-muted">{deviceWord}{t(' : ', ': ')}{fp(variant.price)}</span>
+                    </>
+                  )}
                 </span>
               </label>
             </div>
+            {loosePlan && !withPlan && (
+              <p className="mb-0 mt-2 text-[0.875rem] text-muted" role="status">
+                {t(
+                  `Votre ${loosePlan.product.title} reste dans votre panier avec ce ${isPhone ? 'téléphone' : 'produit'}, sans remise et sans engagement.`,
+                  `Your ${loosePlan.product.title} stays in your basket with this ${isPhone ? 'phone' : 'device'}, with no discount and no commitment.`,
+                )}
+              </p>
+            )}
           </fieldset>
         )}
 
-        {withPlan && eligiblePlans.length > 0 && (
+        {withPlan && offeredPlans.length > 0 && (
           <fieldset className="mt-6">
-            <legend className="filter-title">{isPhone ? t('Votre forfait', 'Your plan') : t('Votre option', 'Your option')}</legend>
+            <legend className="filter-title">
+              {loosePlan && offeredPlans.length > 1
+                ? t('Gardez votre forfait, ou passez au-dessus', 'Keep your plan, or move up')
+                : isPhone ? t('Votre forfait', 'Your plan') : t('Votre option', 'Your option')}
+            </legend>
             <div className="grid gap-2">
-              {eligiblePlans.map((p) => (
+              {offeredPlans.map((p) => (
                 <div key={p.handle} className="choice items-center">
                   <input id={`plan-${p.handle}`} type="radio" name="plan" checked={planHandle === p.handle} onChange={() => setPlanHandle(p.handle)} />
                   <label htmlFor={`plan-${p.handle}`} className="flex flex-1 cursor-pointer flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -255,6 +293,14 @@ export function DeviceConfigurator({
                         <strong>{fp(p.price)}{perMonth}</strong>
                         <span className="text-muted"> · {p.data}{p.planFor === 'phone' && p.network ? ` ${p.network}` : ''}</span>
                       </span>
+                      {loosePlan && p.handle !== loosePlan.handle && (
+                        <span className="block text-[0.875rem] font-bold text-positive">
+                          {t(
+                            `+${fp(p.price - loosePlan.product.price)}/mois, ${fp(devicePrice(product, variant, loosePlan.product) - devicePrice(product, variant, p))} de remise en plus`,
+                            `+${fp(p.price - loosePlan.product.price)}/month, ${fp(devicePrice(product, variant, loosePlan.product) - devicePrice(product, variant, p))} more off`,
+                          )}
+                        </span>
+                      )}
                     </span>
                     <span className="text-right text-[0.875rem]">
                       <span className="block text-muted">{deviceWord}</span>
