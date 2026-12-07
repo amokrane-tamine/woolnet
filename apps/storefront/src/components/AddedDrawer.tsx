@@ -33,7 +33,7 @@ import { ProductVisual } from './ProductVisual'
  * - un accessoire : les autres usages pour le même téléphone.
  */
 export function AddedDrawer() {
-  const { lastAdded, dismissLastAdded, lines, products, addItem, addInsurance, todayTotal, monthlyTotal } = useCart()
+  const { lastAdded, dismissLastAdded, lines, products, addItem, addBundle, addInsurance, todayTotal, monthlyTotal } = useCart()
   const closeRef = useRef<HTMLButtonElement>(null)
   const { t, fp, perMonth } = useT()
 
@@ -258,6 +258,17 @@ export function AddedDrawer() {
                     </span>
                   </Link>
                   <DetailsDialog product={object} priceLine={fp(price)} />
+                  <button
+                    type="button"
+                    className="btn btn-default btn-small flex-none"
+                    aria-label={t(`Ajouter ${object.title}`, `Add ${object.title}`)}
+                    onClick={() => {
+                      track({ event: 'cross_sell_add', placement: 'tiroir', offer: 'objet-connecte', product: object.handle, value: price })
+                      addBundle({ handle: object.handle, sku: object.variants[0].sku, planHandle: plan?.handle })
+                    }}
+                  >
+                    {t('Ajouter', 'Add')}
+                  </button>
                   </div>
                 )
               })}

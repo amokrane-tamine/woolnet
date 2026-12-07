@@ -109,8 +109,12 @@ function DeviceUpsells({ device, group }: { device: PricedLine; group: PricedLin
         </p>
         <p className="mb-3 text-[0.875rem] text-muted">
           {t(
-            `Le prix passe à ${fp(price)} au lieu de ${fp(device.listPrice)}. Pas de second forfait, le vôtre reste à ${fp(loosePlan.product.price)}/mois.`,
-            `The price drops to ${fp(price)} instead of ${fp(device.listPrice)}. No second plan: yours stays at ${fp(loosePlan.product.price)}/month.`,
+            price < device.listPrice
+              ? `Le prix passe à ${fp(price)} au lieu de ${fp(device.listPrice)}. Pas de second forfait, le vôtre reste à ${fp(loosePlan.product.price)}/mois.`
+              : `Ils seront regroupés, sans second forfait. Le vôtre reste à ${fp(loosePlan.product.price)}/mois.`,
+            price < device.listPrice
+              ? `The price drops to ${fp(price)} instead of ${fp(device.listPrice)}. No second plan: yours stays at ${fp(loosePlan.product.price)}/month.`
+              : `They'll be grouped together, with no second plan. Yours stays at ${fp(loosePlan.product.price)}/month.`,
           )}
         </p>
         <button
@@ -320,7 +324,7 @@ export function CartView({ banner }: { banner?: React.ReactNode }) {
               {plan && device && device.unitPrice < device.listPrice && (
                 <p className="mb-0 text-[0.875rem] text-muted">{t('Engagement 24 mois sur le forfait en échange de la remise.', '24-month commitment on the plan in return for the discount.')}</p>
               )}
-              {plan && device && !device.planHandle && (
+              {plan && device && device.unitPrice === device.listPrice && (
                 <p className="mb-0 text-[0.875rem] text-muted">{t('Appareil au prix normal, forfait sans engagement.', 'Device at full price, plan with no commitment.')}</p>
               )}
               <ul className="m-0 list-none divide-y divide-[var(--bs-color-border-muted)] p-0">

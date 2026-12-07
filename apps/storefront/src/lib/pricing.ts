@@ -24,6 +24,17 @@ export function isEligiblePlan(device: Product, plan: Product) {
   return false
 }
 
+/**
+ * Forfait qui peut accompagner l'appareil, remise ou non : tout forfait mobile
+ * pour un téléphone (le Mini n'ouvre pas de remise mais reste « son » forfait),
+ * l'option dédiée pour un objet connecté.
+ */
+export function canLinkPlan(device: Product, plan: Product) {
+  if (device.kind === 'phone') return plan.planFor === 'phone'
+  if (device.kind === 'iot') return (device.compatiblePlans ?? []).includes(plan.handle)
+  return false
+}
+
 /** Prix de l'appareil, remisé si un forfait éligible est choisi */
 export function devicePrice(device: Product, variant: Variant, plan?: Product | null) {
   if (!plan || !isEligiblePlan(device, plan)) return variant.price

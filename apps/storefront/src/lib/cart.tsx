@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { defaultPayment, devicePrice, insurancePrice, isEligiblePlan, isMonthly, type PaymentChoice } from './pricing'
+import { canLinkPlan, defaultPayment, devicePrice, insurancePrice, isMonthly, type PaymentChoice } from './pricing'
 import type { TradeIn } from './tradein'
 import type { Product, Variant } from './types'
 
@@ -341,7 +341,7 @@ export function loosePlanFor(lines: PricedLine[], device: Product) {
   return lines.find(
     (line) =>
       line.product.kind === 'plan' &&
-      isEligiblePlan(device, line.product) &&
+      canLinkPlan(device, line.product) &&
       !lines.some((other) => other.groupId && other.groupId === line.groupId && (other.product.kind === 'phone' || other.product.kind === 'iot')),
   )
 }

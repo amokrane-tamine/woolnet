@@ -86,7 +86,11 @@ export function DeviceConfigurator({
   }, [loosePlanHandle])
   // Parti d'un forfait : on ne propose que ce forfait et les forfaits supérieurs,
   // présentés comme une montée en gamme. Descendre reste possible depuis le panier.
-  const offeredPlans = loosePlan ? eligiblePlans.filter((p) => p.price >= loosePlan.product.price) : eligiblePlans
+  const offeredPlans = loosePlan
+    ? [loosePlan.product, ...eligiblePlans.filter((p) => p.handle !== loosePlan.handle && p.price > loosePlan.product.price)]
+    : eligiblePlans
+  // Un forfait sans remise pour cet appareil (Mini) : « le garder » et « prix normal » reviennent au même
+  const looseGivesDiscount = loosePlan ? isEligiblePlan(product, loosePlan.product) : false
 
   const variant = useMemo(
     () =>
@@ -95,7 +99,7 @@ export function DeviceConfigurator({
       product.variants[0],
     [product.variants, storage, color],
   )
-  const plan = withPlan ? eligiblePlans.find((p) => p.handle === planHandle) : undefined
+  const plan = withPlan ? [...eligiblePlans, ...(loosePlan ? [loosePlan.product] : [])].find((p) => p.handle === planHandle) : undefined
   const insurance = insurances.find((i) => i.handle === insuranceHandle)
   const pack = packFor(products, product)
   const groups = groupedAccessories(products, [product], packContents(pack), 2)
@@ -212,7 +216,7 @@ export function DeviceConfigurator({
           </fieldset>
         )}
 
-        {eligiblePlans.length > 0 && (
+        {eligiblePlans.length > 0 && (!loosePlan || looseGivesDiscount) && (
           <fieldset className="mt-8">
             <legend className="filter-title">{t('Comment souhaitez-vous l’acheter ?', 'How would you like to buy it?')}</legend>
             <div className="grid gap-2 sm:grid-cols-2">
